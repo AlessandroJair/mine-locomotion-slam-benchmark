@@ -1,33 +1,5 @@
 #!/usr/bin/env python3
-"""Sensor mounting poses of the three platforms, relative to base_link.
-
-Why this matters for the paper
-==============================
-The comparison attributes differences in SLAM quality to the locomotion type.
-That inference only holds if the sensors see the world from comparable places.
-A LiDAR mounted 0.20 m higher, or 0.30 m further forward, changes how much of
-the gallery floor is occluded and how much the ranges swing when the chassis
-pitches - independently of whether the chassis is a rocker-bogie or a skid
-steer.  So the mounting geometry has to be reported, and ideally controlled.
-
-This script does the reporting part: it reads each robot's own description and
-prints where the LiDAR, camera and IMU actually are.
-
-    --standardize  additionally writes a sensor_standardization.yaml holding a
-                   common mounting pose for all three platforms, for the
-                   control experiment that separates the effect of locomotion
-                   from the effect of sensor placement.
-
-A note on the lever arm.  Angular motion of the chassis turns into linear
-motion at the sensor: a mast r metres above the pitch axis sweeps through
-r * dtheta.  The script reports that lever arm explicitly, because it is the
-mechanism by which chassis stability reaches the SLAM front end, and it is the
-number that makes the comparison auditable.
-
-Usage:
-    ./extract_sensor_poses.py
-    ./extract_sensor_poses.py --output_dir ~/paper_tables --standardize
-"""
+"""Sensor mounting poses of the three platforms, relative to base_link."""
 
 import argparse
 import csv
@@ -43,7 +15,6 @@ from extract_robot_specs import ROBOTS, ORDER, wheel_geometry   # noqa: E402
 from check_sim_parity import SPAWN_SOURCE                      # noqa: E402
 
 
-# How each platform names the three sensor mounts.
 SENSOR_LINKS = {
     'lidar': ['velodyne_base_link', 'velodyne', 'laser_link', 'lidar_link'],
     'camera': ['camera_link'],
@@ -64,14 +35,7 @@ def find_sensor_link(model, candidates):
 
 def sensor_poses(model, contact_z, centre_x=0.0, forward=1, com=None,
                  base=None):
-    """{sensor: {x, y, z, roll, pitch, yaw, height_above_contact, forward_offset}}
-
-    `height_above_contact_m` and `forward_offset_m` are the two comparable
-    quantities.  Raw x/y/z are given for reference but are NOT comparable
-    across platforms: each model puts base_link somewhere different inside the
-    chassis, and one of them is built with forward = -x, so the same physical
-    mounting point yields different numbers in each file.
-    """
+    """{sensor: {x, y, z, roll, pitch, yaw, height_above_contact, forward_offset}}"""
     out = {}
     for sensor, candidates in SENSOR_LINKS.items():
         link_name = find_sensor_link(model, candidates)
@@ -80,16 +44,10 @@ def sensor_poses(model, contact_z, centre_x=0.0, forward=1, com=None,
             continue
         link = model.links[link_name]
         T = link.pose
-        # A sensor element may carry an extra <pose> of its own inside the link.
         if link.sensors:
             T = T @ link.sensors[0]['pose']
         xyz = T[:3, 3]
         rpy = mp.rot_to_rpy(T[:3, :3])
-        # x/y/z se informan RELATIVOS AL LINK BASE.  No es lo mismo que el
-        # marco del modelo: en el model.sdf del tracked `body` esta 0.35 m
-        # arriba del origen.  Las alturas y los offsets de mas abajo se
-        # refieren al plano de contacto y al centro del poligono de apoyo, que
-        # ya viven en el marco del modelo, asi que esos no llevan la resta.
         b = np.zeros(3) if base is None else np.asarray(base, dtype=float)
         xyz_base = xyz - b
         out[sensor] = {
@@ -102,8 +60,6 @@ def sensor_poses(model, contact_z, centre_x=0.0, forward=1, com=None,
             'height_above_contact_m': float(xyz[2] - contact_z),
             'forward_offset_m': float(forward * (xyz[0] - centre_x)),
             'lateral_offset_m': float(forward * xyz_base[1]),
-            # Desde el CENTRO DE MASAS: es el origen que decide lo que mide un
-            # inercial, a_sensor = a_cm + alpha x r + omega x (omega x r).
             'lateral_from_com_m': (float(forward * (xyz[1] - com[1]))
                                    if com is not None else float('nan')),
             'lever_arm_from_com_m': (float(np.linalg.norm(xyz - com))
@@ -117,14 +73,6 @@ def sensor_poses(model, contact_z, centre_x=0.0, forward=1, com=None,
 
 
 def analyse(key, spec, src):
-    # EL FICHERO QUE GAZEBO SPAWNEA, no el que describe extract_robot_specs.
-    # Dos plataformas declaran cada montaje dos veces y solo una copia llega a
-    # la fisica; leyendo la otra esta tabla ha llegado a confirmar un spread de
-    # 1 mm que en Gazebo no existia (2026-08-26: errores de 0.24 a 0.35 m).  En
-    # el tracked las dos copias siguen sin coincidir - su CM sale 15.6 mm mas
-    # adelante en el SDF que en el xacro, porque alli los idlers estan lumpeados
-    # en left_body/right_body sin desplazar el origen inercial - asi que la
-    # eleccion cambia el numero.  Manda lo que se simula.
     path = os.path.join(src, SPAWN_SOURCE.get(key, spec['description']))
     if not os.path.isfile(path):
         return None
@@ -135,28 +83,17 @@ def analyse(key, spec, src):
               .format(key, exc))
         return None
 
-    # Como se llama el link base en ESTE fichero: el tracked lo llama `body`.
     base_name = ('base_link' if 'base_link' in model.links else 'body')
 
     wg = wheel_geometry(model, spec['wheel_pattern'])
     radius = wg.get('radius', float('nan'))
     axle_h = wg.get('axle_height', float('nan'))
-    # The drop from the axle to the ground is DECLARED per platform
-    # ('contact_offset_m'), not taken as the wheel radius: the tracked robot
-    # rests on its belt 0.210 m below the axle, not on its 0.178 m sprockets,
-    # and every height on this table is referred to that plane.
     drop = spec.get('contact_offset_m', radius)
     contact_z = (axle_h - drop
                  if np.isfinite(axle_h) and np.isfinite(drop) else 0.0)
 
-    # Longitudinal origin for the comparison: the centre of the ground contact
-    # polygon, i.e. midway between the front-most and rear-most wheel centres.
-    # That is the point the chassis pitches about, so it is what a lever arm
-    # should be measured from.
     centres = wg.get('centres') or {}
     xs = [p[0] for p in centres.values()]
-    # float() and not just the arithmetic: max/min over numpy values return
-    # numpy scalars, which yaml.safe_dump refuses to serialise.
     centre_x = float(0.5 * (max(xs) + min(xs))) if xs else 0.0
     forward = spec.get('forward_axis_x', 1)
 
@@ -222,12 +159,11 @@ def render(results, keys):
             lines.append('{:<34s}'.format('{} [{}]'.format(label, unit)) +
                          ''.join('{:>22s}'.format(c) for c in cells))
 
-    # The lever arm: how far a chassis rotation displaces each sensor.
     lines.append('')
     lines.append('LEVER ARM  (sensor height above the contact plane; a chassis')
     lines.append('rotation of dtheta displaces the sensor by height * dtheta)')
-    lines.append('El IMU ya no se iguala por altura: va en el centro de masas,')
-    lines.append('asi que sus tres alturas son distintas a proposito.')
+    lines.append('The IMU is not matched by height: it sits at the centre of mass,')
+    lines.append('so its three heights differ on purpose.')
     lines.append(header)
     lines.append('-' * len(header))
     for sensor in ('lidar', 'camera', 'imu'):
@@ -246,29 +182,15 @@ def render(results, keys):
                      for k in keys))
     lines.append('=' * len(header))
 
-    # Spread across platforms: the number that says whether placement is a
-    # confound worth controlling for.
     lines.append('')
     lines.append('SPREAD ACROSS PLATFORMS (max - min)')
     lines.append('-' * len(header))
     worst = 0.0
-    # El IMU NO entra aqui: se le iguala el brazo desde el centro de masas, no
-    # la altura sobre el suelo, y como cada chasis tiene el CM en otro sitio su
-    # altura y su offset adelante tienen que salir distintos.  Ver el bloque
-    # siguiente y sensor_mounting en sim_config.yaml.
     for sensor in ('lidar', 'camera'):
         vals = [results[k]['sensors'][sensor]['height_above_contact_m']
                 for k in keys if results[k]['sensors'].get(sensor)]
-        # Compared from the contact-polygon centre along each platform's own
-        # forward axis. Raw base_link x is not comparable: the origins differ.
         fwd = [results[k]['sensors'][sensor]['forward_offset_m']
                for k in keys if results[k]['sensors'].get(sensor)]
-        # LATERAL, medido desde el CENTRO DE MASAS y no desde base_link.
-        # Hasta 2026-09-04 el lateral se calculaba y no entraba nunca en el
-        # veredicto, asi que la tabla podia declarar "same pose, spread <= 1
-        # mm" sin haber mirado y en el eje y. Y desde base_link no vale: el
-        # origen del Rocker-Bogie esta 116 mm fuera de su linea central, asi
-        # que sus tres sensores leian -0.1164 m estando centrados.
         lat = [results[k]['sensors'][sensor]['lateral_from_com_m']
                for k in keys if results[k]['sensors'].get(sensor)]
         if len(vals) < 2:
@@ -277,26 +199,22 @@ def render(results, keys):
         dy = max(lat) - min(lat) if lat else 0.0
         worst = max(worst, dh, dx, dy)
         lines.append('  {:<10s} height spread {:.4f} m,  forward-offset spread '
-                     '{:.4f} m,  lateral (desde el CM) spread {:.4f} m'
+                     '{:.4f} m,  lateral (from the CM) spread {:.4f} m'
                      .format(sensor, dh, dx, dy))
-    # El brazo desde el CENTRO DE MASAS: lo que decide lo que mide un inercial.
-    # No entra en `worst` para el LiDAR y la camara -a esos se les iguala la
-    # altura sobre el suelo a proposito, y sus brazos siguen difiriendo un
-    # factor 1.4-1.6- pero SI para el IMU.
     lines.append('')
-    lines.append('BRAZO DESDE EL CENTRO DE MASAS  |r| [m]')
+    lines.append('LEVER ARM FROM THE CENTRE OF MASS  |r| [m]')
     lines.append('-' * len(header))
     for sensor in ('lidar', 'camera', 'imu'):
         arms = [results[k]['sensors'][sensor]['lever_arm_from_com_m']
                 for k in keys if results[k]['sensors'].get(sensor)]
         if len(arms) < 2:
             continue
-        nota = ''
+        note = ''
         if sensor == 'imu':
             worst = max(worst, max(arms))
-            nota = '   <- tiene que ser 0: ver sensor_mounting en sim_config'
+            note = '   <- must be 0: see sensor_mounting in sim_config'
         lines.append('  {:<10s} {}{}'.format(
-            sensor, '  '.join('{:.4f}'.format(a) for a in arms), nota))
+            sensor, '  '.join('{:.4f}'.format(a) for a in arms), note))
     lines.append('')
     if worst <= 1e-3:
         lines.append('All three platforms carry their sensors at the same pose')
@@ -325,13 +243,7 @@ def write_csv(results, keys, path):
 
 
 def write_standardization(results, keys, path):
-    """Record the common mounting pose the three models are now built around.
-
-    This file documents a standardization that has already been APPLIED to the
-    three model files; it is not a proposal.  Re-running the script regenerates
-    it from the models, so if someone edits a mount the file stops agreeing
-    with itself and the spread at the bottom of the table stops being zero.
-    """
+    """Record the common mounting pose the three models are now built around."""
     def hs(sensor):
         return [results[k]['sensors'][sensor]['height_above_contact_m']
                 for k in keys if results[k]['sensors'].get(sensor)]
@@ -340,19 +252,6 @@ def write_standardization(results, keys, path):
         return [results[k]['sensors'][sensor]['forward_offset_m']
                 for k in keys if results[k]['sensors'].get(sensor)]
 
-    # The common pose is the ROCKER-BOGIE's, i.e. the HIGHEST of the three, not
-    # the lowest and not the mean.  The obvious choice would be the lowest,
-    # since lowering a sensor never needs new hardware - but it is not
-    # achievable here: the Rocker-Bogie's ground clearance is 0.638 m, so the
-    # underside of its chassis already sits above the two native low mounts
-    # (0.5805 m Husky, 0.5657 m tracked) and a sensor placed there would be
-    # buried inside the chassis.  Standardizing upwards instead only requires a
-    # mast on the two low platforms.  The mast is modelled as massless and the
-    # sensor masses are kept, which was measured to shift the Husky CoG up by
-    # 4.66 mm and the tracked robot's by 0.68 mm - both negligible against
-    # their 341 and 180 mm CoG heights, and both in the direction that makes
-    # the low platforms slightly LESS stable, so the comparison is not tilted
-    # in the Rocker-Bogie's favour.
     common_h = float(max(hs('lidar'))) if hs('lidar') else 0.4
     common_x = float(np.median(fs('lidar'))) if fs('lidar') else 0.0
 
@@ -396,9 +295,6 @@ def write_standardization(results, keys, path):
                 'height_above_contact_m': round(
                     float(max(hs('camera'))) if hs('camera') else common_h, 4),
                 'roll_deg': 0.0, 'pitch_deg': 0.0, 'yaw_deg': 0.0},
-            # El IMU no lleva altura comun: va en el CENTRO DE MASAS de
-            # cada plataforma, que esta a una altura distinta en cada una.  Es
-            # deliberado; ver sensor_mounting en sim_config.yaml.
             'imu': {'rule': 'at_centre_of_mass',
                     'lever_arm_from_com_m': 0.0,
                     'height_above_contact_m': {
@@ -436,8 +332,6 @@ def write_standardization(results, keys, path):
                 for s in ('lidar', 'camera', 'imu')
             } for k in keys
         },
-        # Raw base_link coordinates as they currently stand in each file, for
-        # anyone who needs to locate the exact element to edit.
         'current_base_link_coordinates': {
             results[k]['display']: {
                 s: (None if results[k]['sensors'].get(s) is None else {
@@ -453,7 +347,7 @@ def write_standardization(results, keys, path):
         'where_the_mounts_are_defined': [
             'Rocker-Bogie (unchanged, it sets the reference): origins of '
             'velodyne_base_mount_joint, camera_joint and imu_joint in '
-            'rocker_bogie/urdf/ensamblajeurdf.xacro.',
+            'rocker_bogie/urdf/rocker_bogie.xacro.',
             'Husky: <pose> of velodyne_base_link, camera_link and imu_link in '
             'differential/model/model.sdf.',
             'Tracked: origins of velodyne_base_mount_joint, camera_joint and '

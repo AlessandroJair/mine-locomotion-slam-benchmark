@@ -15,11 +15,9 @@ class WaypointNavigatorYAML:
     def __init__(self):
         rospy.init_node('waypoint_navigator_yaml', anonymous=False)
 
-        # Cargar configuracion desde archivo YAML
         config_file = rospy.get_param('~config_file', 'waypoints_config.yaml')
         self.load_config(config_file)
 
-        # Override use_move_base desde parametro ROS (launch arg tiene prioridad)
         self.use_move_base = rospy.get_param('~use_move_base', self.use_move_base)
 
         self.current_waypoint_index = 0
@@ -28,40 +26,32 @@ class WaypointNavigatorYAML:
         self.map_ready = False
         self.map_update_count = 0
 
-        # Publishers
         self.cmd_vel_pub = rospy.Publisher('/example_two_track/cmd_vel', Twist, queue_size=10)
         self.path_pub = rospy.Publisher('/waypoint_path', Path, queue_size=10)
         self.markers_pub = rospy.Publisher('/waypoint_markers', MarkerArray, queue_size=10, latch=True)
 
-        # Subscribers
         odom_topic = rospy.get_param('~odom_topic', '/rtabmap/odom')
         self.odom_sub = rospy.Subscriber(odom_topic, Odometry, self.odom_callback)
-        # skip_map_wait: for SLAM backends that don't build an occupancy
-        # grid (e.g. ORB-SLAM3, which is sparse feature-based), there is
-        # nothing to wait for -- move straight to navigation.
         self.skip_map_wait = rospy.get_param('~skip_map_wait', False)
         map_topic = rospy.get_param('~map_topic', '/rtabmap/grid_map')
         if not self.skip_map_wait:
             self.map_sub = rospy.Subscriber(map_topic, OccupancyGrid, self.map_callback)
 
-        # Inicializar move_base action client si se requiere
         if self.use_move_base:
             self._init_move_base_client()
 
-        rospy.loginfo("Waypoint Navigator (YAML) - Tracked iniciado")
+        rospy.loginfo("Waypoint Navigator (YAML) - Tracked started")
         rospy.loginfo(f"Total de waypoints: {len(self.waypoints)}")
-        rospy.loginfo(f"Modo navegacion: {'move_base' if self.use_move_base else 'control simple'}")
+        rospy.loginfo(f"Navigation mode: {'move_base' if self.use_move_base else 'simple control'}")
 
-        # Publicar visualizacion de waypoints
         self.publish_waypoint_markers()
 
     def load_config(self, config_file):
-        """Carga la configuracion desde archivo YAML"""
+        """Load the configuration from a YAML file."""
         try:
             with open(config_file, 'r') as f:
                 config = yaml.safe_load(f)
 
-            # Cargar waypoints
             self.waypoints = []
             for wp in config['waypoints']:
                 x = wp['x']
@@ -77,7 +67,6 @@ class WaypointNavigatorYAML:
                     'yaw': yaw_rad
                 })
 
-            # Cargar parametros de navegacion
             nav_params = config.get('navigation_params', {})
             self.goal_tolerance = nav_params.get('goal_tolerance', 0.5)
             self.angular_tolerance = nav_params.get('angular_tolerance', 0.1)
@@ -89,28 +78,28 @@ class WaypointNavigatorYAML:
             self.move_base_timeout = nav_params.get('move_base_timeout', 120.0)
             self.move_base_retry_count = nav_params.get('move_base_retry_count', 2)
 
-            rospy.loginfo(f"Configuracion cargada desde: {config_file}")
+            rospy.loginfo(f"Configuration loaded from: {config_file}")
 
         except Exception as e:
-            rospy.logerr(f"Error cargando configuracion: {e}")
-            rospy.signal_shutdown("Error en configuracion")
+            rospy.logerr(f"Error loading configuration: {e}")
+            rospy.signal_shutdown("Configuration error")
 
     def map_callback(self, msg):
-        """Detecta cuando el mapa SLAM tiene datos de obstaculos reales para navegar"""
+        """Detect when the SLAM map holds real obstacle data to navigate on."""
         self.map_update_count += 1
         if not self.map_ready:
             has_obstacles = any(c == 100 for c in msg.data)
             if (has_obstacles and self.map_update_count >= 3) or self.map_update_count >= 40:
                 self.map_ready = True
-                status = "con obstaculos" if has_obstacles else "SIN obstaculos (timeout)"
-                rospy.loginfo(f"Mapa SLAM listo {status}: {self.map_update_count} actualizaciones. Iniciando navegacion.")
+                status = "with obstacles" if has_obstacles else "WITHOUT obstacles (timeout)"
+                rospy.loginfo(f"SLAM map ready {status}: {self.map_update_count} updates. Starting navigation.")
 
     def odom_callback(self, msg):
-        """Callback para obtener la posicion actual del robot"""
+        """Store the current robot pose."""
         self.current_pose = msg.pose.pose
 
     def get_current_position(self):
-        """Obtiene la posicion y orientacion actual"""
+        """Return the current position and heading."""
         if self.current_pose is None:
             return None, None, None
 
@@ -124,14 +113,14 @@ class WaypointNavigatorYAML:
         return x, y, yaw
 
     def distance_to_goal(self, goal_x, goal_y):
-        """Calcula la distancia al objetivo"""
+        """Distance to the goal."""
         x, y, _ = self.get_current_position()
         if x is None:
             return float('inf')
         return math.sqrt((goal_x - x)**2 + (goal_y - y)**2)
 
     def angle_to_goal(self, goal_x, goal_y):
-        """Calcula el angulo hacia el objetivo"""
+        """Bearing to the goal."""
         x, y, yaw = self.get_current_position()
         if x is None:
             return 0.0
@@ -139,7 +128,6 @@ class WaypointNavigatorYAML:
         angle_to_target = math.atan2(goal_y - y, goal_x - x)
         angle_diff = angle_to_target - yaw
 
-        # Normalizar entre -pi y pi
         while angle_diff > math.pi:
             angle_diff -= 2 * math.pi
         while angle_diff < -math.pi:
@@ -148,11 +136,10 @@ class WaypointNavigatorYAML:
         return angle_diff
 
     def publish_waypoint_markers(self):
-        """Publica marcadores visuales de los waypoints en RViz"""
+        """Publish the waypoint markers for RViz."""
         marker_array = MarkerArray()
 
         for i, wp in enumerate(self.waypoints):
-            # Marcador de posicion
             marker = Marker()
             marker.header.frame_id = "map"
             marker.header.stamp = rospy.Time.now()
@@ -165,7 +152,6 @@ class WaypointNavigatorYAML:
             marker.pose.position.y = wp['y']
             marker.pose.position.z = 0.5
 
-            # Orientacion como quaternion
             marker.pose.orientation.z = math.sin(wp['yaw'] / 2)
             marker.pose.orientation.w = math.cos(wp['yaw'] / 2)
 
@@ -180,7 +166,6 @@ class WaypointNavigatorYAML:
 
             marker_array.markers.append(marker)
 
-            # Marcador de texto
             text_marker = Marker()
             text_marker.header = marker.header
             text_marker.ns = "waypoint_labels"
@@ -205,19 +190,19 @@ class WaypointNavigatorYAML:
         self.markers_pub.publish(marker_array)
 
     def _init_move_base_client(self):
-        """Inicializa el action client de move_base con fallback"""
-        rospy.loginfo("Conectando con move_base action server...")
+        """Start the move_base action client, with fallback."""
+        rospy.loginfo("Connecting to the move_base action server...")
         self.move_base_client = actionlib.SimpleActionClient('move_base', MoveBaseAction)
         connected = self.move_base_client.wait_for_server(rospy.Duration(30.0))
         if connected:
-            rospy.loginfo("Conectado a move_base action server")
+            rospy.loginfo("Connected to the move_base action server")
         else:
-            rospy.logwarn("No se pudo conectar a move_base en 30s. Fallback a control simple.")
+            rospy.logwarn("Could not connect to move_base in 30 s. Falling back to simple control.")
             self.move_base_client = None
             self.use_move_base = False
 
     def navigate_to_waypoint_move_base(self, waypoint):
-        """Navega a un waypoint usando move_base con reintentos"""
+        """Navigate to a waypoint with move_base, with retries."""
         goal_x = waypoint['x']
         goal_y = waypoint['y']
         goal_yaw = waypoint['yaw']
@@ -228,9 +213,8 @@ class WaypointNavigatorYAML:
                 return False
 
             if attempt > 0:
-                rospy.logwarn(f"Reintento {attempt}/{self.move_base_retry_count} para {name}")
+                rospy.logwarn(f"Retry {attempt}/{self.move_base_retry_count} for {name}")
 
-            # Construir goal
             goal = MoveBaseGoal()
             goal.target_pose.header.frame_id = "map"
             goal.target_pose.header.stamp = rospy.Time.now()
@@ -241,91 +225,81 @@ class WaypointNavigatorYAML:
             q = quaternion_from_euler(0, 0, goal_yaw)
             goal.target_pose.pose.orientation = Quaternion(*q)
 
-            rospy.loginfo(f"[move_base] Enviando goal: {name} ({goal_x:.2f}, {goal_y:.2f}, {math.degrees(goal_yaw):.1f} deg)")
+            rospy.loginfo(f"[move_base] Sending goal: {name} ({goal_x:.2f}, {goal_y:.2f}, {math.degrees(goal_yaw):.1f} deg)")
             self.move_base_client.send_goal(goal)
 
-            # Esperar resultado con timeout
             finished = self.move_base_client.wait_for_result(rospy.Duration(self.move_base_timeout))
 
             if not finished:
-                rospy.logwarn(f"[move_base] Timeout ({self.move_base_timeout}s) alcanzado para {name}")
+                rospy.logwarn(f"[move_base] Timeout ({self.move_base_timeout}s) reached for {name}")
                 self.move_base_client.cancel_goal()
                 continue
 
             state = self.move_base_client.get_state()
             if state == GoalStatus.SUCCEEDED:
-                rospy.loginfo(f"[move_base] {name} alcanzado exitosamente!")
+                rospy.loginfo(f"[move_base] {name} reached!")
                 return True
             else:
                 state_text = GoalStatus._to_str.get(state, str(state)) if hasattr(GoalStatus, '_to_str') else str(state)
-                rospy.logwarn(f"[move_base] Fallo al alcanzar {name} (estado: {state_text})")
+                rospy.logwarn(f"[move_base] Failed to reach {name} (state: {state_text})")
 
-        rospy.logerr(f"[move_base] No se pudo alcanzar {name} despues de {self.move_base_retry_count + 1} intentos")
+        rospy.logerr(f"[move_base] Could not reach {name} after {self.move_base_retry_count + 1} attempts")
         return False
 
     def navigate_to_waypoint(self, waypoint):
-        """Navegacion simple usando control proporcional"""
+        """Simple navigation with proportional control."""
         goal_x = waypoint['x']
         goal_y = waypoint['y']
         goal_yaw = waypoint['yaw']
         name = waypoint['name']
 
-        rate = rospy.Rate(10)  # 10 Hz
-        timeout = self.move_base_timeout  # reutilizar timeout
+        rate = rospy.Rate(10)
+        timeout = self.move_base_timeout
         start_time = rospy.Time.now()
         stall_check_time = rospy.Time.now()
         last_distance = float('inf')
-        stall_threshold = 0.1  # metros minimos de avance cada 10s
+        stall_threshold = 0.1
 
-        rospy.loginfo(f"Navegando a: {name} ({goal_x:.2f}, {goal_y:.2f}, {math.degrees(goal_yaw):.2f})")
+        rospy.loginfo(f"Navigating to: {name} ({goal_x:.2f}, {goal_y:.2f}, {math.degrees(goal_yaw):.2f})")
 
         while not rospy.is_shutdown():
-            # Verificar timeout
             elapsed = (rospy.Time.now() - start_time).to_sec()
             if elapsed > timeout:
-                rospy.logwarn(f"Timeout ({timeout}s) alcanzado navegando a {name}")
+                rospy.logwarn(f"Timeout ({timeout}s) navigating to {name}")
                 break
 
             distance = self.distance_to_goal(goal_x, goal_y)
 
-            # Verificar estancamiento cada 10 segundos
             stall_elapsed = (rospy.Time.now() - stall_check_time).to_sec()
             if stall_elapsed > 10.0:
                 if abs(last_distance - distance) < stall_threshold:
-                    rospy.logwarn(f"Robot estancado navegando a {name}. Abortando waypoint.")
+                    rospy.logwarn(f"Robot stalled navigating to {name}. Aborting waypoint.")
                     break
                 last_distance = distance
                 stall_check_time = rospy.Time.now()
 
-            # Verificar si llegamos al waypoint
             if distance < self.goal_tolerance:
-                rospy.loginfo(f"{name} alcanzado! Distancia: {distance:.2f}m")
+                rospy.loginfo(f"{name} reached! Distance: {distance:.2f}m")
 
-                # Ajustar orientacion final
                 self.adjust_orientation(goal_yaw)
                 break
 
-            # Calcular velocidades
             angle_diff = self.angle_to_goal(goal_x, goal_y)
 
             cmd = Twist()
 
-            # Velocidad angular minima para vencer friccion de orugas
             min_angular_speed = 0.35
 
-            # Si el angulo es muy grande, primero girar
-            if abs(angle_diff) > 0.3:  # ~17 grados
+            if abs(angle_diff) > 0.3:
                 cmd.linear.x = 0.0
                 raw_angular = self.angular_kp * angle_diff
                 clamped = max(-self.max_angular_speed,
                              min(self.max_angular_speed, raw_angular))
-                # Aplicar velocidad minima para no atascarse
                 if clamped > 0:
                     cmd.angular.z = max(min_angular_speed, clamped)
                 else:
                     cmd.angular.z = min(-min_angular_speed, clamped)
             else:
-                # Avanzar hacia el objetivo (velocidad minima para pendientes)
                 linear_speed = self.linear_kp * distance
                 min_speed = 0.35
                 cmd.linear.x = max(min_speed, min(self.max_linear_speed, linear_speed))
@@ -337,22 +311,20 @@ class WaypointNavigatorYAML:
             self.cmd_vel_pub.publish(cmd)
             rate.sleep()
 
-        # Detener el robot
         self.stop_robot()
 
     def adjust_orientation(self, goal_yaw):
-        """Ajusta la orientacion final del robot"""
+        """Turn the robot to its final heading."""
         rate = rospy.Rate(10)
         start_time = rospy.Time.now()
-        timeout = 15.0  # segundos maximo para ajustar orientacion
+        timeout = 15.0
         settled_count = 0
-        settled_threshold = 5  # frames consecutivos dentro de tolerancia
+        settled_threshold = 5
 
         while not rospy.is_shutdown():
-            # Timeout de seguridad para evitar giros infinitos
             elapsed = (rospy.Time.now() - start_time).to_sec()
             if elapsed > timeout:
-                rospy.logwarn("Timeout ajustando orientacion. Continuando.")
+                rospy.logwarn("Timeout adjusting heading. Continuing.")
                 break
 
             _, _, current_yaw = self.get_current_position()
@@ -361,7 +333,6 @@ class WaypointNavigatorYAML:
 
             yaw_diff = goal_yaw - current_yaw
 
-            # Normalizar entre -pi y pi
             while yaw_diff > math.pi:
                 yaw_diff -= 2 * math.pi
             while yaw_diff < -math.pi:
@@ -378,7 +349,6 @@ class WaypointNavigatorYAML:
             raw_angular = self.angular_kp * yaw_diff
             clamped = max(-self.max_angular_speed,
                          min(self.max_angular_speed, raw_angular))
-            # Velocidad minima para vencer friccion de orugas
             min_angular_speed = 0.3
             if clamped > 0:
                 cmd.angular.z = max(min_angular_speed, clamped)
@@ -391,47 +361,46 @@ class WaypointNavigatorYAML:
         self.stop_robot()
 
     def stop_robot(self):
-        """Detiene el robot"""
+        """Stop the robot."""
         cmd = Twist()
         self.cmd_vel_pub.publish(cmd)
 
     def run(self):
-        """Ejecuta la navegacion por todos los waypoints"""
-        # Esperar a que el mapa SLAM este listo (min. 5 actualizaciones del grid map)
+        """Navigate through every waypoint."""
         if self.skip_map_wait:
-            rospy.loginfo("skip_map_wait activo (SLAM sin grid map, ej. ORB-SLAM3). Iniciando navegacion directo.")
+            rospy.loginfo("skip_map_wait set (SLAM without a grid map, e.g. ORB-SLAM3). Navigating directly.")
         else:
-            rospy.loginfo("Esperando mapa SLAM antes de iniciar navegacion...")
+            rospy.loginfo("Waiting for the SLAM map before navigating...")
             wait_start = rospy.Time.now()
             poll_rate = rospy.Rate(1.0)
             while not rospy.is_shutdown() and not self.map_ready:
                 elapsed = (rospy.Time.now() - wait_start).to_sec()
                 if elapsed > 90.0:
-                    rospy.logwarn("Timeout 90s esperando mapa SLAM. Iniciando de todas formas.")
+                    rospy.logwarn("Timeout of 90 s waiting for the SLAM map. Starting anyway.")
                     break
-                rospy.loginfo_throttle(10.0, f"Esperando mapa SLAM... ({elapsed:.0f}s, actualizaciones={self.map_update_count})")
+                rospy.loginfo_throttle(10.0, f"Waiting for the SLAM map... ({elapsed:.0f}s, updates={self.map_update_count})")
                 poll_rate.sleep()
-            rospy.sleep(3.0)  # Pausa para que el costmap estatico procese el mapa
+            rospy.sleep(3.0)
 
         while not rospy.is_shutdown() and self.current_waypoint_index < len(self.waypoints):
             waypoint = self.waypoints[self.current_waypoint_index]
 
             rospy.loginfo(f"\n{'='*60}")
-            rospy.loginfo(f"Progreso: {self.current_waypoint_index + 1}/{len(self.waypoints)}")
+            rospy.loginfo(f"Progress: {self.current_waypoint_index + 1}/{len(self.waypoints)}")
 
             if self.use_move_base and self.move_base_client is not None:
                 success = self.navigate_to_waypoint_move_base(waypoint)
                 if not success:
-                    rospy.logwarn(f"move_base fallo. Usando control simple para este waypoint.")
+                    rospy.logwarn("move_base failed. Using simple control for this waypoint.")
                     self.navigate_to_waypoint(waypoint)
             else:
                 self.navigate_to_waypoint(waypoint)
 
             self.current_waypoint_index += 1
-            rospy.sleep(2.0)  # Pausa entre waypoints
+            rospy.sleep(2.0)
 
         rospy.loginfo("\n" + "="*60)
-        rospy.loginfo("MISION COMPLETADA! Todos los waypoints alcanzados")
+        rospy.loginfo("MISSION COMPLETE! All waypoints reached")
         rospy.loginfo("="*60)
         self.stop_robot()
 

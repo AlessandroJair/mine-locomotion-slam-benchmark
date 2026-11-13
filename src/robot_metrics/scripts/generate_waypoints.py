@@ -1,27 +1,5 @@
 #!/usr/bin/env python3
-"""Project the shared world-frame route into each robot's map frame.
-
-The route lives in robot_metrics/config/route_mine.yaml in Gazebo world
-coordinates.  Each robot's SLAM map frame is created at that robot's spawn
-pose, so a world point has to be transformed before it can be used as a goal:
-
-    p_map = R(-yaw_spawn) * (p_world - p_spawn)
-    yaw_map = yaw_world - yaw_spawn
-
-The three platforms spawn at the same x, y but the Rocker-Bogie spawns at
-yaw = pi (its base_link is authored facing -x), which is exactly why the
-hand-maintained files needed that "x*-1, y*-1, yaw+180" transform - and exactly
-why doing it by hand was fragile.  Here it falls out of the spawn pose
-recorded in sim_config.yaml.
-
-The generated files carry a header saying they are generated.  Edit
-route_mine.yaml, not the outputs.
-
-Usage:
-    ./generate_waypoints.py            # write all three, and report the route
-    ./generate_waypoints.py --check    # verify existing files are up to date
-    ./generate_waypoints.py --plot     # also render the route over the map
-"""
+"""Project the shared world-frame route into each robot's map frame."""
 
 import argparse
 import math
@@ -52,27 +30,12 @@ def wrap_deg(a):
 
 
 def to_map_frame(wp, spawn_x, spawn_y, map_yaw_rad):
-    """Mundo -> el frame `map` en el que move_base recibe los goals.
-
-    `map_yaw_rad` es el rumbo del frame al que se ancla el SLAM, que NO es
-    siempre yaw_spawn: el Rocker-Bogie ancla rtabmap y los costmaps a
-    base_link_nav -- base_link girado 180 deg -- asi que su `map` nace en
-    yaw_spawn + base_yaw_offset.  Con yaw_spawn a secas sus waypoints salian
-    espejados (start_i1 en x = -3.167 donde las otras dos lo tienen en +3.167)
-    y move_base lo mandaba a recorrer la ruta al reves.
-    """
+    """World -> the `map` frame move_base receives its goals in."""
     dx = wp['x'] - spawn_x
     dy = wp['y'] - spawn_y
     c, s = math.cos(-map_yaw_rad), math.sin(-map_yaw_rad)
     return {
         'name': wp['name'],
-        # Se redondea ANTES de envolver, y se suma 0.0 para no arrastrar
-        # -0.0.  yaw_rad vale 3.14159, no pi, asi que map_yaw_rad se queda a
-        # ~1e-4 deg de cero en el Rocker-Bogie; justo en el borde +-180 ese
-        # pelo decidia el signo y su fichero salia con -180.0/-0.0 donde los
-        # otros dos llevan 180.0/0.0.  Con esto los tres salen IDENTICOS, que
-        # es la propiedad que se comprueba de un vistazo: misma ruta, mismo
-        # spawn, mismo rumbo de `map`, mismo fichero.
         'x': round(c * dx - s * dy, 3) + 0.0,
         'y': round(s * dx + c * dy, 3) + 0.0,
         'yaw': wrap_deg(round(wp['yaw'] - math.degrees(map_yaw_rad), 2)) + 0.0,
@@ -87,15 +50,7 @@ def in_no_go(x, y, zones):
 
 
 def densify(waypoints, max_spacing, zones):
-    """Subdivide the route so no gap exceeds max_spacing, without moving any of
-    the original points.
-
-    Done in WORLD coordinates and before projection, so every platform gets the
-    same points.  Interpolated goals that fall inside a no-waypoint zone are
-    dropped rather than moved: the zones exist because something is there that
-    a goal must not sit on, and nudging a point off a step obstacle would just
-    put it somewhere else nobody chose.
-    """
+    """Subdivide the route so no gap exceeds max_spacing, without moving any of"""
     if not max_spacing or max_spacing <= 0:
         return list(waypoints), 0, 0
 
@@ -107,7 +62,6 @@ def densify(waypoints, max_spacing, zones):
         n = int(math.ceil(d / max_spacing)) - 1
         if n <= 0:
             continue
-        # shortest angular path for the heading
         da = wrap_deg(b['yaw'] - a['yaw'])
         for k in range(1, n + 1):
             f = float(k) / (n + 1)
@@ -149,8 +103,7 @@ HEADER = """# ==================================================================
 #
 # Robot          : {robot}
 # Spawn pose     : x={sx} y={sy} yaw={syaw_deg:.1f} deg (world frame)
-# Map frame yaw  : {myaw_deg:.1f} deg = yaw_spawn + base_yaw_offset, porque el
-#                  SLAM se ancla al frame de navegacion, no siempre a base_link
+# Map frame yaw  : {myaw_deg:.1f} deg = yaw_spawn + base_yaw_offset
 # Transform      : p_map = R(-yaw_map) * (p_world - p_spawn)
 # Route          : {route_name}, {n} waypoints, {length:.1f} m
 #
@@ -168,11 +121,8 @@ def build(robot, route, cfg):
     sx = common['x']
     sy = common['y']
     syaw = spawn[robot]['yaw_rad']
-    # Donde nace `map`: ver base_yaw_offset_rad en sim_config.yaml.
     myaw = wrap_rad(syaw + spawn[robot].get('base_yaw_offset_rad', 0.0))
 
-    # Densify in world coordinates first, so the three platforms are given the
-    # same points and not three different interpolations of the same route.
     dense, _added, _skipped = densify(
         route['route']['waypoints'],
         route['route'].get('max_spacing_m'),
@@ -218,10 +168,6 @@ def plot_route(route, cfg, out_path):
     ax.add_patch(Rectangle((cx - sy / 2, cy - sx / 2), sy, sx,
                            facecolor='#d62728', alpha=0.30, zorder=1,
                            label='step (0.1 m)'))
-    # The ramp is drawn as a marker, not a footprint: its <pose> combines a
-    # roll of 1.57 with a yaw of 4.71 on an extruded polyline, so its ground
-    # footprint is not obvious from the world file and a guessed rectangle
-    # would be worse than none. It is inside the loop and not traversed.
     ax.plot([25.5], [-9.5], 'x', color='#2ca02c', markersize=10,
             markeredgewidth=2, zorder=4, label='ramp (not on route)')
     ax.scatter([cfg['spawn']['common']['x']], [cfg['spawn']['common']['y']],
@@ -272,9 +218,6 @@ def main():
               .format(len(wps), route['route'].get('max_spacing_m'),
                       added, skipped))
     print('')
-    # Report the spacing of what is actually WRITTEN, not of the corner points:
-    # printing the corner spacing after densifying describes a route that no
-    # platform drives.
     print('Segment spacing of the generated route:')
     segs = segment_report(wps)
     for a, b, d in segs:

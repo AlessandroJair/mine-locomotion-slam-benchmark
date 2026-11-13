@@ -10,13 +10,7 @@
            <uri>model://lc_mine/untitled2.dae</uri>
          </mesh>
        </geometry>
-       <!--
-         Terrain friction declared explicitly so it can be reported in the
-         paper.  Before this change no <surface> block existed and the mine
-         gallery silently used the ODE default (mu = mu2 = 1.0); the values
-         below reproduce that default, so previously collected data remain
-         valid, but the number is now documented instead of implicit.
-       -->
+
        <surface>
          <friction>
            <ode>

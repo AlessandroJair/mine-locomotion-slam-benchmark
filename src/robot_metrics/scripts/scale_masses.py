@@ -1,26 +1,5 @@
 #!/usr/bin/env python3
-"""Uniformly scale every link mass and inertia tensor of each platform so the
-three compared robots have the same total mass.
-
-Why uniform scaling: multiplying every <mass> and every <inertia> component of
-a model by the same factor k leaves the centre of gravity *exactly* unchanged
-and scales the inertia tensor consistently with the new mass at unchanged
-geometry (it is the same body at density * k).  Nothing about the shape, the
-joint frames, the contact geometry or the sensor placement moves.  The only
-thing that changes is how heavy the platform is - precisely the confound being
-removed, and nothing else.
-
-The native totals were 94.929 / 46.967 / 45.254 kg (Rocker-Bogie / tracked /
-Husky), a 2.1x spread that made the locomotion comparison unfair: at equal
-motor torque the light platforms accelerate harder, and at equal wheel friction
-coefficient the heavy platform gets proportionally more traction force.
-
-Usage:
-    python3 scale_masses.py --src <workspace>/src           # report only
-    python3 scale_masses.py --src <workspace>/src --apply   # write
-
-Idempotent: a file that already carries the MASS MATCHING banner is skipped.
-"""
+"""Uniformly scale every link mass and inertia tensor of each platform so the"""
 import argparse
 import os
 import re
@@ -28,20 +7,14 @@ import sys
 
 TARGET_MASS = 45.0
 
-RB = 'rocker_bogie/urdf/ensamblajeurdf.xacro'
+RB = 'rocker_bogie/urdf/rocker_bogie.xacro'
 TRACKED = 'tracked/gazebo_continuous_track_example/urdf_xacro/two_track_robot.urdf.xacro'
-# The continuous-track plugin builds the track bodies from <gazebo> blocks, so
-# 3.0 kg of the tracked robot lives in a second file and never appears as a
-# URDF link.  It has to be scaled together with the rest of the platform.
 TRACKED_GAZEBO = ('tracked/gazebo_continuous_track_example/urdf_xacro/'
                   'two_track_robot_gazebo.urdf.xacro')
 HUSKY = 'differential/model/model.sdf'
 
 MARKER = 'MASS MATCHING'
 INERTIA_ATTRS = ('ixx', 'iyy', 'izz', 'ixy', 'iyz', 'ixz')
-# Macros that derive a whole inertia tensor from a mass argument: scaling the
-# argument scales the tensor, so their call sites are rewritten but their
-# bodies must not be (that would scale twice).
 INERTIA_MACROS = ('make_box_inertia', 'make_wheel_inertia', 'make_track')
 
 
@@ -67,9 +40,7 @@ def wrap(value, expr='mass_scale'):
 
 
 def scale_urdf_inertials(text, expr='mass_scale'):
-    """Rewrite <mass value="N"/> and <inertia .../> numeric literals as xacro
-    expressions multiplied by `expr`.  Literals already containing ${} are left
-    alone."""
+    """Rewrite <mass value="N"/> and <inertia .../> numeric literals as xacro"""
     counts = {'mass': 0, 'inertia': 0}
 
     def mass_sub(m):
@@ -122,7 +93,6 @@ def split_macro_defs(text):
     return text[:end], text[end:]
 
 
-# --------------------------------------------------------------------------
 def do_rocker_bogie(path, apply_):
     text = open(path).read()
     if MARKER in text:
@@ -131,7 +101,7 @@ def do_rocker_bogie(path, apply_):
     total = sum(float(m) for m in re.findall(r'<mass\s+value="([^"${]+)"', text))
     factor = TARGET_MASS / total
     new, c = scale_urdf_inertials(text)
-    anchor = '<xacro:include filename="$(find rocker_bogie)/urdf/ensamblajeurdf.gazebo" />\n'
+    anchor = '<xacro:include filename="$(find rocker_bogie)/urdf/rocker_bogie.gazebo" />\n'
     assert anchor in new, 'anchor not found'
     prop = '<xacro:property name="mass_scale" value="%.6f"/>\n\n' % factor
     new = new.replace(anchor, anchor + '\n' + banner(factor, total, indent='')
@@ -178,8 +148,7 @@ def do_tracked(path_urdf, path_gazebo, apply_):
 
 
 def do_husky(path, apply_):
-    """SDF has no expression support, so the literals are scaled in place and
-    the factor is recorded in a comment for reversibility."""
+    """SDF has no expression support, so the literals are scaled in place and"""
     text = open(path).read()
     if MARKER in text:
         print('  already scaled - skipping')

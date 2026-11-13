@@ -1,23 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Barrido fino del lookahead, vigilando que no cambie la VELOCIDAD.
-
-Acortar el lookahead reduce el corte de curva, pero pide mas curvatura, y el
-seguidor frena con la curvatura (v = v_max/(1+0.6|curv|)).  Si de paso cambia
-la velocidad -o peor, la cambia distinto en cada plataforma- se cambia un
-confundido por otro: la velocidad fija las nubes/m.
-"""
+"""Fine lookahead sweep, checking that the SPEED does not change."""
 import math
 import sys
 
 import numpy as np
 
 sys.path.insert(0, '/home/alessandro')
-import banco_seguidor as bs                                     # noqa: E402
+import follower_bench as bs                                     # noqa: E402
 
 
-def simula(P, g, tau, la_min, la_k, la_max):
-    """Como bs.simula pero devolviendo tambien velocidad media y giro/m."""
+def simulate(P, g, tau, la_min, la_k, la_max):
+    """Like bs.simulate, also returning mean speed and turn per metre."""
     bs.LA_MIN, bs.LA_K, bs.LA_MAX = la_min, la_k, la_max
     n = len(P)
     seg = np.linalg.norm(np.diff(P, axis=0), axis=1)
@@ -26,11 +20,11 @@ def simula(P, g, tau, la_min, la_k, la_max):
     th = math.atan2(P[1, 1] - P[0, 1], P[1, 0] - P[0, 0])
     w_real, v_prev = 0.0, 0.0
     a = math.exp(-bs.DT / tau)
-    xtes, curvs, vs, giro = [], [], [], 0.0
-    recorrido, pasos = 0.0, 0
+    xtes, curvs, vs, turn = [], [], [], 0.0
+    travelled, steps = 0.0, 0
     lim = int(largo / (0.3 * bs.DT))
-    while recorrido < largo and pasos < lim:
-        pasos += 1
+    while travelled < largo and steps < lim:
+        steps += 1
         d = np.hypot(P[:, 0] - x, P[:, 1] - y)
         i = int(np.argmin(d))
         j0 = min(i, n - 2)
@@ -49,8 +43,8 @@ def simula(P, g, tau, la_min, la_k, la_max):
         lx = math.cos(th) * dx + math.sin(th) * dy
         ly = -math.sin(th) * dx + math.cos(th) * dy
         L2 = lx * lx + ly * ly
-        apuntando = L2 > bs.MIN_AIM * bs.MIN_AIM
-        curv = 2.0 * ly / L2 if apuntando else 0.0
+        aiming = L2 > bs.MIN_AIM * bs.MIN_AIM
+        curv = 2.0 * ly / L2 if aiming else 0.0
         term = -bs.K_XTE * xte_s
         term = max(-bs.XTE_CURV_MAX, min(bs.XTE_CURV_MAX, term))
         curv += term
@@ -58,11 +52,11 @@ def simula(P, g, tau, la_min, la_k, la_max):
 
         head_err = abs(bs.wrap(math.atan2(dy, dx) - th))
         v = bs.V_MAX / (1.0 + bs.K_CURVE * abs(curv))
-        girando = apuntando and head_err > bs.ALIGN_TH
-        if girando:
+        turning = aiming and head_err > bs.ALIGN_TH
+        if turning:
             v = 0.0
         w_cmd = curv * max(v, bs.W_V_FLOOR)
-        if girando:
+        if turning:
             w_cmd = math.copysign(bs.W_MAX, bs.wrap(math.atan2(dy, dx) - th))
         w_cmd = max(-bs.W_MAX, min(bs.W_MAX, w_cmd))
         v = max(0.0, min(bs.V_MAX, v))
@@ -71,41 +65,41 @@ def simula(P, g, tau, la_min, la_k, la_max):
         th = bs.wrap(th + w_real * bs.DT)
         x += v * math.cos(th) * bs.DT
         y += v * math.sin(th) * bs.DT
-        recorrido += v * bs.DT
-        giro += abs(w_real) * bs.DT
+        travelled += v * bs.DT
+        turn += abs(w_real) * bs.DT
         vs.append(v)
         v_prev = v
 
     xtes, c, vs = np.array(xtes), np.array(curvs), np.array(vs)
     mov = vs > 0.15
-    cruces = int(np.sum(np.diff(np.sign(c)) != 0)) / max(recorrido, 1e-6)
+    crossings = int(np.sum(np.diff(np.sign(c)) != 0)) / max(travelled, 1e-6)
     return dict(med=float(xtes.mean()), p95=float(np.percentile(xtes, 95)),
-                mx=float(xtes.max()), osc=cruces,
+                mx=float(xtes.max()), osc=crossings,
                 v=float(vs[mov].mean()) if mov.any() else 0.0,
-                giro_m=math.degrees(giro) / max(recorrido, 1e-6))
+                turn_m=math.degrees(turn) / max(travelled, 1e-6))
 
 
 def main():
-    P = bs.carga_ruta()
-    plantas = {}
-    for nombre, d in bs.CORRIDAS:
-        g, tau, _ = bs.identifica(d)
-        plantas[nombre] = (g, tau)
+    P = bs.load_route()
+    plants = {}
+    for name, d in bs.RUNS:
+        g, tau, _ = bs.identify(d)
+        plants[name] = (g, tau)
 
-    rejilla = [(0.6, 1.6, 1.6), (0.5, 1.3, 1.4), (0.4, 1.0, 1.2),
+    grid = [(0.6, 1.6, 1.6), (0.5, 1.3, 1.4), (0.4, 1.0, 1.2),
                (0.35, 0.9, 1.1), (0.3, 0.8, 1.0), (0.25, 0.6, 0.9),
                (0.2, 0.5, 0.8)]
     print('%-14s %20s %8s %8s %8s %8s %8s %9s' %
-          ('planta', 'L = min + k*v (tope)', 'xte med', 'p95', 'max',
-           'v [m/s]', 'giro/m', 'cruces/m'))
-    for nombre, (g, tau) in plantas.items():
-        for lmin, lk, lmax in rejilla:
-            r = simula(P, g, tau, lmin, lk, lmax)
+          ('plant', 'L = min + k*v (cap)', 'xte mean', 'p95', 'max',
+           'v [m/s]', 'turn/m', 'crossings/m'))
+    for name, (g, tau) in plants.items():
+        for lmin, lk, lmax in grid:
+            r = simulate(P, g, tau, lmin, lk, lmax)
             et = '%.2f + %.1f v (%.1f)' % (lmin, lk, lmax)
             print('%-14s %20s %8.3f %8.3f %8.3f %8.3f %8.2f %9.2f%s' %
-                  (nombre, et, r['med'], r['p95'], r['mx'], r['v'],
-                   r['giro_m'], r['osc'],
-                   '  <- hoy' if (lmin, lk, lmax) == (0.6, 1.6, 1.6) else ''))
+                  (name, et, r['med'], r['p95'], r['mx'], r['v'],
+                   r['turn_m'], r['osc'],
+                   '  <- current' if (lmin, lk, lmax) == (0.6, 1.6, 1.6) else ''))
         print()
 
 

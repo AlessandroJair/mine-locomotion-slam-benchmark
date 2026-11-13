@@ -1,20 +1,11 @@
 <?xml version="1.0" ?>
 <sdf version="1.5">
   <model name="husky">
-  <!-- ==================== MASS MATCHING ====================
-       Every <mass> and every inertia component in this file has been
-       multiplied by 0.994392 = 45.0 / 45.2538 so that the three compared
-       platforms have the same total mass (45.0 kg); this model natively
-       weighed 45.2538 kg.  Uniform scaling leaves the centre of gravity and
-       all geometry untouched.  SDF has no expression support, so the
-       literals are pre-multiplied - divide by 0.994392 to recover the native
-       model.
-       ============================================================ -->
+
     <pose>0 0 .5 0 0 0</pose>
-    
-    <!-- Main Chassis -->
+
     <link name="base_link">
-      <!-- Physics -->
+
       <collision name="collision">
         <pose>0 0 0.1 0 0 0</pose>
         <geometry>
@@ -35,9 +26,7 @@
           <izz>2.11219</izz>
         </inertia>
       </inertial>
-      
-      <!-- Visual -->
-      <!-- Base frame -->
+
       <visual name="base">
         <pose>0 0 0 0 0 0</pose>
         <geometry>
@@ -51,8 +40,7 @@
           </script>
         </material>
       </visual>
-      
-      <!-- Top Plate -->
+
       <visual name="top_plate">
         <pose>0 0 0 0 0 0</pose>
         <geometry>
@@ -66,8 +54,7 @@
           </script>
         </material>
       </visual>
-      
-      <!-- Front Bumper -->
+
       <visual name="front_bumper">
         <pose>0.47 0 0.091 0 0 0</pose>
         <geometry>
@@ -81,8 +68,7 @@
           </script>
         </material>
       </visual>
-      
-      <!-- Rear Bumper -->
+
       <visual name="rear_bumper">
         <pose>-0.47 0 0.091 0 0 3.141</pose>
         <geometry>
@@ -96,8 +82,7 @@
           </script>
         </material>
       </visual>
-      
-      <!-- User Rail -->
+
       <visual name="user_rail">
         <pose>0.272 0 0.245 0 0 0</pose>
         <geometry>
@@ -113,38 +98,8 @@
       </visual>
     </link>
 
-    <!-- ================= VELODYNE VLP-16 LIDAR ================= -->
     <link name="velodyne_base_link">
-      <!-- SENSOR STANDARDIZATION (see robot_metrics/README.md section 1.5).
-           Native pose was "0 0 0.4", i.e. 0.4 + 0.0377 (internal sensor pose)
-           - (-0.1428) (contact plane) = 0.5805 m above the wheel contact plane.
-           All three platforms are referred to a COMMON ray-origin height so
-           that a given chassis tilt displaces every LiDAR by the same amount:
 
-             z_link = 0.9000 + (-0.1428) - 0.0377 = 0.7195
-
-           RAISED FROM 0.8248 m TO 0.9000 m on 2026-08-26.  0.8248 m was the
-           Rocker-Bogie's native height and it sits so close to the chassis
-           tops that the LOWEST of the 16 rings clips the robot's own geometry:
-           swept over the visuals of every link, the -15 deg ring was blocked
-           by 7.5 deg here (by camera_link, at r = 0.371 m), and 0.87% of the
-           sphere came back empty.  The monolithic gpu_ray never showed it -
-           Gazebo does not let a ray sensor see the visual of its own link, and
-           the Velodyne hangs off exactly that link - but the sliced LiDAR's
-           wedge rides on a link of its own (velodyne_rotor_link), so the whole
-           robot turns opaque to it and those rings simply vanish.  At 0.9000 m
-           every ring clears every part of all three chassis: margin 3.5 deg
-           here, 5.3 deg on the tracked, 4.2 deg on the Rocker-Bogie.
-
-           The 0.83 kg sensor mass is retained at the new height; the mast that
-           carries it is treated as massless (see README section 1.5).
-
-           KEEP IN SYNC with differential/urdf_xacro/husky.urdf.xacro.  This
-           SDF is what Gazebo spawns; the xacro is what robot_state_publisher
-           turns into TF.  They disagreed by 0.2443 m until 2026-08-26 - the
-           xacro still carried the native 0.4 - so every cloud was transformed
-           as if its rays had left a quarter of a metre below where they
-           actually did. -->
       <pose>0 0 0.7195 0 0 0</pose>
       <inertial>
         <mass>0.825345</mass>
@@ -158,8 +113,7 @@
           <izz>0.000994392</izz>
         </inertia>
       </inertial>
-      
-      <!-- Visual del Velodyne -->
+
       <collision name='velodyne_base_collision'>
         <geometry>
           <cylinder>
@@ -168,7 +122,7 @@
           </cylinder>
         </geometry>
       </collision>
-      
+
       <visual name='velodyne_base_visual'>
         <geometry>
           <cylinder>
@@ -182,8 +136,7 @@
           <specular>0.1 0.1 0.1 1</specular>
         </material>
       </visual>
-      
-      <!-- Sensor LiDAR Velodyne VLP-16 -->
+
       <sensor name='velodyne-VLP16' type='gpu_ray'>
         <pose>0 0 0.0377 0 0 0</pose>
         <visualize>false</visualize>
@@ -208,21 +161,7 @@
             <max>130.0</max>
             <resolution>0.001</resolution>
           </range>
-          <!-- ==================== LIDAR NOISE ====================
-               Single seeded source.  This model used to declare 0.008 here AND
-               0.008 in the plugin's <gaussianNoise> below: two independent
-               Gaussians that add in quadrature, so the LiDAR actually saw
-               0.008*sqrt(2) = 0.011314 m, not the 0.008 the paper would state.
-               Worse, the plugin's half was outside any seed - symbol inspection
-               shows libgazebo_ros_velodyne_gpu_laser.so imports the C library's
-               rand(), while this <noise> block goes through Gazebo's
-               ignition::math::Rand, which the gzserver seed option does
-               control.
 
-               The effective noise level is deliberately UNCHANGED at 0.011314 m
-               so this does not alter the experiment; it is simply moved
-               entirely into the seeded generator and stated correctly.
-               ==================================================== -->
           <noise>
             <type>gaussian</type>
             <mean>0.0</mean>
@@ -235,24 +174,19 @@
           <frameName>husky/velodyne_base_link</frameName>
           <min_range>0.9</min_range>
           <max_range>130.0</max_range>
-          <!-- Zero: all LiDAR noise now comes from the seeded <noise> block. -->
+
           <gaussianNoise>0.0</gaussianNoise>
         </plugin>
       </sensor>
     </link>
 
-    <!-- Joint para montar el Velodyne al Husky -->
     <joint name='velodyne_base_mount_joint' type='fixed'>
       <parent>base_link</parent>
       <child>velodyne_base_link</child>
     </joint>
 
-    <!-- ================= IMU SENSOR ================= -->
     <link name='imu_link'>
-      <!-- SENSOR STANDARDIZATION: el IMU va en el CENTRO DE MASAS; el
-           razonamiento completo esta en model/differential/model.sdf, que es
-           el fichero que Gazebo spawnea.  Esta copia existe solo para que
-           extract_robot_specs.py lea lo mismo.  MUST MATCH aquel. -->
+
       <pose>-0.063983 -0.000629 0.199726 0 0 0</pose>
       <inertial>
         <mass>0.0149159</mass>
@@ -265,7 +199,7 @@
           <izz>9.94392e-05</izz>
         </inertia>
       </inertial>
-      
+
       <collision name='imu_collision'>
         <geometry>
           <box>
@@ -273,7 +207,7 @@
           </box>
         </geometry>
       </collision>
-      
+
       <visual name='imu_visual'>
         <geometry>
           <box>
@@ -285,8 +219,7 @@
           <diffuse>0.3 0.3 0.3 1</diffuse>
         </material>
       </visual>
-      
-      <!-- Sensor IMU -->
+
       <sensor name='imu_sensor' type='imu'>
         <always_on>1</always_on>
         <update_rate>100</update_rate>
@@ -363,7 +296,7 @@
             </z>
           </linear_acceleration>
         </imu>
-        
+
         <plugin name='imu_plugin' filename='libgazebo_ros_imu_sensor.so'>
           <topicName>/imu/data_raw</topicName>
           <bodyName>imu_link</bodyName>
@@ -382,9 +315,6 @@
       <child>imu_link</child>
     </joint>
 
-    <!-- ================= WHEELS ================= -->
-    
-    <!-- Back Left Wheel -->
     <link name="back_left_wheel">
       <pose>-0.256 0.285475 0.035 0 0 0</pose>
       <inertial>
@@ -433,7 +363,7 @@
         </material>
       </visual>
     </link>
-    
+
     <joint name="back_left_joint" type="revolute">
       <parent>base_link</parent>
       <child>back_left_wheel</child>
@@ -450,8 +380,7 @@
         </ode>
       </physics>
     </joint>
-    
-    <!-- Back Right Wheel -->
+
     <link name="back_right_wheel">
       <pose>-0.256 -0.285475 0.035 0 0 0</pose>
       <inertial>
@@ -500,7 +429,7 @@
         </material>
       </visual>
     </link>
-    
+
     <joint name="back_right_joint" type="revolute">
       <parent>base_link</parent>
       <child>back_right_wheel</child>
@@ -517,8 +446,7 @@
         </ode>
       </physics>
     </joint>
-    
-    <!-- Front Left Wheel -->
+
     <link name="front_left_wheel">
       <pose>0.256 0.285475 0.035 0 0 0</pose>
       <inertial>
@@ -567,7 +495,7 @@
         </material>
       </visual>
     </link>
-    
+
     <joint name="front_left_joint" type="revolute">
       <parent>base_link</parent>
       <child>front_left_wheel</child>
@@ -584,8 +512,7 @@
         </ode>
       </physics>
     </joint>
-    
-    <!-- Front Right Wheel -->
+
     <link name="front_right_wheel">
       <pose>0.256 -0.285475 0.035 0 0 0</pose>
       <inertial>
@@ -634,7 +561,7 @@
         </material>
       </visual>
     </link>
-    
+
     <joint name="front_right_joint" type="revolute">
       <parent>base_link</parent>
       <child>front_right_wheel</child>
@@ -651,18 +578,9 @@
         </ode>
       </physics>
     </joint>
-    
-    <!-- ================= CAMERA ================= -->
 
     <link name='camera_link'>
-      <!-- SENSOR STANDARDIZATION: native "0.52 0 0.35". Referred to the
-           Rocker-Bogie camera pose, which sits 0.3543 m ahead of the contact
-           polygon centre and 0.7607 m above the contact plane:
-             x = 0.3543 (this model's contact polygon is centred on x = 0)
-             z = 0.7607 + (-0.1428) = 0.6179
-           Forward is +x here, whereas the Rocker-Bogie's body frame has
-           forward = -x, hence the sign difference in x and the absence of the
-           yaw = pi that the Rocker-Bogie camera needs. -->
+
       <pose>0.3543 0 0.6179 0 0 0</pose>
       <inertial>
         <mass>0.00994392</mass>
@@ -696,7 +614,6 @@
         </material>
       </visual>
 
-      <!-- Sensor de Camara -->
       <sensor name='camera_sensor' type='camera'>
         <update_rate>10</update_rate>
         <camera name='head'>
@@ -738,7 +655,6 @@
       <child>camera_link</child>
     </joint>
 
-    <!-- Optical frame -->
     <link name='camera_optical_frame'>
       <pose relative_to="camera_link">0 0 0 -1.5707963267948966 0 -1.5707963267948966</pose>
       <inertial>
@@ -759,30 +675,6 @@
       <child>camera_optical_frame</child>
     </joint>
 
-    <!-- ================= CONTROLLER PLUGIN ================= -->
-    <!--
-      gazebo_ros_control, the SAME loop the Rocker-Bogie and the Tracked
-      platform run.  This replaced libgazebo_ros_skid_steer_drive.so.
-
-      Why the plugin had to go: it does not run a controller at all.  It writes
-      a target velocity and an fmax straight onto the ODE joint motor, which is
-      a RIGID velocity source - it tracks the command with ZERO droop until it
-      saturates at fmax.  The other two platforms reach their torque ceiling
-      through a soft PID velocity loop that sags under load.  Equalising the
-      torque ceilings did not make the three comparable while one of them had a
-      fundamentally different response to load; K_F was infinite here and
-      2333.98 N/(m/s) on the other two.  See the velocity_loop section of
-      sim_config.yaml for the gains, which are derived from that same K_F.
-
-      Two per-platform command-path fudges went with the plugin:
-        - a 2.0 m/s^2 command slew rate the other two never had;
-        - the plugin's own odometry, already disabled because the study takes
-          odometry from RTAB-Map.
-      cmd_vel is now converted to wheel velocities by differential/scripts/
-      twist_to_wheels.py, mirroring twist_to_tracks.py on the tracked platform,
-      and joint states come from joint_state_controller instead of the fake
-      joint_state_publisher that used to stand in for them.
-    -->
     <plugin name='gazebo_ros_control' filename='libgazebo_ros_control.so'>
       <robotNamespace>/husky</robotNamespace>
       <robotSimType>gazebo_ros_control/DefaultRobotHWSim</robotSimType>

@@ -1,12 +1,7 @@
-# Parametros comunes para global y local costmap
-# Footprint del tracked robot (igualado al Husky: 1.0m x 0.60m)
 footprint: [[-0.50,-0.30],[-0.50,0.30],[0.50,0.30],[0.50,-0.30]]
 
-robot_radius: 0.0  # Se usa footprint en lugar de radio
+robot_radius: 0.0
 
-# Fuente de obstaculos: nube ya segmentada por rtabmap_util/obstacles_detection
-# (ver move_base.launch).  Filtro de altura desactivado a proposito: el suelo,
-# incluido el suelo en pendiente, ya viene quitado.
 observation_sources: obstacle_cloud
 
 obstacle_cloud:

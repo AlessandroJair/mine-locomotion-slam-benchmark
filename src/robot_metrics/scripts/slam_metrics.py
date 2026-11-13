@@ -1,76 +1,12 @@
 #!/usr/bin/env python3
-"""Trajectory-error metrics for the three-platform comparison.
-
-Everything here is numpy-only on purpose: the workstation running the
-simulations has no scipy, and a dependency that has to be installed before the
-paper's numbers can be reproduced is a dependency that will not be installed.
-
-WHAT IS COMPUTED, AND WHY IT IS SPLIT
-=====================================
-A single scalar "ATE in metres" hides the effect the paper is actually arguing
-for.  A platform that pitches and rolls its sensor mast degrades the ROTATIONAL
-part of the estimate first; the translational error is a downstream consequence
-that accumulates over distance.  So every metric is reported as a translational
-and a rotational component:
-
-  ATE  absolute trajectory error, after aligning the estimate to ground truth
-       - ate_trans  [m]    ||t_gt,i - t_est,i||
-       - ate_rot    [rad]  angle of R_gt,i^T R_est,i
-       Global consistency of the whole trajectory.
-
-  RPE  relative pose error over a fixed travelled distance delta
-       - rpe_trans  [m]    translation of the relative-pose residual
-       - rpe_rot    [rad]  rotation of the same residual
-       Local drift rate, independent of where earlier errors put the estimate.
-       Reported per delta metres of travel (default 1 m), which is the fair
-       comparison when platforms cover the route at different speeds.
-
-ALIGNMENT
-=========
-ATE is reported two ways because they answer different questions:
-
-  origin-aligned  the estimate is placed at the ground-truth start pose, and
-                  nothing else is fitted.  This is what a navigation stack
-                  actually experiences, and it is what the drift plots use.
-  Umeyama-aligned the rigid SE(3) transform minimising the sum of squared
-                  position residuals over the whole run (Umeyama 1991,
-                  without scale, since these are metric sensors).  This is the
-                  convention used by the TUM/KITTI tooling, so the numbers are
-                  comparable with the SLAM literature.
-
-Both are reported.  If they disagree strongly the run has a large constant
-offset, which is worth knowing.
-
-BODY-FRAME CORRECTION
-=====================
-Before any of this, both trajectories are rotated about their own z so that
-each pose's x axis points along the direction that trajectory actually travels,
-and the angle removed is reported as gt_yaw_offset_deg / est_yaw_offset_deg.
-
-This is not cosmetic.  gt_traj.tum stores /gazebo/model_states unmodified, and
-the Rocker-Bogie's URDF authors base_link facing -x, so its logged yaw is 180
-deg from its heading.  align_origin places the estimate using T_gt[0], and rpe
-takes relative motion in the body frame, so both inherited that 180 deg:
-measured on the 2026-08-25 campaign, ATE translational RMSE read 56.33 m and
-RPE 1.995 m/m for a run whose real trajectory error was 0.31 m.  1.995 is not a
-coincidence - it is the error of travelling one metre backwards, per metre.
-
-Expect gt_yaw_offset_deg near 0 for the differential and the tracked platform
-and near 180 for the Rocker-Bogie.  A value that is neither, or one that moves
-between runs of the same platform, means the estimate is not picking up a fixed
-convention and the numbers should not be trusted.
-"""
+"""Trajectory-error metrics for the three-platform comparison."""
 
 import math
 
 import numpy as np
 
-from metrics_io import ventanas_alta_frecuencia, vibration_magnitude
+from metrics_io import high_rate_windows, vibration_magnitude
 
-
-# ---------------------------------------------------------------------------
-# rotation helpers
-# ---------------------------------------------------------------------------
 
 def quat_to_rot(q):
     """(qx, qy, qz, qw) -> 3x3 rotation matrix."""
@@ -119,16 +55,8 @@ def poses_from_rpy(x, y, z, roll, pitch, yaw):
     return T
 
 
-# ---------------------------------------------------------------------------
-# alignment
-# ---------------------------------------------------------------------------
-
 def umeyama(src, dst, with_scale=False):
-    """Rigid transform mapping src onto dst (both Nx3), least squares.
-
-    Returns (R, t, s).  Umeyama (1991); the SVD-based solution, with the
-    reflection guard that a naive SVD solution gets wrong.
-    """
+    """Rigid transform mapping src onto dst (both Nx3), least squares."""
     src = np.asarray(src, dtype=float)
     dst = np.asarray(dst, dtype=float)
     mu_s = src.mean(axis=0)
@@ -154,37 +82,7 @@ def umeyama(src, dst, with_scale=False):
 
 
 def heading_offset(T, min_travel_m=1.0):
-    """Constant angle between a trajectory's logged yaw and where it travels.
-
-    Returns radians, positive when the logged yaw leads the direction of
-    travel.  Near 0 for a platform whose base_link faces the way it drives;
-    near pi for one that does not.
-
-    Why this is estimated instead of read from a per-platform constant: the
-    constant exists (base_yaw_offset, in run_campaign.sh) but nothing forces
-    the evaluation to agree with it, and a platform added later would inherit
-    the bug silently.  Measuring it from the trajectory cannot go out of date.
-
-    Each sample is WEIGHTED by the distance it covered, so a stationary
-    vehicle - which has no direction of travel - contributes nothing without
-    needing a cutoff anywhere.
-
-    THE CUTOFF THIS REPLACES.  The previous version kept only samples whose
-    step exceeded a fixed 20 mm.  That is not scale free: metrics.csv is
-    logged at 50 Hz, so at 0.45 m/s a sample advances 9 mm and the filter
-    rejected the ENTIRE trajectory, fell through its `< 20 samples` guard and
-    returned 0.0.  Silently, and only where it mattered - 0.0 is the right
-    answer for the two platforms whose base_link faces forward, so the defect
-    was invisible on them.  Measured 2026-09-02 on the SAME rocker_bogie
-    route: over one lap 1 sample cleared 20 mm, no correction was applied and
-    ATE read 61.03 m with RPE 2.0006 m/m; over two laps 32 samples cleared it,
-    the correction fired and ATE read 10.88 m.  The published number depended
-    on how many samples happened to cross the cutoff.
-
-    The average is circular, so it does not care that the values straddle
-    +-pi.  A trajectory that never covers min_travel_m has no heading to
-    measure and returns 0.0.
-    """
+    """Constant angle between a trajectory's logged yaw and where it travels."""
     d = np.diff(T[:, :2, 3], axis=0)
     step = np.hypot(d[:, 0], d[:, 1])
     if step.sum() < min_travel_m:
@@ -196,13 +94,7 @@ def heading_offset(T, min_travel_m=1.0):
                             np.sum(step * np.cos(diff))))
 
 def correct_body_frame(T, offset_rad):
-    """Rotate each pose about its own z so its x axis points along travel.
-
-    Post-multiplied, not pre-multiplied: the defect is a body-frame convention
-    - base_link built facing the wrong way - not a world-frame rotation.  For
-    a pure-yaw pose the two are identical; they differ once roll and pitch are
-    present, which on this terrain they always are.
-    """
+    """Rotate each pose about its own z so its x axis points along travel."""
     if abs(offset_rad) < 1e-9:
         return T
     c, s = math.cos(-offset_rad), math.sin(-offset_rad)
@@ -227,10 +119,6 @@ def align_umeyama(T_est, T_gt):
     return np.einsum('ij,njk->nik', delta, T_est)
 
 
-# ---------------------------------------------------------------------------
-# ATE / RPE
-# ---------------------------------------------------------------------------
-
 def ate(T_est_aligned, T_gt):
     """Per-sample absolute trajectory error, split into translation/rotation."""
     dt = T_gt[:, :3, 3] - T_est_aligned[:, :3, 3]
@@ -246,21 +134,12 @@ def _cumulative_distance(T):
 
 
 def rpe(T_est, T_gt, delta_m=1.0):
-    """Relative pose error over `delta_m` metres of ground-truth travel.
-
-    Using travelled distance rather than a sample count keeps the comparison
-    fair when the three platforms move at different speeds: a slower robot
-    would otherwise be evaluated over shorter relative motions and look better.
-
-    Returns (rpe_trans [m per delta], rpe_rot [rad per delta], pair_count).
-    """
+    """Relative pose error over `delta_m` metres of ground-truth travel."""
     s = _cumulative_distance(T_gt)
     n = len(s)
     if n < 2 or s[-1] < delta_m:
         return np.array([]), np.array([]), 0
 
-    # For each i, the first j with s[j] - s[i] >= delta_m.  s does not
-    # decrease, so the i that have a partner are a prefix.
     j_of = np.searchsorted(s, s + delta_m, side='left')
     i = np.flatnonzero(j_of < n)
     if not i.size:
@@ -270,8 +149,7 @@ def rpe(T_est, T_gt, delta_m=1.0):
 
 
 def relative_error(E_i, E_j, G_i, G_j):
-    """Residual of the relative motion i->j, estimate against ground truth,
-    for stacks of poses.  Returns (translation [m], rotation angle [rad])."""
+    """Residual of the relative motion i->j, estimate against ground truth,"""
     inv = np.linalg.inv
     err = inv(inv(G_i) @ G_j) @ (inv(E_i) @ E_j)
     tr = np.einsum('nii->n', err[:, :3, :3])
@@ -299,30 +177,9 @@ def summarize(trans, rot, prefix):
 
 
 def _pair_at_estimates(df, hr, col, tau=0.0):
-    """Una muestra por estimacion de odometria, con la verdad-terreno en SU
-    instante.
-
-    POR QUE.  metrics.csv va a 50 Hz y la odometria llega a 10 Hz, asi que
-    cada estimacion se repite ~5 filas mientras la verdad-terreno de esas filas
-    sigue avanzando.  Emparejar fila a fila cuenta como error lo que es solo
-    una estimacion que aun no se ha actualizado (hasta v * 100 ms).  Medido en
-    la campaña de swept_lidar: el RPE salia ~4 % mas alto en traslacion y
-    ~15 % en rotacion, igual en las tres plataformas.
-
-    Se toma la fila en que aparece cada estimacion nueva y la verdad-terreno
-    de gt_highrate (1 kHz) interpolada en ese instante.  Queda sin corregir la
-    latencia entre el barrido y la recepcion de su odometria: el logger no
-    guarda el stamp de cabecera, solo la hora de llegada.
-
-    Con `tau` la verdad-terreno se toma `tau` segundos ANTES de la llegada de
-    cada estimacion: la latencia supuesta entre el barrido y su odometria.
-
-    Devuelve (indices de fila, T_est, T_gt) de las estimaciones.
-    """
-    o = np.column_stack([df['odom_x'].values, df['odom_y'].values,
-                         df['odom_z'].values, col('odom_yaw')])
-    idx = np.flatnonzero(np.r_[True, np.any(np.diff(o, axis=0) != 0, axis=1)])
-    t = df['timestamp'].values[idx] - tau
+    """One sample per odometry estimate, with the ground truth at its own instant."""
+    idx = _estimate_rows(df, col)
+    t = estimate_times(df, idx) - tau
     th = hr['timestamp'].values
     order = np.argsort(th)
     th = th[order]
@@ -339,6 +196,28 @@ def _pair_at_estimates(df, hr, col, tau=0.0):
     return idx, T_est, T_gt
 
 
+def has_acquisition_stamps(df):
+    """Runs recorded with odom_stamp (the odometry header.stamp)."""
+    return 'odom_stamp' in df.columns and np.isfinite(df['odom_stamp']).any()
+
+
+def _estimate_rows(df, col):
+    """Row where each new estimate appears."""
+    if has_acquisition_stamps(df):
+        s = df['odom_stamp'].values
+        return np.flatnonzero(np.isfinite(s) & (np.r_[np.nan, s[:-1]] != s))
+    o = np.column_stack([df['odom_x'].values, df['odom_y'].values,
+                         df['odom_z'].values, col('odom_yaw')])
+    return np.flatnonzero(np.r_[True, np.any(np.diff(o, axis=0) != 0, axis=1)])
+
+
+def estimate_times(df, idx):
+    """Instant each estimate refers to: its acquisition stamp."""
+    if has_acquisition_stamps(df):
+        return df['odom_stamp'].values[idx]
+    return df['timestamp'].values[idx]
+
+
 def _body(T):
     return correct_body_frame(T, heading_offset(T))
 
@@ -347,15 +226,7 @@ LATENCY_GRID_S = np.arange(0.0, 0.2501, 0.01)
 
 
 def estimate_latency(df, hr, delta_m=1.0):
-    """Retardo de la verdad-terreno que minimiza el RPE traslacional.
-
-    El logger no guarda el stamp de cabecera de la odometria, solo su hora
-    de llegada, y entre el barrido y la llegada pasan el ensamblado y el ICP.
-    Sobre 1 m ese retardo pesa poco; sobre un barrido es mas de la mitad del
-    error (medido: RMS rotacional por barrido 0.60 -> 0.25 deg en el
-    diferencial al retrasar 108 ms).  Se estima por corrida en una rejilla de
-    10 ms; en la campana swept_lidar sale 66-146 ms segun la plataforma.
-    """
+    """Ground-truth delay that minimises the translational RPE."""
     best = (np.inf, 0.0)
     for tau in LATENCY_GRID_S:
         best = min(best, (rpe_at_delay(df, hr, tau, delta_m)[0], float(tau)))
@@ -368,18 +239,14 @@ def _colfn(df):
 
 
 def rpe_at_delay(df, hr, tau, delta_m=1.0):
-    """(RMSE trans [m/m], RMSE rot [rad/m]) del RPE por estimacion con la
-    verdad-terreno retrasada `tau`.  tau = 0 es el RPE de las tablas."""
+    """(RMSE trans [m/m], RMSE rot [rad/m]) of the per-estimate RPE at delay tau."""
     _, Te, Tg = _pair_at_estimates(df, hr, _colfn(df), tau)
     tr, ro, _ = rpe(_body(Te), _body(Tg), delta_m)
     return rmse(tr), rmse(ro)
 
 
 def ate_offset_sensitivity(df, hr):
-    """ATE alineado al inicio (RMSE, m) segun que correccion de rumbo reciba
-    la ESTIMACION: la suya propia (la de las tablas), la de la verdad-terreno,
-    o ninguna.  Critica de revision: si el delta de la estimacion absorbiera
-    el sesgo de rumbo que domina el ATE, las tres diferirian mucho."""
+    """Start-aligned ATE (RMSE, m) for each heading correction."""
     _, Te, Tg = _pair_at_estimates(df, hr, _colfn(df))
     d_gt, d_est = heading_offset(Tg), heading_offset(Te)
     G = correct_body_frame(Tg, d_gt)
@@ -393,28 +260,13 @@ def ate_offset_sensitivity(df, hr):
 
 
 def sweep_increments(df, hr, col, tau):
-    """Error de cada barrido: el incremento entre dos estimaciones seguidas
-    contra el de la verdad-terreno retrasada `tau`.
-
-    Es la respuesta de la correlacion por ventanas.  La anterior, el RPE del
-    metro SIGUIENTE, mira ~2 s (unos 22 barridos) hacia delante desde una
-    ventana de 100 ms: predictor y respuesta no cubrian el mismo intervalo
-    (critica de revision).  Aqui el intervalo es el mismo: el barrido que
-    produjo la estimacion k+1 ocupa, en la verdad-terreno retrasada, el
-    intervalo [t_k, t_k+1).
-
-    Devuelve dict de arrays por barrido: t0, t1 (hora de la verdad-terreno,
-    ya retrasada), trans [m], rot [deg], speed [m/s], y el ATE (alineado al
-    inicio) al final de cada barrido, para el crecimiento del ATE.
-    """
+    """Error of each sweep: the increment between two consecutive estimates."""
     idx, Te, Tg = _pair_at_estimates(df, hr, col, tau)
     Te, Tg = _body(Te), _body(Tg)
-    t = df['timestamp'].values[idx] - tau
+    t = estimate_times(df, idx) - tau
     tr, ro = relative_error(Te[:-1], Te[1:], Tg[:-1], Tg[1:])
     dt = np.diff(t)
     ate_t, ate_r = ate(align_origin(Te, Tg), Tg)
-    # Tiempo de proceso de RTAB-Map de la estimacion k+1 (OdomInfo), para
-    # validar tau y medir su jitter barrido a barrido.
     proc = (df['slam_processing_time'].values[idx[1:]]
             if 'slam_processing_time' in df.columns else np.full(len(idx) - 1, np.nan))
     return {'t0': t[:-1], 't1': t[1:], 'trans': tr, 'rot': np.degrees(ro),
@@ -426,16 +278,7 @@ def sweep_increments(df, hr, col, tau):
 
 
 def evaluate(df, rpe_delta_m=1.0, hr=None):
-    """Full trajectory evaluation for one run.
-
-    `df` must carry gt_x/gt_y/gt_z, gt_roll/gt_pitch/gt_yaw and the matching
-    odom_* columns (already unit-stripped by metrics_io.load_metrics).
-
-    With `hr` (gt_highrate) the errors are computed once per odometry estimate
-    against the interpolated ground truth (_pair_at_estimates) and the
-    per-sample series are held over the 50 Hz rows while each estimate is in
-    force.  Without it, rows are paired as logged.
-    """
+    """Full trajectory evaluation for one run."""
     need = ['gt_x', 'gt_y', 'gt_z', 'odom_x', 'odom_y', 'odom_z']
     if any(c not in df.columns for c in need) or len(df) < 10:
         return None
@@ -449,7 +292,6 @@ def evaluate(df, rpe_delta_m=1.0, hr=None):
                                col('gt_pitch'), col('gt_yaw'))
     if hr is not None:
         idx, T_est, T_gt = _pair_at_estimates(df, hr, col)
-        # fila -> estimacion vigente en esa fila
         held = np.searchsorted(idx, np.arange(len(df)), side='right') - 1
     else:
         T_gt = T_gt_rows
@@ -458,12 +300,6 @@ def evaluate(df, rpe_delta_m=1.0, hr=None):
                                col('odom_pitch'), col('odom_yaw'))
         held = np.arange(len(df))
 
-    # A platform whose base_link does not face the way it drives logs a yaw that
-    # is a constant angle from its direction of travel, and align_origin, rpe
-    # and final_drift all take that yaw as their frame of reference.  Measured
-    # on rocker_bogie, whose URDF faces -x: ATE 56.33 m and RPE 1.995 m/m, both
-    # pure artefact, against a true 0.31 m.  Correct both trajectories onto
-    # their own direction of travel before anything is measured.
     res = {}
     off_gt = heading_offset(T_gt)
     off_est = heading_offset(T_est)
@@ -486,44 +322,29 @@ def evaluate(df, rpe_delta_m=1.0, hr=None):
     res.update(summarize(rt, rr, 'rpe'))
     res['rpe_pairs'] = npairs
     res['rpe_delta_m'] = rpe_delta_m
-    # Serie por muestra del RPE rotacional, para poder mirarlo POR VENTANA en
-    # vez de solo como un RMSE de toda la corrida.  rpe() empareja la muestra i
-    # con la primera que esta delta_m mas alla; como la distancia acumulada no
-    # decrece, los pares que existen son exactamente los primeros len(rr), y al
-    # final de la trayectoria ya no queda un metro por delante.  Ese hueco se
-    # deja en NaN, no en cero: un cero se promediaria como si fuese un acierto.
-    serie_rot = np.full(len(T_gt), np.nan)
-    serie_rot[:len(rr)] = np.degrees(rr)
-    res['rpe_rot_series'] = serie_rot[held]
-    serie_tr = np.full(len(T_gt), np.nan)
-    serie_tr[:len(rt)] = rt
-    res['rpe_trans_series'] = serie_tr[held]
+    rot_series = np.full(len(T_gt), np.nan)
+    rot_series[:len(rr)] = np.degrees(rr)
+    res['rpe_rot_series'] = rot_series[held]
+    trans_series = np.full(len(T_gt), np.nan)
+    trans_series[:len(rt)] = rt
+    res['rpe_trans_series'] = trans_series[held]
 
-    # Distancia de la verdad-terreno fila a fila (50 Hz), que no depende del
-    # emparejamiento; el drift final, de la ultima estimacion.
     dist = _cumulative_distance(T_gt_rows)
     res['gt_distance_m'] = float(dist[-1])
     res['distance_series'] = dist
     res['final_drift_m'] = float(np.linalg.norm(
         T_gt[-1, :3, 3] - T_org[-1, :3, 3]))
-    # Drift expressed as a fraction of distance travelled is the number that
-    # can be compared against other papers.
     res['drift_pct_of_distance'] = (
         100.0 * res['final_drift_m'] / dist[-1] if dist[-1] > 0 else float('nan'))
 
-    # Error por barrido para la correlacion por ventanas, con la latencia
-    # estimada y, como sensibilidad, sin ella.
     if hr is not None:
-        res['latency_s'] = estimate_latency(df, hr, rpe_delta_m)
+        res['latency_s'] = (0.0 if has_acquisition_stamps(df)
+                            else estimate_latency(df, hr, rpe_delta_m))
         res['sweeps'] = sweep_increments(df, hr, col, res['latency_s'])
         res['sweeps_noshift'] = sweep_increments(df, hr, col, 0.0)
 
     return res
 
-
-# ---------------------------------------------------------------------------
-# stability <-> SLAM-error correlation
-# ---------------------------------------------------------------------------
 
 def pearson(x, y):
     x = np.asarray(x, dtype=float)
@@ -536,18 +357,7 @@ def pearson(x, y):
 
 
 def partial_correlation(x, y, z):
-    """r(x, y | z): la correlacion que queda tras descontar z de ambas.
-
-    POR QUE HACE FALTA AQUI.  La agitacion del chasis y el error por metro
-    comparten una causa obvia: la velocidad.  Ir mas rapido zarandea mas el
-    chasis Y deja menos barridos por metro recorrido, asi que una r cruda
-    entre agitacion y RPE puede ser en buena parte la velocidad mirandose al
-    espejo.  La parcial responde a la pregunta que de verdad se hace el
-    paper: a IGUALDAD de velocidad, un chasis mas agitado estima peor?
-
-    Formula estandar a partir de las tres correlaciones simples; no hace
-    falta scipy.  Devuelve (r, n) como pearson().
-    """
+    """r(x, y | z): the correlation left after removing z from both."""
     r_xy, n = pearson(x, y)
     r_xz, _ = pearson(x, z)
     r_yz, _ = pearson(y, z)
@@ -560,18 +370,7 @@ def partial_correlation(x, y, z):
 
 
 def bootstrap_ci(x, y, n_boot=2000, alpha=0.05, seed=0, block=1):
-    """Percentile bootstrap CI for Pearson r.
-
-    Used instead of an analytic p-value so that no scipy dependency is needed;
-    it also makes no normality assumption, which windowed IMU statistics
-    certainly do not satisfy.
-
-    `block` > 1 gives a moving-block bootstrap: consecutive windows are
-    autocorrelated (the terrain changes over metres, not over one sweep), and
-    resampling them one by one treats them as independent and makes the
-    interval too narrow.  Measured on the 1 m RPE response: iid +-0.04,
-    5 s blocks +-0.09.
-    """
+    """Percentile bootstrap CI for Pearson r."""
     x = np.asarray(x, dtype=float)
     y = np.asarray(y, dtype=float)
     ok = np.isfinite(x) & np.isfinite(y)
@@ -598,38 +397,16 @@ def bootstrap_ci(x, y, n_boot=2000, alpha=0.05, seed=0, block=1):
             float(np.percentile(rs, 100 * (1 - alpha / 2))))
 
 
-def _media_sin_nan(v):
-    """Media de v ignorando los NaN; NaN si no queda ninguna muestra.
-
-    np.nanmean sobre un vector entero de NaN avisa por stderr y devuelve NaN
-    de todas formas; la ultima ventana de la corrida, que se queda sin par de
-    RPE, es exactamente ese caso y saldria en cada corrida.
-    """
+def _nanmean_or_nan(v):
+    """Mean of v ignoring NaN; NaN if no sample is left."""
     v = v[np.isfinite(v)]
     return float(np.mean(v)) if v.size else float('nan')
 
 
 def stability_error_correlation(df, ate_trans, window_s=None, hr=None,
                                 ate_rot=None, rpe_rot=None,
-                                rpe_trans=None, con_ci=True):
-    """Correlate chassis attitude agitation with instantaneous SLAM error.
-
-    This is the quantitative evidence for the paper's central claim that
-    stability drives SLAM performance.  Both signals are reduced to
-    non-overlapping windows of `window_s` seconds:
-
-        predictor : std(pitch) and std(roll) inside the window, and the RMS of
-                    their rates of change - i.e. how much the mast moved, not
-                    where it was;
-        response  : the mean instantaneous ATE inside the same window, and the
-                    growth of that error across the window (which is closer to
-                    a local drift rate than the absolute value).
-
-    Correlating windowed statistics rather than raw samples matters: the raw
-    ATE is a slowly-drifting integral, so a sample-wise correlation against a
-    zero-mean vibration signal is dominated by autocorrelation and reports a
-    meaningless number.
-    """
+                                rpe_trans=None, with_ci=True):
+    """Correlate chassis attitude agitation with instantaneous SLAM error."""
     if 'timestamp' not in df.columns or len(df) < 20:
         return None
 
@@ -638,89 +415,52 @@ def stability_error_correlation(df, ate_trans, window_s=None, hr=None,
     n = min(len(t), len(ate_trans))
     t = t[:n]
     err = np.asarray(ate_trans[:n], dtype=float)
-    # ATE rotacional por ventana, en grados.  Se anade 2026-09-02: la
-    # correlacion se venia mirando solo contra el error de TRASLACION, y la
-    # pregunta que interesa -si el chasis sacudido degrada la estimacion- se
-    # responde antes en el rumbo, que es lo que un LiDAR de barrido pierde
-    # primero.  None en corridas viejas y entonces la columna sale NaN.
     err_ro = (np.degrees(np.asarray(ate_rot[:n], dtype=float))
               if ate_rot is not None else np.full(n, np.nan))
-    # RPE rotacional por ventana, en grados por metro recorrido.  Se anade
-    # 2026-09-03.  El ATE rotacional de la linea anterior es un error
-    # ABSOLUTO: cuando el rumbo ya se ha ido sigue siendo grande aunque el
-    # tramo actual se estime perfecto, asi que correlacionarlo con lo que
-    # agita el chasis AHORA mezcla la historia con el presente.  El RPE es
-    # local por construccion -movimiento relativo sobre un metro- y es por
-    # tanto el que responde a "esta sacudida, en esta ventana, cuanto costo".
-    # None en corridas viejas, y entonces la columna sale NaN.
     rpe_ro = (np.asarray(rpe_rot[:n], dtype=float)
               if rpe_rot is not None else np.full(n, np.nan))
     rpe_tr = (np.asarray(rpe_trans[:n], dtype=float)
               if rpe_trans is not None else np.full(n, np.nan))
-    # Velocidad por ventana, para poder descontarla en la correlacion parcial.
-    # Del twist de la verdad-terreno cuando esta, que no lleva ruido de sensor.
     if 'gt_vx' in df.columns and 'gt_vy' in df.columns:
         vel = np.hypot(df['gt_vx'].values[:n], df['gt_vy'].values[:n])
     else:
         vel = np.full(n, np.nan)
-    # Actitud de la verdad-terreno: ver la nota de VIBRACION mas abajo.
     pitch = (df['gt_pitch'] if 'gt_pitch' in df.columns else df['pitch']).values[:n]
     roll = (df['gt_roll'] if 'gt_roll' in df.columns else df['roll']).values[:n]
     yaw = np.unwrap((df['gt_yaw'] if 'gt_yaw' in df.columns
                      else df['yaw']).values[:n])
 
-    # VIBRACION.  La misma definicion que las tablas y que las figuras, porque
-    # sale de la misma funcion: metrics_io.vibration_magnitude, o sea |gt_a|.
-    # La agitacion de actitud dice cuanto se BALANCEO el chasis; esto dice
-    # cuanta aceleracion propia se llevo dentro de la ventana.
-    #
-    # Sin reserva al IMU: hasta 2026-09-04 este bloque caia a
-    # `|(a_x, a_y, a_z - 9.81)|` en las corridas viejas, y esa cifra es en su
-    # mayor parte la proyeccion de g que el cabeceo deja sin quitar, con un
-    # RMS de ~1.9 m/s^2 en la ruta de la mina.  Ahora sale NaN, pearson()
-    # descarta las ventanas no finitas y la casilla queda en n/a.
-    vib_muestra = vibration_magnitude(df)[:n]
+    vib_sample = vibration_magnitude(df)[:n]
 
-    # VENTANA.  100 ms cuando hay gt_highrate, 1 s cuando no.
-    #
-    # 1 s no corresponde a nada del sistema: el LiDAR barre a 10 Hz -100 ms
-    # por nube- y el troceado emite a 400 Hz, asi que una ventana de 1 s
-    # promedia diez barridos y borra la variacion por barrido, que es
-    # justamente la que produce distorsion de movimiento.  Era 1 s porque a
-    # los 50 Hz de metrics.csv una de 100 ms tiene 5 muestras, el corte de
-    # m.sum() < 5.  Con gt_highrate a 1000 Hz lleva 100.
     hr_win = {}
     if window_s is None:
         window_s = 0.1 if hr is not None else 1.0
     if hr is not None:
-        hr_win = ventanas_alta_frecuencia(hr, df['timestamp'].values[0],
+        hr_win = high_rate_windows(hr, df['timestamp'].values[0],
                                           window_s)
 
     edges = np.arange(0.0, t[-1] + window_s, window_s)
     idx = np.digitize(t, edges) - 1
 
-    # A 100 ms sobre metrics.csv a 50 Hz quedan 5 muestras: suficiente para
-    # el crecimiento del error (e[-1] - e[0]) que es lo unico que sale de
-    # aqui cuando la agitacion viene de gt_highrate.
-    min_muestras = 3 if hr_win else 5
+    min_samples = 3 if hr_win else 5
 
     rows = []
     for k in range(len(edges) - 1):
         m = idx == k
-        if m.sum() < min_muestras:
+        if m.sum() < min_samples:
             continue
         p, r, e = pitch[m], roll[m], err[m]
-        clave = round(float(edges[k]), 6)
+        key = round(float(edges[k]), 6)
         if hr_win:
-            if clave not in hr_win:
+            if key not in hr_win:
                 continue
-            agit, vib, _n, yaw_std = hr_win[clave]
+            agit, vib, _n, yaw_std = hr_win[key]
             p_std = r_std = float('nan')
         else:
             p_std, r_std = float(np.std(p)), float(np.std(r))
             yaw_std = float(np.std(yaw[m]))
             agit = float(np.hypot(p_std, r_std))
-            v = vib_muestra[m]
+            v = vib_sample[m]
             v = v[np.isfinite(v)]
             vib = float(np.sqrt(np.mean(v ** 2))) if v.size else float('nan')
         rows.append({
@@ -735,15 +475,15 @@ def stability_error_correlation(df, ate_trans, window_s=None, hr=None,
             'ate_mean_m': float(np.mean(e)),
             'ate_growth_m': float(e[-1] - e[0]),
             'ate_rot_mean_deg': float(np.mean(err_ro[m])),
-            'rpe_rot_mean_deg_m': _media_sin_nan(rpe_ro[m]),
-            'rpe_trans_mean_m_m': _media_sin_nan(rpe_tr[m]),
-            'speed_mean_m_s': _media_sin_nan(vel[m]),
+            'rpe_rot_mean_deg_m': _nanmean_or_nan(rpe_ro[m]),
+            'rpe_trans_mean_m_m': _nanmean_or_nan(rpe_tr[m]),
+            'speed_mean_m_s': _nanmean_or_nan(vel[m]),
         })
 
     if len(rows) < 5:
         return None
     out = _correlate(rows, ('ate_mean_m', 'ate_growth_m', 'ate_rot_mean_deg',
-                            'rpe_rot_mean_deg_m', 'rpe_trans_mean_m_m'), con_ci)
+                            'rpe_rot_mean_deg_m', 'rpe_trans_mean_m_m'), with_ci)
     out['window_s'] = window_s
     return out
 
@@ -751,24 +491,8 @@ def stability_error_correlation(df, ate_trans, window_s=None, hr=None,
 BLOCK_S = 5.0
 
 
-def sweep_error_correlation(sw, hr, group=1, con_ci=True, cmd=None):
-    """Agitacion contra el error de los MISMOS barridos (sweep_increments).
-
-    Cada ventana son `group` barridos consecutivos: los predictores salen de
-    gt_highrate sobre [t0 del primero, t1 del ultimo) y la respuesta es la
-    SUMA del error de esos barridos, asi que predictor y respuesta cubren
-    siempre el mismo intervalo.  Con group > 1 la r sube, pero eso es lo que
-    se espera al promediar el ruido de registro de cada barrido, que no
-    depende de la agitacion; no demuestra por si solo un efecto acumulativo.
-
-    Barridos de menos de 50 ms o mas de 200 ms (huecos de la odometria) o con
-    menos de 20 muestras de verdad-terreno se descartan, y un grupo no cruza
-    un barrido descartado.
-
-    `cmd` = (t, omega_cmd) de metrics.csv: con el, la agitacion de guinada se
-    da tambien sin el giro MANDADO, sigma(psi - integral de omega_cmd)
-    (critica de revision: sigma_psi incluye las curvas de la ruta).
-    """
+def sweep_error_correlation(sw, hr, group=1, with_ci=True, cmd=None):
+    """Agitation against the error of the SAME sweeps (sweep_increments)."""
     t0, t1 = sw['t0'], sw['t1']
     dt = t1 - t0
     th = hr['timestamp'].values
@@ -792,12 +516,11 @@ def sweep_error_correlation(sw, hr, group=1, con_ci=True, cmd=None):
     j_of = np.searchsorted(th, t1)
     ok = (dt > 0.05) & (dt < 0.2) & (j_of - i_of > 20)
 
-    # grupos de `group` barridos validos y contiguos
     runs = np.split(np.arange(len(ok)), np.flatnonzero(np.diff(ok * 1)) + 1)
-    grupos = [g[k:k + group] for g in runs if ok[g[0]]
+    groups = [g[k:k + group] for g in runs if ok[g[0]]
               for k in range(0, len(g) - group + 1, group)]
     rows = []
-    for g in grupos:
+    for g in groups:
         i, j = i_of[g[0]], j_of[g[-1]]
         n = j - i
 
@@ -825,15 +548,14 @@ def sweep_error_correlation(sw, hr, group=1, con_ci=True, cmd=None):
         return None
     win = float(np.median(dt[ok])) * group
     out = _correlate(rows, ('ate_mean_m', 'ate_growth_m', 'ate_rot_mean_deg',
-                            'sweep_rot_deg', 'sweep_trans_m'), con_ci,
+                            'sweep_rot_deg', 'sweep_trans_m'), with_ci,
                      block=max(1, int(round(BLOCK_S / win))))
     out.update(window_s=win, group=group, per_sweep=True)
     return out
 
 
-def _correlate(rows, responses, con_ci, block=1):
-    """r, r|velocidad, r|otra agitacion y su IC para cada par
-    predictor/respuesta de las ventanas `rows`."""
+def _correlate(rows, responses, with_ci, block=1):
+    """r, r|speed, r|other agitation and their CI for each pair."""
     def colof(key):
         return np.array([r.get(key, np.nan) for r in rows], dtype=float)
 
@@ -846,20 +568,15 @@ def _correlate(rows, responses, con_ci, block=1):
             r, n_used = pearson(colof(pred), colof(resp))
             out['r_{}__{}'.format(pred, resp)] = r
             out['n_{}__{}'.format(pred, resp)] = n_used
-            # La misma r con la velocidad descontada de ambos lados.
             pr, _ = partial_correlation(colof(pred), colof(resp), vel_w)
             out['pr_{}__{}'.format(pred, resp)] = pr
-            # Guinada con la actitud descontada, y al reves: lo que cada
-            # agitacion explica del RPE que la otra no explica ya.  Es la
-            # prueba de si la guinada DOMINA, no solo de si correlaciona.
-            otra = {'yaw_agitation_rad': 'attitude_agitation_rad',
+            other = {'yaw_agitation_rad': 'attitude_agitation_rad',
                     'yaw_resid_agitation_rad': 'attitude_agitation_rad',
                     'attitude_agitation_rad': 'yaw_agitation_rad'}.get(pred)
-            if otra:
+            if other:
                 out['pa_{}__{}'.format(pred, resp)], _ = partial_correlation(
-                    colof(pred), colof(resp), colof(otra))
-            # El bootstrap es lo caro; el barrido de ventanas lo apaga.
-            if con_ci:
+                    colof(pred), colof(resp), colof(other))
+            if with_ci:
                 lo, hi = bootstrap_ci(colof(pred), colof(resp), block=block)
             else:
                 lo = hi = float('nan')

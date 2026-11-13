@@ -1,26 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Banco offline de sweep_distortion.py.  Sin ROS, sin Gazebo.
-
-Lo que comprueba, en orden de importancia:
-
-1. CONTRA LA VERDAD, no contra si mismo.  Se construye un mundo estatico, una
-   trayectoria analitica del sensor, y se calcula lo que un sensor que barre
-   MEDIRIA de verdad:  p_meas = R(t_i)^T (P_mundo - x(t_i)).  deforma() tiene
-   que dar eso.  Es la prueba que caza un signo invertido, que es el error que
-   este modelo invita a cometer.
-2. VIAJE DE IDA Y VUELTA: deskew(deforma(p)) == p.  Es la correccion de
-   LIO-SAM, asi que si esto cierra, la nube que sale es deskewable por
-   cualquiera que siga esa convencion (rtabmap incluido).
-3. COBERTURA: fase() reparte los puntos por los 360 grados sin hueco.  Es la
-   propiedad que la cuña girando NO tenia (350-356 deg) y la razon de cambiar.
-4. QUIRALIDAD: invertir ~rotor_dir invierte la deformacion.  Es el experimento
-   que estaba pendiente y que aqui pasa a ser un parametro.
-5. MAGNITUD: a 0.45 m/s y 10 deg/s la distorsion tiene que salir de centimetros,
-   no de metros ni de micras.
-
-    python3 test_sweep_distortion.py
-"""
+"""Offline test of sweep_distortion.py.  No ROS, no Gazebo."""
 import math
 import sys
 
@@ -29,12 +9,12 @@ import numpy as np
 SCRIPTS = '/home/alessandro/journal_comparison/src/robot_metrics/scripts'
 sys.path.insert(0, SCRIPTS)
 
-from sweep_distortion import deforma, deskew, fase, quat_mat, slerp  # noqa
+from sweep_distortion import deform, deskew, phase, quat_mat, slerp  # noqa
 
-REV = 0.1                 # 10 Hz
-SECTORES = 360
-V = np.array([0.45, 0.03, 0.0])          # m/s, avance del tracked
-OMEGA = math.radians(10.0)               # rad/s de guiñada
+REV = 0.1
+SECTORS = 360
+V = np.array([0.45, 0.03, 0.0])
+OMEGA = math.radians(10.0)
 N = 20000
 
 
@@ -48,121 +28,106 @@ def rotx(a):
     return np.array([[1.0, 0.0, 0.0], [0.0, c, -s], [0.0, s, c]])
 
 
-# Pose de partida NO trivial a proposito: un origen y una orientacion cualquiera
-# cazan errores de frame que con la identidad pasan desapercibidos.
 X0 = np.array([7.0, -3.0, 0.9])
 R0 = rotz(0.7).dot(rotx(0.05))
 
 
 def pose_real(us):
-    """Pose MUNDO del sensor en la fraccion us del barrido, analitica."""
+    """Analytic WORLD pose of the sensor at sweep fraction us."""
     t = us * REV
     return rotz(OMEGA * t).dot(R0), X0 + V * t
 
 
-def falla(msg):
-    print('  FALLO: ' + msg)
+def fails(msg):
+    print('  FAIL: ' + msg)
     return 1
 
 
 def main():
     rng = np.random.default_rng(0)
-    # Mundo estatico alrededor del sensor, entre 2 y 20 m
     d = rng.normal(size=(N, 3))
     d /= np.linalg.norm(d, axis=1)[:, None]
     d[:, 2] *= 0.25
     P = X0 + d * rng.uniform(2.0, 20.0, size=(N, 1))
 
-    # La nube instantanea que da Gazebo: el mundo visto desde S(t0)
     Rs0, xs0 = pose_real(0.0)
-    ref = (P - xs0).dot(Rs0)                    # = Rs0^T (P - xs0)
+    ref = (P - xs0).dot(Rs0)
 
-    u = fase(ref[:, 0], ref[:, 1], 0.0, +1.0)
+    u = phase(ref[:, 0], ref[:, 1], 0.0, +1.0)
     err = 0
 
-    # --- 1. contra la verdad -------------------------------------------------
-    got = deforma(ref, u, SECTORES, pose_real)
-    k = np.minimum((u * SECTORES).astype(np.int64), SECTORES - 1)
-    us_c = (k + 0.5) / SECTORES                 # el sector que usa deforma()
-    quiere = np.empty_like(ref)
+    got = deform(ref, u, SECTORS, pose_real)
+    k = np.minimum((u * SECTORS).astype(np.int64), SECTORS - 1)
+    us_c = (k + 0.5) / SECTORS
+    wants = np.empty_like(ref)
     for s in np.unique(k):
         sel = k == s
-        Ri, xi = pose_real((s + 0.5) / SECTORES)
-        quiere[sel] = (P[sel] - xi).dot(Ri)     # Ri^T (P - xi): lo que mide
-    dmax = float(np.abs(got - quiere).max())
-    print('1. contra la verdad      : max |deforma - medida real| = %.3e m' % dmax)
+        Ri, xi = pose_real((s + 0.5) / SECTORS)
+        wants[sel] = (P[sel] - xi).dot(Ri)
+    dmax = float(np.abs(got - wants).max())
+    print('1. against the truth    : max |deform - real measurement| = %.3e m' % dmax)
     if dmax > 1e-9:
-        err |= falla('deforma() no reproduce lo que el sensor mediria')
+        err |= fails('deform() does not reproduce what the sensor would measure')
 
-    # y cuanto cuesta cuantizar en sectores, contra el continuo
     cont = np.empty_like(ref)
-    for i in range(0, N, 97):                   # una muestra, no hace falta mas
+    for i in range(0, N, 97):
         Ri, xi = pose_real(u[i])
         cont[i] = (P[i] - xi).dot(Ri)
     sub = slice(0, N, 97)
     dq = float(np.abs(got[sub] - cont[sub]).max())
-    print('   cuantizacion en %d sectores: %.2f mm' % (SECTORES, dq * 1000.0))
+    print('   quantisation over %d sectors: %.2f mm' % (SECTORS, dq * 1000.0))
     if dq > 0.005:
-        err |= falla('la cuantizacion por sectores pasa de 5 mm')
+        err |= fails('the sector quantisation exceeds 5 mm')
 
-    # --- 2. ida y vuelta -----------------------------------------------------
-    vuelta = deskew(got, u, SECTORES, pose_real)
-    dv = float(np.abs(vuelta - ref).max())
-    print('2. ida y vuelta          : max |deskew(deforma(p)) - p| = %.3e m' % dv)
+    lap = deskew(got, u, SECTORS, pose_real)
+    dv = float(np.abs(lap - ref).max())
+    print('2. round trip           : max |deskew(deform(p)) - p| = %.3e m' % dv)
     if dv > 1e-9:
-        err |= falla('el viaje de ida y vuelta no cierra; revisa el signo')
+        err |= fails('the round trip does not close; check the sign')
 
-    # --- 3. cobertura --------------------------------------------------------
-    ocupados = len(np.unique(k))
-    print('3. cobertura             : %d/%d sectores con puntos, u en '
-          '[%.4f, %.4f]' % (ocupados, SECTORES, u.min(), u.max()))
-    if ocupados < SECTORES:
-        err |= falla('quedan %d sectores vacios' % (SECTORES - ocupados))
+    occupied = len(np.unique(k))
+    print('3. coverage             : %d/%d sectors with points, u in '
+          '[%.4f, %.4f]' % (occupied, SECTORS, u.min(), u.max()))
+    if occupied < SECTORS:
+        err |= fails('%d sectors left empty' % (SECTORS - occupied))
 
-    # --- 4. quiralidad -------------------------------------------------------
-    u_inv = fase(ref[:, 0], ref[:, 1], 0.0, -1.0)
-    got_inv = deforma(ref, u_inv, SECTORES, pose_real)
+    u_inv = phase(ref[:, 0], ref[:, 1], 0.0, -1.0)
+    got_inv = deform(ref, u_inv, SECTORS, pose_real)
     dif = float(np.abs(got - got_inv).max())
-    print('4. quiralidad            : invertir el sentido mueve los puntos '
-          'hasta %.1f mm' % (dif * 1000.0))
+    print('4. chirality            : reversing the direction moves the points '
+          'up to %.1f mm' % (dif * 1000.0))
     if dif < 1e-4:
-        err |= falla('invertir ~rotor_dir no cambia nada; el parametro no hace '
-                     'lo que dice')
-    # u y u_inv tienen que ser complementarias salvo el punto de corte
+        err |= fails('reversing ~rotor_dir changes nothing; the parameter does not '
+                     'do what it says')
     comp = np.abs((u + u_inv) - 1.0)
     comp = np.minimum(comp, np.abs(comp - 1.0))
     if float(comp.max()) > 1e-9:
-        err |= falla('fase() no es simetrica al invertir el sentido')
+        err |= fails('phase() is not symmetric when the direction is reversed')
 
-    # --- 5. magnitud ---------------------------------------------------------
-    desp = np.linalg.norm(got - ref, axis=1)
-    print('5. magnitud              : desplazamiento medio %.1f mm, '
+    offset = np.linalg.norm(got - ref, axis=1)
+    print('5. magnitude            : mean displacement %.1f mm, '
           'p95 %.1f mm, max %.1f mm'
-          % (desp.mean() * 1000.0, np.percentile(desp, 95) * 1000.0,
-             desp.max() * 1000.0))
-    # a 0.45 m/s el sensor avanza 45 mm en un barrido; con 10 deg/s de guiñada
-    # un punto a 20 m se mueve otros ~35 mm.  Centimetros, no metros.
-    if not (0.001 < desp.mean() < 0.5):
-        err |= falla('la distorsion no esta en el orden de centimetros')
+          % (offset.mean() * 1000.0, np.percentile(offset, 95) * 1000.0,
+             offset.max() * 1000.0))
+    if not (0.001 < offset.mean() < 0.5):
+        err |= fails('the distortion is not in the centimetre range')
 
-    # --- 6. el canal de tiempo ----------------------------------------------
     t = u * REV
-    print('6. canal de tiempo       : desfases %.4f..%.4f s de un barrido de '
-          '%.3f s' % (t.min(), t.max(), REV))
+    print('6. time channel         : offsets %.4f..%.4f s of a '
+          '%.3f s sweep' % (t.min(), t.max(), REV))
     if not (t.min() >= 0.0 and t.max() < REV + 1e-12):
-        err |= falla('los desfases se salen de [0, T)')
+        err |= fails('the offsets fall outside [0, T)')
 
-    # --- 7. slerp / quat_mat, por si acaso ----------------------------------
     q = np.array([0.0, 0.0, math.sin(0.35), math.cos(0.35)])
     dm = float(np.abs(quat_mat(q) - rotz(0.7)).max())
     dh = float(np.abs(quat_mat(slerp([0, 0, 0, 1], q, 0.5))
                       - rotz(0.35)).max())
-    print('7. cuaterniones          : quat_mat %.2e, slerp a mitad %.2e'
+    print('7. quaternions          : quat_mat %.2e, slerp at half %.2e'
           % (dm, dh))
     if max(dm, dh) > 1e-12:
-        err |= falla('quat_mat/slerp no cuadran con la rotacion esperada')
+        err |= fails('quat_mat/slerp do not match the expected rotation')
 
-    print('\n%s' % ('TODO OK' if not err else 'HAY FALLOS'))
+    print('\n%s' % ('ALL OK' if not err else 'FAILURES'))
     return err
 
 

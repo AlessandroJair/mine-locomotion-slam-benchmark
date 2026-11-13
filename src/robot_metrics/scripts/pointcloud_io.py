@@ -1,24 +1,5 @@
 #!/usr/bin/env python3
-"""Point-cloud and mesh readers, and an approximate nearest-neighbour index.
-
-Numpy only.  The workstation has neither scipy nor open3d, and requiring either
-would mean the paper's map-accuracy numbers cannot be reproduced without first
-installing packages, so everything needed is implemented here:
-
-  read_pcd / read_ply   the two formats RTAB-Map exports (ASCII and binary)
-  sample_stl / sample_dae   surface sampling of the world's collision meshes
-  VoxelIndex            grid-hashed nearest-neighbour queries
-
-VoxelIndex exists because a Chamfer distance between two clouds of 10^5-10^6
-points is 10^10-10^12 brute-force distance evaluations.  The index buckets the
-reference cloud into cubic cells of side `cell`, and a query searches its own
-cell first, then rings of neighbouring cells outward, stopping as soon as the
-best distance found is smaller than the distance to the next unexplored ring.
-That test is what makes the result EXACT rather than approximate, up to the
-`max_radius` cutoff.  Points with no neighbour inside max_radius are reported
-separately rather than being silently assigned the cutoff value, which would
-quietly bias the mean.
-"""
+"""Point-cloud and mesh readers, and an approximate nearest-neighbour index."""
 
 import os
 import re
@@ -27,10 +8,6 @@ import xml.etree.ElementTree as ET
 
 import numpy as np
 
-
-# ---------------------------------------------------------------------------
-# point clouds
-# ---------------------------------------------------------------------------
 
 def read_pcd(path):
     """PCD v0.7, ascii or binary (uncompressed).  Returns Nx3 float array."""
@@ -140,18 +117,8 @@ def read_cloud(path):
     raise ValueError('unsupported cloud format: {}'.format(ext))
 
 
-# ---------------------------------------------------------------------------
-# meshes -> surface samples
-# ---------------------------------------------------------------------------
-
 def _sample_triangles(vertices, faces, density):
-    """Area-weighted uniform sampling over a triangle soup.
-
-    Sampling proportionally to area (rather than a fixed count per triangle)
-    matters here: the mine mesh has a few enormous floor triangles and many
-    tiny wall ones, and per-triangle sampling would put most of the reference
-    points on the walls.
-    """
+    """Area-weighted uniform sampling over a triangle soup."""
     if len(faces) == 0:
         return np.zeros((0, 3))
     v0 = vertices[faces[:, 0]]
@@ -200,13 +167,7 @@ _COLLADA_NS = '{http://www.collada.org/2005/11/COLLADASchema}'
 
 
 def load_dae(path):
-    """Vertices and triangles of a COLLADA file, in the file's own frame.
-
-    Handles the two things that actually differ between exporters: the
-    <up_axis> declaration and the <unit meter=...> scale.  Ignoring either one
-    silently rotates or rescales the whole reference geometry, which would look
-    like a catastrophic mapping error rather than a parsing bug.
-    """
+    """Vertices and triangles of a COLLADA file, in the file's own frame."""
     root = ET.parse(path).getroot()
 
     def tag(name):
@@ -282,7 +243,7 @@ def load_dae(path):
                 pos = 0
                 for c in counts:
                     poly = vidx[pos:pos + c]
-                    for k in range(1, c - 1):      # fan triangulation
+                    for k in range(1, c - 1):
                         faces.append([poly[0], poly[k], poly[k + 1]])
                     pos += c
                 faces = np.array(faces, dtype=int) if faces else np.zeros((0, 3), int)
@@ -301,7 +262,6 @@ def load_dae(path):
     F = np.vstack(all_f)
 
     if up.upper().startswith('Y'):
-        # Y_UP -> Z_UP:  (x, y, z) -> (x, -z, y)
         V = np.column_stack([V[:, 0], -V[:, 2], V[:, 1]])
     elif up.upper().startswith('X'):
         V = np.column_stack([-V[:, 1], V[:, 0], V[:, 2]])
@@ -340,10 +300,6 @@ def sample_box(size, density):
     return np.vstack(out)
 
 
-# ---------------------------------------------------------------------------
-# nearest neighbour
-# ---------------------------------------------------------------------------
-
 class VoxelIndex(object):
     """Grid-hashed exact nearest neighbour, up to a cutoff radius."""
 
@@ -355,7 +311,6 @@ class VoxelIndex(object):
         order = np.lexsort((keys[:, 2], keys[:, 1], keys[:, 0]))
         self._sorted = order
         sk = keys[order]
-        # Start index of each distinct cell in the sorted order.
         diff = np.any(np.diff(sk, axis=0) != 0, axis=1)
         starts = np.concatenate([[0], np.where(diff)[0] + 1])
         ends = np.concatenate([starts[1:], [len(sk)]])
@@ -380,25 +335,7 @@ class VoxelIndex(object):
         return self.points[np.concatenate(chunks)]
 
     def query(self, queries, max_radius=5.0):
-        """Distance to the nearest reference point, per query.
-
-        Queries are grouped by cell so that each group is answered with one
-        vectorised distance computation against the candidate points of its
-        neighbourhood - the difference between minutes and hours on a
-        million-point cloud.
-
-        Exactness: after searching every cell within Chebyshev ring r of the
-        query's own cell, the searched region extends at least r*cell from the
-        query in every direction, so a best distance of <= r*cell cannot be
-        beaten by anything outside.  Queries that fail that test have their
-        ring widened; only those still unresolved at max_radius are given up
-        on.
-
-        Returns (distances, found).  `found` is False where no reference point
-        lies within max_radius, and those distances are NaN - the caller has to
-        decide what to do with them rather than having a cutoff value silently
-        averaged into the result.
-        """
+        """Distance to the nearest reference point, per query."""
         queries = np.ascontiguousarray(queries, dtype=np.float64)
         n = len(queries)
         dists = np.full(n, np.nan)
@@ -425,20 +362,15 @@ class VoxelIndex(object):
                 d = np.linalg.norm(
                     queries[pending][:, None, :] - cand[None, :, :], axis=2)
                 best = d.min(axis=1)
-                # Exact where the winner is inside the guaranteed radius.
                 ok = best <= ring * self.cell
                 dists[pending[ok]] = best[ok]
                 found[pending[ok]] = True
-                # Keep the current best for the rest; it may still be the
-                # answer once the ring is wide enough to prove it.
                 rest = ~ok
                 if rest.any():
                     dists[pending[rest]] = best[rest]
                 pending = pending[rest]
                 ring += 1
 
-            # Anything still pending has been measured but never proven; accept
-            # it if it is inside the cutoff, otherwise mark it unmatched.
             if len(pending):
                 d = dists[pending]
                 inside = np.isfinite(d) & (d <= max_radius)

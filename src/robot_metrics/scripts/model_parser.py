@@ -1,32 +1,5 @@
 #!/usr/bin/env python3
-"""Read a robot description (URDF, xacro or SDF) into a common structure.
-
-The three platforms in this study are described in three different ways - the
-Rocker-Bogie as a xacro-generated URDF, the Husky and the tracked robot as
-Gazebo SDF models - so any script that wants to compare them has to normalise
-them first.  That normalisation lives here, and extract_robot_specs.py and
-extract_sensor_poses.py both build on it.
-
-The important structural difference between the two formats:
-
-  URDF  a link has no pose of its own.  Its placement follows from the chain of
-        joint origins between it and the root, so the pose has to be composed
-        by forward kinematics.
-  SDF   every <link> carries a <pose> that is already expressed in the model
-        frame, so no composition is needed.  Joints only declare connectivity.
-
-Both are reduced to the same thing: for each link, a 4x4 pose in the base
-frame, its inertial properties, and its collision geometry.
-
-Conventions
------------
-* Everything is returned in metres, kilograms and radians.
-* Poses are 4x4 homogeneous matrices in the BASE frame.  The base is the link
-  named base_link where one exists, otherwise the kinematic root (URDF) or the
-  model origin (SDF).
-* Angles in <pose>/<origin> are fixed-axis roll-pitch-yaw, applied Rz*Ry*Rx,
-  which is what both formats specify.
-"""
+"""Read a robot description (URDF, xacro or SDF) into a common structure."""
 
 import os
 import subprocess
@@ -34,10 +7,6 @@ import xml.etree.ElementTree as ET
 
 import numpy as np
 
-
-# ---------------------------------------------------------------------------
-# small transform helpers
-# ---------------------------------------------------------------------------
 
 def rpy_to_rot(roll, pitch, yaw):
     cr, sr = np.cos(roll), np.sin(roll)
@@ -56,7 +25,7 @@ def rot_to_rpy(R):
     if abs(sy) < 0.999999:
         roll = np.arctan2(R[2, 1], R[2, 2])
         yaw = np.arctan2(R[1, 0], R[0, 0])
-    else:                      # gimbal lock
+    else:
         roll = np.arctan2(-R[1, 2], R[1, 1])
         yaw = 0.0
     return roll, pitch, yaw
@@ -85,23 +54,16 @@ def parse_pose(text):
     return make_T(v[:3], v[3:6])
 
 
-# ---------------------------------------------------------------------------
-# data model
-# ---------------------------------------------------------------------------
-
 class Link(object):
     def __init__(self, name):
         self.name = name
         self.mass = 0.0
-        self.inertial_origin = np.eye(4)   # in the link frame
+        self.inertial_origin = np.eye(4)
         self.inertia = None
-        self.collisions = []               # [(T_in_link, geometry dict)]
-        # Lo que el gpu_ray ve es el VISUAL, no la colision: en el rocker los
-        # eslabones estructurales llevan visual y no llevan colision, asi que
-        # una cuenta de ocultacion hecha sobre collisions no ve el vehiculo.
-        self.visuals = []                  # [(T_in_link, geometry dict)]
-        self.sensors = []                  # [dict]
-        self.pose = np.eye(4)              # in the base frame (filled by FK)
+        self.collisions = []
+        self.visuals = []
+        self.sensors = []
+        self.pose = np.eye(4)
 
 
 class Joint(object):
@@ -123,14 +85,8 @@ class RobotModel(object):
         self.joints = {}
         self.base = 'base_link'
         self.plugins = []
-        # Bodies that Gazebo simulates but that are not URDF links: SDF
-        # fragments embedded in <gazebo> blocks, which plugins instantiate at
-        # load time.  The tracked robot keeps 3 kg of track segments there, so
-        # ignoring them under-reports its mass by 6.4%.  Each entry is
-        # (mass_kg, note).
         self.embedded_masses = []
 
-    # -- derived quantities ------------------------------------------------
     def link_mass(self):
         """Mass carried by URDF links, i.e. the mass whose position is known."""
         return sum(l.mass for l in self.links.values())
@@ -143,18 +99,7 @@ class RobotModel(object):
         return self.link_mass() + self.embedded_mass()
 
     def center_of_mass(self):
-        """Mass-weighted mean of the link inertial origins, in the base frame.
-
-        Each link contributes its own centre of mass, which is the origin of
-        its <inertial> block expressed in the link frame, pushed through the
-        link's pose.  Summing the link masses alone (ignoring where they are)
-        would give the mass but not the balance point, and the balance point is
-        what determines tip-over behaviour on the ramp.
-
-        Embedded SDF bodies are excluded because their pose lives inside a
-        plugin's own frame rather than the kinematic tree; use
-        located_mass_fraction() to see how much mass that leaves out.
-        """
+        """Mass-weighted mean of the link inertial origins, in the base frame."""
         m_total = self.link_mass()
         if m_total <= 0:
             return np.array([np.nan] * 3)
@@ -172,13 +117,7 @@ class RobotModel(object):
         return self.link_mass() / t if t > 0 else float('nan')
 
     def collision_bbox(self):
-        """Axis-aligned bounding box of all collision geometry, base frame.
-
-        Returns (min_xyz, max_xyz, skipped_meshes).  Primitive geometry is
-        evaluated exactly by transforming its corner set; mesh collisions are
-        counted and skipped, because their extent lives in a binary file and
-        including a wrong guess would be worse than reporting the omission.
-        """
+        """Axis-aligned bounding box of all collision geometry, base frame."""
         pts = []
         skipped = 0
         for l in self.links.values():
@@ -208,8 +147,6 @@ def _geometry_corners(geom):
     if kind == 'cylinder':
         r = geom['radius']
         h = geom['length'] / 2.0
-        # The cylinder axis is +z in both URDF and SDF; sampling the rim
-        # rather than a box keeps the bound tight after rotation.
         ang = np.linspace(0, 2 * np.pi, 16, endpoint=False)
         pts = []
         for z in (-h, h):
@@ -220,7 +157,7 @@ def _geometry_corners(geom):
         r = geom['radius']
         return np.array([[x, y, z]
                          for x in (-r, r) for y in (-r, r) for z in (-r, r)])
-    return None       # mesh, plane, polyline: not evaluated
+    return None
 
 
 def _parse_geometry(node):
@@ -246,9 +183,6 @@ def _parse_geometry(node):
     mesh = node.find('mesh')
     if mesh is not None:
         uri = mesh.find('uri')
-        # La ESCALA hace falta: las mallas de este estudio son exports de CAD
-        # en unidades propias (la rueda del rocker va a 0.002588 0.002126
-        # 0.002329).  Sin ella una caja envolvente sale mil veces mas grande.
         sc = mesh.find('scale')
         return {'type': 'mesh',
                 'uri': uri.text if uri is not None else mesh.get('filename', ''),
@@ -256,10 +190,6 @@ def _parse_geometry(node):
                                    else mesh.get('scale'), (1.0, 1.0, 1.0))}
     return None
 
-
-# ---------------------------------------------------------------------------
-# URDF
-# ---------------------------------------------------------------------------
 
 def _run_xacro(path):
     for cmd in (['xacro', '--inorder', path], ['xacro', path]):
@@ -322,7 +252,6 @@ def load_urdf(path):
                        if lim.get(k) is not None}
         model.joints[j.name] = j
 
-    # Sensors declared in <gazebo reference="link"> blocks.
     for gz in root.findall('gazebo'):
         ref = gz.get('reference')
         for s in gz.findall('sensor'):
@@ -332,10 +261,6 @@ def load_urdf(path):
                 model.links[ref].sensors.append(info)
         for p in gz.findall('plugin'):
             model.plugins.append(_plugin_info(p, ref))
-        # Bodies that only exist as embedded SDF: gazebo_continuous_track
-        # builds the track segments this way, and they are as real to the
-        # solver as any URDF link.  Anything under an <inertial> here is
-        # simulated mass and belongs in the total.
         for inertial in gz.iter('inertial'):
             m = inertial.find('mass')
             if m is None or not (m.text or '').strip():
@@ -374,10 +299,6 @@ def _urdf_forward_kinematics(model):
             seen.add(j.child)
             stack.append(j.child)
 
-
-# ---------------------------------------------------------------------------
-# SDF
-# ---------------------------------------------------------------------------
 
 def load_sdf(path):
     root = ET.parse(path).getroot()
@@ -439,17 +360,8 @@ def load_sdf(path):
     for p in mnode.findall('plugin'):
         model.plugins.append(_plugin_info(p, None))
 
-    # SDF 1.7: <pose relative_to="X"> is expressed in X's frame, NOT the
-    # model's.  Ignoring the attribute silently mislocates every link that
-    # carries it, and on the tracked platform that is twenty of them - both
-    # track sides, every belt segment and the Velodyne, which came out at 0.35 m
-    # instead of 0.70 m.  Every number this parser feeds (sensor heights, CoG,
-    # wheelbase, ground clearance) was wrong for that platform by whatever the
-    # reference frame's own offset was.
     _resolve_relative_poses(model, mnode)
 
-    # Link poses are now model-relative.  Re-express them relative to
-    # base_link so the three platforms are compared in the same frame.
     base = 'base_link' if 'base_link' in model.links else None
     model.base = base or model.name
     if base:
@@ -464,19 +376,7 @@ def load_sdf(path):
 
 
 def _sdf_frame_graph(mnode):
-    """{name: (local pose, name of the frame it is expressed in)}.
-
-    Every SDFormat element that can be named in a `relative_to` goes in, not
-    just the links: a link commonly hangs off a JOINT frame (the tracked
-    platform's sprockets are posed relative_to their axle joints), and
-    resolving only link-to-link leaves those at the model origin - which reads
-    as wheels buried in the chassis rather than as an unresolved reference.
-
-    The defaults are the ones SDFormat 1.7 specifies:
-      <link>   relative to the model frame
-      <joint>  relative to the joint's CHILD LINK
-      <frame>  relative to its attached_to, else the model frame
-    """
+    """{name: (local pose, name of the frame it is expressed in)}."""
     graph = {}
     for ln in mnode.findall('link'):
         p = ln.find('pose')
@@ -505,8 +405,6 @@ def _resolve_relative_poses(model, mnode):
             return done[name]
         entry = graph.get(name)
         if entry is None or depth > 32:
-            # A reference this parser cannot see (or a cycle) is left at the
-            # model frame rather than given an invented offset.
             return np.eye(4)
         T, ref = entry
         done[name] = T if not ref else resolve(ref, depth + 1) @ T
@@ -552,8 +450,6 @@ def _plugin_info(p, ref):
             d['params'][child.tag] = child.text.strip()
     return d
 
-
-# ---------------------------------------------------------------------------
 
 def load(path):
     """Dispatch on file extension."""

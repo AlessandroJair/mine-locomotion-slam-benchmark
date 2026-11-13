@@ -1,17 +1,5 @@
 <?xml version="1.0" ?>
-<!-- GENERADO por genera_piramides.py -- no editar a mano.
 
-     Suelo plano con un anillo de 8 piramides de 0.35 x 0.35 m de
-     base y 0.140 m de alto -79 % del radio de rueda (0.178 m)-, sembradas
-     sobre las huellas de rueda del circulo realmente trazado por el rocker en
-     el banco liso: centro (2.450, 0.942), radio de base_link 0.935 m.
-
-     Alternan entre la huella interior (r=0.660) y la exterior (r=1.442);
-     ver la cabecera del generador para por que no son R +/- media via.
-
-     Ground plane y sol identicos a plano_liso.world, para que la comparacion
-     con/sin obstaculos no cambie nada mas.  Las piramides son estaticas: no
-     ruedan ni se apartan, el robot tiene que pasarlas. -->
 <sdf version="1.5">
   <world name="default">
     <include>
@@ -21,14 +9,14 @@
       <uri>model://ground_plane</uri>
     </include>
 
-    <model name="piramide_00">
+    <model name="pyramid_00">
       <static>true</static>
       <pose>3.1100 0.9419 0 0 0 0.0000</pose>
       <link name="link">
         <collision name="collision">
           <geometry>
             <mesh>
-              <uri>file:///home/alessandro/journal_comparison/src/rocker_bogie/world/banco/piramide.stl</uri>
+              <uri>file:///home/alessandro/journal_comparison/src/rocker_bogie/world/bench/pyramid.stl</uri>
               <scale>0.3500 0.3500 0.1400</scale>
             </mesh>
           </geometry>
@@ -41,7 +29,7 @@
         <visual name="visual">
           <geometry>
             <mesh>
-              <uri>file:///home/alessandro/journal_comparison/src/rocker_bogie/world/banco/piramide.stl</uri>
+              <uri>file:///home/alessandro/journal_comparison/src/rocker_bogie/world/bench/pyramid.stl</uri>
               <scale>0.3500 0.3500 0.1400</scale>
             </mesh>
           </geometry>
@@ -53,14 +41,14 @@
       </link>
     </model>
 
-    <model name="piramide_01">
+    <model name="pyramid_01">
       <static>true</static>
       <pose>3.6988 1.6631 0 0 0 0.4000</pose>
       <link name="link">
         <collision name="collision">
           <geometry>
             <mesh>
-              <uri>file:///home/alessandro/journal_comparison/src/rocker_bogie/world/banco/piramide.stl</uri>
+              <uri>file:///home/alessandro/journal_comparison/src/rocker_bogie/world/bench/pyramid.stl</uri>
               <scale>0.3500 0.3500 0.1400</scale>
             </mesh>
           </geometry>
@@ -73,7 +61,7 @@
         <visual name="visual">
           <geometry>
             <mesh>
-              <uri>file:///home/alessandro/journal_comparison/src/rocker_bogie/world/banco/piramide.stl</uri>
+              <uri>file:///home/alessandro/journal_comparison/src/rocker_bogie/world/bench/pyramid.stl</uri>
               <scale>0.3500 0.3500 0.1400</scale>
             </mesh>
           </geometry>
@@ -85,14 +73,14 @@
       </link>
     </model>
 
-    <model name="piramide_02">
+    <model name="pyramid_02">
       <static>true</static>
       <pose>2.7798 1.5138 0 0 0 0.8000</pose>
       <link name="link">
         <collision name="collision">
           <geometry>
             <mesh>
-              <uri>file:///home/alessandro/journal_comparison/src/rocker_bogie/world/banco/piramide.stl</uri>
+              <uri>file:///home/alessandro/journal_comparison/src/rocker_bogie/world/bench/pyramid.stl</uri>
               <scale>0.3500 0.3500 0.1400</scale>
             </mesh>
           </geometry>
@@ -105,7 +93,7 @@
         <visual name="visual">
           <geometry>
             <mesh>
-              <uri>file:///home/alessandro/journal_comparison/src/rocker_bogie/world/banco/piramide.stl</uri>
+              <uri>file:///home/alessandro/journal_comparison/src/rocker_bogie/world/bench/pyramid.stl</uri>
               <scale>0.3500 0.3500 0.1400</scale>
             </mesh>
           </geometry>
@@ -117,14 +105,14 @@
       </link>
     </model>
 
-    <model name="piramide_03">
+    <model name="pyramid_03">
       <static>true</static>
       <pose>2.4496 2.3843 0 0 0 1.2000</pose>
       <link name="link">
         <collision name="collision">
           <geometry>
             <mesh>
-              <uri>file:///home/alessandro/journal_comparison/src/rocker_bogie/world/banco/piramide.stl</uri>
+              <uri>file:///home/alessandro/journal_comparison/src/rocker_bogie/world/bench/pyramid.stl</uri>
               <scale>0.3500 0.3500 0.1400</scale>
             </mesh>
           </geometry>
@@ -137,7 +125,7 @@
         <visual name="visual">
           <geometry>
             <mesh>
-              <uri>file:///home/alessandro/journal_comparison/src/rocker_bogie/world/banco/piramide.stl</uri>
+              <uri>file:///home/alessandro/journal_comparison/src/rocker_bogie/world/bench/pyramid.stl</uri>
               <scale>0.3500 0.3500 0.1400</scale>
             </mesh>
           </geometry>
@@ -149,14 +137,14 @@
       </link>
     </model>
 
-    <model name="piramide_04">
+    <model name="pyramid_04">
       <static>true</static>
       <pose>2.1194 1.5138 0 0 0 0.0292</pose>
       <link name="link">
         <collision name="collision">
           <geometry>
             <mesh>
-              <uri>file:///home/alessandro/journal_comparison/src/rocker_bogie/world/banco/piramide.stl</uri>
+              <uri>file:///home/alessandro/journal_comparison/src/rocker_bogie/world/bench/pyramid.stl</uri>
               <scale>0.3500 0.3500 0.1400</scale>
             </mesh>
           </geometry>
@@ -169,7 +157,7 @@
         <visual name="visual">
           <geometry>
             <mesh>
-              <uri>file:///home/alessandro/journal_comparison/src/rocker_bogie/world/banco/piramide.stl</uri>
+              <uri>file:///home/alessandro/journal_comparison/src/rocker_bogie/world/bench/pyramid.stl</uri>
               <scale>0.3500 0.3500 0.1400</scale>
             </mesh>
           </geometry>
@@ -181,14 +169,14 @@
       </link>
     </model>
 
-    <model name="piramide_05">
+    <model name="pyramid_05">
       <static>true</static>
       <pose>1.2004 1.6631 0 0 0 0.4292</pose>
       <link name="link">
         <collision name="collision">
           <geometry>
             <mesh>
-              <uri>file:///home/alessandro/journal_comparison/src/rocker_bogie/world/banco/piramide.stl</uri>
+              <uri>file:///home/alessandro/journal_comparison/src/rocker_bogie/world/bench/pyramid.stl</uri>
               <scale>0.3500 0.3500 0.1400</scale>
             </mesh>
           </geometry>
@@ -201,7 +189,7 @@
         <visual name="visual">
           <geometry>
             <mesh>
-              <uri>file:///home/alessandro/journal_comparison/src/rocker_bogie/world/banco/piramide.stl</uri>
+              <uri>file:///home/alessandro/journal_comparison/src/rocker_bogie/world/bench/pyramid.stl</uri>
               <scale>0.3500 0.3500 0.1400</scale>
             </mesh>
           </geometry>
@@ -213,14 +201,14 @@
       </link>
     </model>
 
-    <model name="piramide_06">
+    <model name="pyramid_06">
       <static>true</static>
       <pose>1.7892 0.9419 0 0 0 0.8292</pose>
       <link name="link">
         <collision name="collision">
           <geometry>
             <mesh>
-              <uri>file:///home/alessandro/journal_comparison/src/rocker_bogie/world/banco/piramide.stl</uri>
+              <uri>file:///home/alessandro/journal_comparison/src/rocker_bogie/world/bench/pyramid.stl</uri>
               <scale>0.3500 0.3500 0.1400</scale>
             </mesh>
           </geometry>
@@ -233,7 +221,7 @@
         <visual name="visual">
           <geometry>
             <mesh>
-              <uri>file:///home/alessandro/journal_comparison/src/rocker_bogie/world/banco/piramide.stl</uri>
+              <uri>file:///home/alessandro/journal_comparison/src/rocker_bogie/world/bench/pyramid.stl</uri>
               <scale>0.3500 0.3500 0.1400</scale>
             </mesh>
           </geometry>
@@ -245,14 +233,14 @@
       </link>
     </model>
 
-    <model name="piramide_11">
+    <model name="pyramid_11">
       <static>true</static>
       <pose>3.6988 0.2207 0 0 0 1.2584</pose>
       <link name="link">
         <collision name="collision">
           <geometry>
             <mesh>
-              <uri>file:///home/alessandro/journal_comparison/src/rocker_bogie/world/banco/piramide.stl</uri>
+              <uri>file:///home/alessandro/journal_comparison/src/rocker_bogie/world/bench/pyramid.stl</uri>
               <scale>0.3500 0.3500 0.1400</scale>
             </mesh>
           </geometry>
@@ -265,7 +253,7 @@
         <visual name="visual">
           <geometry>
             <mesh>
-              <uri>file:///home/alessandro/journal_comparison/src/rocker_bogie/world/banco/piramide.stl</uri>
+              <uri>file:///home/alessandro/journal_comparison/src/rocker_bogie/world/bench/pyramid.stl</uri>
               <scale>0.3500 0.3500 0.1400</scale>
             </mesh>
           </geometry>

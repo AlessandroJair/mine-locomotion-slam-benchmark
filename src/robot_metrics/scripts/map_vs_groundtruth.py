@@ -1,56 +1,5 @@
 #!/usr/bin/env python3
-"""Compare an RTAB-Map point cloud against the true geometry of the Gazebo world.
-
-Trajectory error says how well the robot knew where it was.  It says nothing
-about whether the map it produced is the right shape - and for a mine
-exploration paper, the map is the deliverable.  This script measures that
-directly, by sampling the collision geometry of the world the robot drove
-through and comparing the reconstructed cloud against it.
-
-METRICS
-=======
-With A = the map cloud and B = points sampled on the true surfaces:
-
-  accuracy      for each map point, the distance to the nearest true surface.
-                Large values mean the map contains geometry that is not there
-                (drift smearing walls, or ghost surfaces after a bad loop
-                closure).
-  completeness  for each true surface point, the distance to the nearest map
-                point.  Large values mean parts of the mine were never mapped.
-  Chamfer       mean(accuracy) + mean(completeness).  The single number, but
-                the two halves are reported separately because they fail for
-                completely different reasons and a paper that quotes only the
-                sum cannot distinguish "mapped the wrong shape" from "did not
-                finish exploring".
-  precision@t   fraction of map points within t of a true surface.
-  recall@t      fraction of true surface within t of a map point.
-  F-score@t     harmonic mean of the two - the standard summary in the
-                reconstruction literature, and the one to quote.
-  density       map points per square metre of true surface actually covered.
-
-Only surface within `--range` of the robot's ground-truth trajectory is used as
-the reference.  A robot cannot be blamed for failing to map a gallery it never
-entered, and including unvisited geometry would make completeness a measure of
-route coverage instead of mapping quality.
-
-INPUT
-=====
-    --map        the cloud exported from RTAB-Map (.pcd or .ply).  Export with
-                   rosrun rtabmap_ros rtabmap-export --cloud map.pcd ~/.ros/rtabmap.db
-                 or by subscribing to /rtabmap/cloud_map and saving it.
-    --run        the run directory, for the ground-truth trajectory
-                 (gt_traj.tum) used to align the map and limit the reference.
-    --world      the .world file describing the true geometry.
-
-ALIGNMENT
-=========
-The map is expressed in the SLAM map frame, which is created at the robot's
-spawn pose; the world geometry is in Gazebo world coordinates.  The two are
-related by the spawn pose from sim_config.yaml, which is applied before
-comparing.  Pass --icp-refine to additionally run a few rigid alignment
-iterations; report whether you used it, since it flatters the accuracy figure
-by absorbing a constant offset that a real deployment would suffer.
-"""
+"""Compare an RTAB-Map point cloud against the true geometry of the Gazebo world."""
 
 import argparse
 import math
@@ -96,7 +45,6 @@ def sample_world(world_path, density, verbose=True):
             samples.append(points)
             labels.append((label, len(points)))
 
-    # --- included models ---
     for inc in world.findall('include'):
         uri = inc.find('uri')
         if uri is None or not uri.text:
@@ -129,7 +77,6 @@ def sample_world(world_path, density, verbose=True):
                     continue
                 add((T[:3, :3] @ pts.T).T + T[:3, 3], label)
 
-    # --- models written inline in the world (ramp, step) ---
     for m in world.findall('model'):
         pose = mp.parse_pose(m.find('pose').text
                              if m.find('pose') is not None else None)
@@ -201,9 +148,6 @@ def icp_refine(source, target_index, iterations=10, max_pair=1.0):
         m = found & np.isfinite(d)
         if m.sum() < 50:
             break
-        # Recover the matched target points by querying again per matched
-        # point is expensive; instead align on the subset using Umeyama with
-        # the nearest neighbours found by a direct search on the subset.
         src = cur[m]
         tgt = _nearest_points(target_index, src, max_pair)
         R, t, _ = sm.umeyama(src, tgt)
@@ -313,17 +257,21 @@ def main():
         print('  downsampled to {} points at {:.2f} m'.format(len(cloud),
                                                               args.voxel))
 
-    # --- map frame -> world frame, using the spawn pose ---
     spawn = cfg['spawn']
     sx, sy = spawn['common']['x'], spawn['common']['y']
     syaw = spawn[robot]['yaw_rad'] if robot in spawn else 0.0
+    meta = os.path.join(run_dir, 'run_meta.yaml')
+    if os.path.isfile(meta):
+        txt = str((yaml.safe_load(open(meta)) or {}).get('spawn', ''))
+        kv = dict(t.split(':=') for t in txt.split() if ':=' in t)
+        if 'spawn_x' in kv:
+            sx, sy, syaw = (float(kv[k]) for k in ('spawn_x', 'spawn_y', 'spawn_Y'))
     c, s = math.cos(syaw), math.sin(syaw)
     R = np.array([[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]])
     cloud_world = (R @ cloud.T).T + np.array([sx, sy, 0.0])
     print('  transformed to world frame (spawn {:.1f}, {:.1f}, yaw {:.1f} deg)'
           .format(sx, sy, math.degrees(syaw)))
 
-    # --- ground-truth trajectory ---
     tum_path = os.path.join(run_dir, 'gt_traj.tum')
     if os.path.isfile(tum_path):
         traj = read_tum(tum_path)

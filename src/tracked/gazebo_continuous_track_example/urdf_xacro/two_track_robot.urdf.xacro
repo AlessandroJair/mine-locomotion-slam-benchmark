@@ -1,29 +1,6 @@
 <robot name="two_track_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-  <!-- ==================== MASS MATCHING ====================
-       Every link mass and every inertia component below is multiplied by
-       mass_scale so that the three compared platforms have the same total
-       mass (45.0 kg).  This model natively weighed 46.9670 kg, hence
-           mass_scale = 45.0 / 46.9670 = 0.958120
-       Uniform scaling leaves the centre of gravity and every geometric
-       property untouched; only the inertial properties change.  Set
-       mass_scale to 1.0 to recover the native model.
-       make_box_inertia / make_wheel_inertia / make_track derive the
-       tensor from their mass argument, so scaling that argument scales
-       the whole tensor.  mass_scale is defined here and reused by
-       two_track_robot_gazebo.urdf.xacro, which includes this file and
-       holds the 3.0 kg of track bodies.
-       ============================================================ -->
     <xacro:property name="mass_scale" value="0.958120"/>
-
-
-    <!-- URDF file for general ROS systems such as ros_control, rviz, etc.           -->
-    <!-- We define here;                                                             -->
-    <!--     * a body to be wrapped by the track                                     -->
-    <!--     * a sprocket to drive the track                                         -->
-    <!--     * an axle and actuator for the sprocket                                 -->
-    <!--     * an idler wheel on the other side of the sprocket                      -->
-    <!-- Other entities specialized for Gazebo are defined in *_gazebo.urdf.xacro .  -->
 
     <xacro:macro name="make_box_inertia" params="mass size_x size_y size_z">
         <inertial>
@@ -35,19 +12,13 @@
     <xacro:macro name="make_wheel_inertia" params="mass radius length">
         <inertial>
             <mass value="${mass}" />
-            <!-- assuming axis of cylinder is y, not z -->
+
             <inertia ixx="${mass * (radius * radius / 4 + length * length / 12)}" ixy="0" ixz="0" iyy="${mass * radius * radius / 2}" iyz="0" izz="${mass * (radius * radius / 4 + length * length / 12)}" />
         </inertial>
     </xacro:macro>
 
-    <!-- ================= MAIN BODY (ROOT LINK) ================= -->
-
     <link name="body">
-        <!-- POSTES DE SENSOR (2026-09-13).  LiDAR y camara son links propios unidos
-         por junta fija y se veian flotando sobre el cuerpo.  Solo DIBUJO: sin masa
-         ni colision, asi que la fisica no cambia.  Mismos postes que el husky.
-         MUST MATCH entre model/two_track_robot/model.sdf y
-         urdf_xacro/two_track_robot.urdf.xacro. -->
+
         <visual name="lidar_mast">
             <origin xyz="0.0000 0 0.26965" rpy="0 0 0" />
             <geometry><cylinder radius="0.020" length="0.35930" /></geometry>
@@ -73,16 +44,6 @@
         </collision>
     </link>
 
-    <!-- DIFERENCIA DELIBERADA con model/two_track_robot/model.sdf: alli el
-         VISUAL del cilindro del sprocket mide 0.296 en vez de 0.300, para que
-         la cruz de radios (0.300) no quede coplanar con sus tapas y deje de
-         hacer z-fighting.  Aqui no hace falta: este fichero no se dibuja,
-         Gazebo spawnea el SDF.  La colision mide 0.300 en los dos. -->
-
-    <!-- ================= LEFT TRACK ================= -->
-
-    <!-- body to be wrapped by the track -->
-
     <link name="left_body">
         <xacro:make_box_inertia mass="${3.0*mass_scale}" size_x="0.65" size_y="0.30" size_z="0.2" />
 
@@ -104,8 +65,6 @@
         <parent link="body" />
         <child link="left_body" />
     </joint>
-
-    <!-- sprocket driving the track -->
 
     <link name="left_sprocket">
         <xacro:make_wheel_inertia mass="${1.0*mass_scale}" radius="0.128" length="0.30" />
@@ -140,20 +99,7 @@
         <parent link="left_body" />
         <child link="left_sprocket" />
         <axis xyz="0 1 0" />
-        <!-- ACTUATION BUDGET.  These two sprockets carry the whole tracked
-             platform's share of the shared tractive-force budget declared in
-             robot_metrics/config/sim_config.yaml:
-                 tau_max = F_budget * r / n_driven = 674.157 * 0.178 / 2
-                         = 60.000 N*m
-             Until this <limit> existed the joint declared no effort limit at
-             all, so joint_limits_interface registered no saturation handle and
-             this platform drove against an UNBOUNDED torque ceiling while the
-             other two were capped - the confound the budget removes.
-             model/two_track_robot/model.sdf repeats this figure as the
-             <effort> of the same joint, and that SDF is what Gazebo
-             spawns, so the two files must be kept in step.
-             velocity 5.0 rad/s = 0.89 m/s matches the Rocker-Bogie's kinematic
-             ceiling and is well above the 0.4 m/s commanded. -->
+
         <limit effort="55.946" velocity="5.0" />
     </joint>
 
@@ -166,8 +112,6 @@
             <mechanicalReduction>1</mechanicalReduction>
         </actuator>
     </transmission>
-
-    <!-- idler on the other side of the sprocket -->
 
     <link name="left_idler">
         <xacro:make_wheel_inertia mass="${1.0*mass_scale}" radius="0.128" length="0.30" />
@@ -193,10 +137,6 @@
         <child link="left_idler" />
     </joint>
 
-    <!-- ================= RIGHT TRACK ================= -->
-
-    <!-- body to be wrapped by the track -->
-
     <link name="right_body">
         <xacro:make_box_inertia mass="${3.0*mass_scale}" size_x="0.65" size_y="0.30" size_z="0.2" />
 
@@ -218,8 +158,6 @@
         <parent link="body" />
         <child link="right_body" />
     </joint>
-
-    <!-- sprocket driving the track -->
 
     <link name="right_sprocket">
         <xacro:make_wheel_inertia mass="${1.0*mass_scale}" radius="0.128" length="0.30" />
@@ -254,20 +192,7 @@
         <parent link="right_body" />
         <child link="right_sprocket" />
         <axis xyz="0 1 0" />
-        <!-- ACTUATION BUDGET.  These two sprockets carry the whole tracked
-             platform's share of the shared tractive-force budget declared in
-             robot_metrics/config/sim_config.yaml:
-                 tau_max = F_budget * r / n_driven = 674.157 * 0.178 / 2
-                         = 60.000 N*m
-             Until this <limit> existed the joint declared no effort limit at
-             all, so joint_limits_interface registered no saturation handle and
-             this platform drove against an UNBOUNDED torque ceiling while the
-             other two were capped - the confound the budget removes.
-             model/two_track_robot/model.sdf repeats this figure as the
-             <effort> of the same joint, and that SDF is what Gazebo
-             spawns, so the two files must be kept in step.
-             velocity 5.0 rad/s = 0.89 m/s matches the Rocker-Bogie's kinematic
-             ceiling and is well above the 0.4 m/s commanded. -->
+
         <limit effort="55.946" velocity="5.0" />
     </joint>
 
@@ -280,8 +205,6 @@
             <mechanicalReduction>1</mechanicalReduction>
         </actuator>
     </transmission>
-
-    <!-- idler on the other side of the sprocket -->
 
     <link name="right_idler">
         <xacro:make_wheel_inertia mass="${1.0*mass_scale}" radius="0.128" length="0.30" />
@@ -307,11 +230,9 @@
         <child link="right_idler" />
     </joint>
 
-    <!-- ================= VELODYNE LIDAR ================= -->
-
     <link name="velodyne_base_link">
         <xacro:make_box_inertia mass="${0.824740*mass_scale}" size_x="0.1" size_y="0.1" size_z="0.07" />
-        
+
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0" />
             <geometry>
@@ -321,7 +242,7 @@
                 <color rgba="0.8 0.1 0.1 1.0"/>
             </material>
         </visual>
-        
+
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0" />
             <geometry>
@@ -331,45 +252,20 @@
     </link>
 
     <joint name="velodyne_base_mount_joint" type="fixed">
-        <!-- SENSOR STANDARDIZATION (see robot_metrics/README.md section 1.5).
-             Native origin was "0 0 0.35", i.e. 0.35 - (-0.178) = 0.528 m above
-             the track contact plane. All three platforms are referred to a
-             COMMON ray-origin height so that a given chassis tilt displaces
-             every LiDAR by the same amount:
-               z = 0.6700 + (-0.210) - 0.0377 = 0.4223
-             donde -0.210 es el plano de contacto MEDIDO, no el radio del
-             sprocket: ver la nota en model/two_track_robot/model.sdf.
-             where 0.0377 m is the Velodyne's own <sensor><pose>, i.e. the
-             offset from the mount link origin to the ray origin - the ray
-             origin is what has to match across platforms, not the mount.
-             0.9000 m replaces 0.8248 m as of 2026-08-26, so the lowest of the
-             16 rings clears the robot's own geometry once the sliced LiDAR's
-             wedge moves onto a link of its own.
-             The mast carrying the sensor is treated as massless; the 0.1 kg
-             sensor mass is kept at the new height.
 
-             MUST MATCH the velodyne_base_link <pose> in
-             model/two_track_robot/model.sdf, which is the file Gazebo actually
-             spawns.  This one only feeds robot_state_publisher.  They
-             disagreed by 0.2591 m until 2026-08-26. -->
         <origin xyz="0 0 0.4843" rpy="0 0 0" />
         <parent link="body" />
         <child link="velodyne_base_link" />
     </joint>
 
-    <!-- ================= IMU ================= -->
-    
     <link name="imu_link">
         <inertial>
             <mass value="${0.0149050*mass_scale}"/>
             <origin xyz="0 0 0" rpy="0 0 0"/>
-        <!-- Tensor exacto de su propia colision, como en el husky y el rocker.
-             Antes era el 9.94392e-05 isotropo copiado entre los tres sensores,
-             por encima del maximo fisico de esta pieza (m*r_max^2).  fix_phys.py
-             no toca esta plataforma, asi que iba a mano. -->
+
             <inertia ixx="6.049218e-06" ixy="0" ixz="0" iyy="1.491588e-06" iyz="0" izz="6.049218e-06"/>
         </inertial>
-        
+
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
@@ -379,7 +275,7 @@
                 <color rgba="0.3 0.3 0.3 1.0"/>
             </material>
         </visual>
-        
+
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
@@ -389,28 +285,19 @@
     </link>
 
     <joint name="imu_joint" type="fixed">
-        <!-- SENSOR STANDARDIZATION: desde 2026-09-04 el IMU va en el
-             CENTRO DE MASAS, no a una altura comun sobre el suelo; el
-             razonamiento esta en model/two_track_robot/model.sdf.
-             El valor es el CM que declara ESE fichero, que es el que Gazebo
-             spawnea y simula, no el que sale de este xacro: los dos difieren
-             15.6 mm en x por como estan lumpeados los idlers alli.  TF tiene
-             que describir el robot simulado, asi que manda el SDF.
-             MUST MATCH the imu_link <pose> there. -->
+
         <origin xyz="0.015658 0.000000 0.008978" rpy="0 0 0"/>
         <parent link="body"/>
         <child link="imu_link"/>
     </joint>
 
-    <!-- ================= CAMERA ================= -->
-    
     <link name="camera_link">
         <inertial>
             <mass value="${0.0099366*mass_scale}"/>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <inertia ixx="9.94392e-05" ixy="0" ixz="0" iyy="9.94392e-05" iyz="0" izz="9.94392e-05"/>
         </inertial>
-        
+
         <visual>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
@@ -420,7 +307,7 @@
                 <color rgba="0.1 0.1 0.1 1.0"/>
             </material>
         </visual>
-        
+
         <collision>
             <origin xyz="0 0 0" rpy="0 0 0"/>
             <geometry>
@@ -430,22 +317,12 @@
     </link>
 
     <joint name="camera_joint" type="fixed">
-        <!-- SENSOR STANDARDIZATION: native "0.52 0 0.25". Referred to the
-             common camera pose: 0.3543 m ahead of the contact polygon centre
-             (which is x = 0 here, midway between sprocket and idler) and
-             0.7607 m above the contact plane:
-               z = 0.5307 + (-0.180) = 0.3507
-             -0.210 is the MEASURED contact plane (the vehicle rests on the
-             belt, not on the sprocket); see model/two_track_robot/model.sdf.
-             MUST MATCH the camera_link <pose> there, which is the file Gazebo
-             spawns - it still held the native "0.52 0 0.25" until
-             2026-08-26. -->
+
         <origin xyz="0.3543 0 0.3827" rpy="0 0 0"/>
         <parent link="body"/>
         <child link="camera_link"/>
     </joint>
 
-    <!-- Optical frame (importante para ROS - convención de cámaras) -->
     <link name="camera_optical_frame">
         <inertial>
             <mass value="${0.0009937*mass_scale}"/>
@@ -453,9 +330,9 @@
             <inertia ixx="9.94392e-06" ixy="0" ixz="0" iyy="9.94392e-06" iyz="0" izz="9.94392e-06"/>
         </inertial>
     </link>
-    
+
     <joint name="camera_optical_joint" type="fixed">
-        <!-- Rotación para alinear con convención ROS (Z adelante, X derecha, Y abajo) -->
+
         <origin xyz="0 0 0" rpy="${-pi/2} 0 ${-pi/2}"/>
         <parent link="camera_link"/>
         <child link="camera_optical_frame"/>

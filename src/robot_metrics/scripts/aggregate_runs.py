@@ -1,36 +1,5 @@
 #!/usr/bin/env python3
-"""Aggregate the repeated runs of each platform into the paper's tables.
-
-The reviewer asked for repeatability: three runs per robot, each reported
-individually, and a mean +/- standard deviation across them.  This script
-produces exactly that, plus the per-run detail that lets a reader see whether
-the spread comes from one bad run or from genuine variability.
-
-INPUT layout, as written by metrics_logger.py:
-
-    <results>/<robot>/run01/metrics.csv, gt_traj.tum, events.csv, run_meta.yaml
-    <results>/<robot>/run02/...
-    <results>/<robot>/run03/...
-
-OUTPUT (into --output_dir):
-
-    per_run_metrics.csv        one row per (robot, run), every metric, with units
-    summary_mean_std.csv       one row per (robot, metric): mean, std, n
-    table_repeatability.txt    the formatted table for the paper
-    table_slam.txt             SLAM quality table, mean +/- std
-    ate_vs_time.eps/.png       instantaneous ATE against time, all runs
-    ate_vs_distance.eps/.png   instantaneous ATE against distance travelled
-    stability_vs_error.eps     windowed attitude agitation vs SLAM error
-    rpe_vs_agitation.eps       windowed rotational and translational RPE
-                               against vibration and attitude agitation
-    rpe_vs_yaw_agitation.eps   the same RPE against attitude and yaw
-                               agitation side by side, with r|other
-    rpe_corr_vs_window.eps     how those correlations move with the window
-                               length, raw and partialled on velocity
-
-Usage:
-    ./aggregate_runs.py --results ~/metrics_output --output_dir ~/paper_tables
-"""
+"""Aggregate the repeated runs of each platform into the paper's tables."""
 
 import argparse
 import csv
@@ -77,21 +46,12 @@ ROBOT_ORDER = ['differential', 'husky', 'tracked', 'rocker_bogie']
 
 WARMUP_S = 5.0
 
-# metric key -> (label, unit, format)
 REPORTED = [
     ('ate_origin_trans_rmse', 'ATE translational RMSE', 'm', '.4f'),
     ('ate_origin_trans_max', 'ATE translational max', 'm', '.4f'),
     ('ate_origin_rot_rmse_deg', 'ATE rotational RMSE', 'deg', '.3f'),
     ('ate_origin_rot_max_deg', 'ATE rotational max', 'deg', '.3f'),
     ('ate_umeyama_trans_rmse', 'ATE trans. RMSE (aligned)', 'm', '.4f'),
-    # The rows above are the ONLINE estimate: the pose the SLAM published at
-    # each instant, which is what a robot navigating on it would have had.
-    # The rows below are the OPTIMISED GRAPH, after the loop closures have
-    # been applied backwards over the trajectory - which is what "ATE" means
-    # in the SLAM literature, and the only place closing the loop shows up.
-    # Measured 2026-08-23, rocker_bogie, one two-lap run: 0.998 m online
-    # against 0.177 m optimised, on the same run.  Report both, and say which
-    # is which.
     ('ate_opt_trans_rmse', 'ATE optimised graph RMSE', 'm', '.4f'),
     ('ate_opt_trans_mean', 'ATE optimised graph mean', 'm', '.4f'),
     ('ate_opt_trans_max', 'ATE optimised graph max', 'm', '.4f'),
@@ -107,10 +67,6 @@ REPORTED = [
     ('loop_closures_total', 'Loop closures reported', 'count', '.0f'),
     ('loop_closures_true', 'Loop closures true pos.', 'count', '.0f'),
     ('loop_closures_false', 'Loop closures false pos.', 'count', '.0f'),
-    # Proximity detections are the LiDAR closure mechanism, and on this sensor
-    # suite they are the ONLY one that fires - the visual rows above read 0 by
-    # construction, because the camera publishes no depth.  Reporting the
-    # visual rows alone made a working campaign look like a broken one.
     ('proximity_total', 'Proximity detections', 'count', '.0f'),
     ('proximity_true', 'Proximity true pos.', 'count', '.0f'),
     ('proximity_false', 'Proximity false pos.', 'count', '.0f'),
@@ -118,21 +74,12 @@ REPORTED = [
     ('roll_std_deg', 'Roll std', 'deg', '.3f'),
     ('pitch_max_deg', 'Pitch max abs', 'deg', '.3f'),
     ('vibration_rms', 'Vibration RMS', 'm/s^2', '.4f'),
-    # Body-frame correction slam_metrics removed before measuring anything.
-    # Near 0 for a platform whose base_link faces the way it drives, near
-    # 180 for the Rocker-Bogie, whose URDF does not.  Printed so the
-    # correction is visible rather than silent: a value that is neither, or
-    # one that moves between runs of the same platform, means there is no
-    # fixed convention to remove and that run's ATE, RPE and drift are not
-    # trustworthy.
     ('gt_yaw_offset_deg', 'GT yaw offset removed', 'deg', '.1f'),
     ('accel_z_max', 'Peak |a_z - g|', 'm/s^2', '.4f'),
 ]
 
 GRAVITY = 9.81
 
-
-# ---------------------------------------------------------------------------
 
 def discover(results_dir):
     """{robot: [run_dir, ...]} sorted by run index."""
@@ -195,19 +142,8 @@ def read_events(run_dir):
 
 
 def locomotion_metrics(df):
-    # Actitud de la verdad-terreno cuando el logger la escribio; el IMU queda
-    # de reserva solo para la ACTITUD, que no depende de donde este montado.
-    #
-    # La vibracion NO tiene reserva: sale de metrics_io.vibration_rms, unica
-    # definicion del repositorio, y vale n/a en las corridas sin gt_a*.  El
-    # IMU no sirve porque va en un punto distinto de cada plataforma y porque
-    # restar 9.81 de z deja dentro la proyeccion de g del cabeceo.
     pitch = (df['gt_pitch'] if 'gt_pitch' in df.columns else df['pitch']).values
     roll = (df['gt_roll'] if 'gt_roll' in df.columns else df['roll']).values
-    # accel_z_max y accel_x_rms se quedan COMO ESTABAN -verdad-terreno cuando
-    # la hay- para no mover cifras que ya estan en las tablas.  Ojo: en
-    # analyze_metrics las claves con el mismo nombre son del IMU; los dos
-    # scripts no informan lo mismo bajo "accel_*", y eso sigue sin unificar.
     if 'gt_ax' in df.columns:
         ax, az = df['gt_ax'].values, df['gt_az'].values
     else:
@@ -243,14 +179,7 @@ def _load_tum(path):
 
 
 def optimised_ate(run_dir, match_tol_s=0.05):
-    """ATE of the OPTIMISED graph, which is where loop closure shows up.
-
-    est_traj.tum holds what the SLAM published live, and a loop closure
-    rewrites the graph behind it, so that file never sees the correction.
-    run_campaign.sh exports opt_traj.tum from the preserved database for
-    exactly this comparison; a run collected before that existed simply has
-    no opt_traj.tum and these fields come back as NaN.
-    """
+    """ATE of the OPTIMISED graph, which is where loop closure shows up."""
     opt = os.path.join(run_dir, 'opt_traj.tum')
     gt = os.path.join(run_dir, 'gt_traj.tum')
     blank = {'ate_opt_trans_rmse': float('nan'),
@@ -267,7 +196,6 @@ def optimised_ate(run_dir, match_tol_s=0.05):
     if len(es) < 5 or len(gs) < 5:
         return blank
 
-    # nearest ground-truth sample in time for each optimised pose
     idx = np.clip(np.searchsorted(gs, es), 1, len(gs) - 1)
     idx = np.where(np.abs(es - gs[idx - 1]) < np.abs(es - gs[idx]),
                    idx - 1, idx)
@@ -287,14 +215,11 @@ def evaluate_run(run_dir, rpe_delta_m):
     if len(df) < 20:
         return None
 
-    # gt_highrate antes de evaluar: el ATE/RPE se empareja por estimacion de
-    # odometria contra la verdad-terreno interpolada (slam_metrics.evaluate).
     hr = load_gt_highrate(os.path.join(run_dir, 'metrics.csv'))
     res = sm.evaluate(df, rpe_delta_m=rpe_delta_m, hr=hr)
     if res is None:
         return None
 
-    # Radians are the natural unit internally; the tables report degrees.
     for k in list(res.keys()):
         if k.endswith(('_rot_mean', '_rot_rmse', '_rot_max')):
             res[k + '_deg'] = float(np.degrees(res[k]))
@@ -306,23 +231,13 @@ def evaluate_run(run_dir, rpe_delta_m):
                               df['timestamp'].values[0])
     res['run_dir'] = run_dir
     res['run_label'] = os.path.basename(run_dir)
-    # La agitacion y la vibracion salen de gt_highrate.csv -verdad-terreno a
-    # 1000 Hz- con ventana de 100 ms, no de metrics.csv a 50 Hz con ventana de
-    # 1 s.  load_gt_highrate devuelve None en corridas viejas y entonces
-    # stability_error_correlation cae al camino anterior.
     res['hr'] = hr
-    # Vibracion y picos de la corrida desde el mismo 1 kHz, con la aceleracion
-    # rehecha de la velocidad (metrics_io._accel_from_twist): la de
-    # metrics.csv es un valor mensaje a mensaje tomado 1 de cada 40 veces y
-    # un impacto solo cuenta si cae en esa fila.  Mismo tramo que el resto.
     if hr is not None:
         t = df['timestamp'].values
         tr = hr[(hr['timestamp'] >= t[0]) & (hr['timestamp'] <= t[-1])]
         res['vibration_rms'] = vibration_rms(tr, 'gt_highrate.csv')
         res['accel_z_max'] = float(np.nanmax(np.abs(tr['gt_az'].values)))
         res['accel_x_rms'] = float(np.sqrt(np.nanmean(tr['gt_ax'].values ** 2)))
-    # Con gt_highrate la ventana es el barrido y la respuesta su propio error
-    # (sm.sweep_error_correlation); sin el, el camino viejo de 1 s.
     if hr is not None:
         cmd = ((df['timestamp'].values, df['cmd_vyaw'].values)
                if 'cmd_vyaw' in df.columns else None)
@@ -336,10 +251,6 @@ def evaluate_run(run_dir, rpe_delta_m):
     res['df'] = df
     return res
 
-
-# ---------------------------------------------------------------------------
-# tables
-# ---------------------------------------------------------------------------
 
 def fmt(value, spec):
     if value is None or (isinstance(value, float) and not np.isfinite(value)):
@@ -383,8 +294,6 @@ def mean_std(values):
                   if x is not None and np.isfinite(x)], dtype=float)
     if v.size == 0:
         return float('nan'), float('nan'), 0
-    # Sample standard deviation (ddof=1): with n=3 repetitions the population
-    # form would understate the spread.
     return (float(v.mean()),
             float(v.std(ddof=1)) if v.size > 1 else 0.0,
             int(v.size))
@@ -425,16 +334,10 @@ def summary_table(robots, results, out_path):
     return text, rows_csv
 
 
-def _etiqueta_ventana(results):
-    """'100 ms' o '1 s', leido de las propias corridas.
-
-    El rotulo tiene que salir del dato: el 2026-09-01 la ventana bajo a
-    100 ms y las figuras siguieron diciendo "1 s" mientras dibujaban datos
-    de 100 ms.  Una corrida vieja que caiga a la ventana de 1 s lo dira
-    correctamente sin que nadie tenga que acordarse.
-    """
-    for corridas in (results or {}).values():
-        for c in corridas:
+def _window_label(results):
+    """'100 ms' or '1 s', read from the runs themselves."""
+    for runs in (results or {}).values():
+        for c in runs:
             if c.get('corr'):
                 if c['corr'].get('per_sweep'):
                     return 'sweep'
@@ -444,9 +347,9 @@ def _etiqueta_ventana(results):
     return '1 s window'
 
 
-def _por_barrido(results):
+def _per_sweep(results):
     return any(c.get('corr', {}) and c['corr'].get('per_sweep')
-               for corridas in results.values() for c in corridas)
+               for runs in results.values() for c in runs)
 
 
 def correlation_table(robots, results, out_path):
@@ -460,11 +363,11 @@ def correlation_table(robots, results, out_path):
     lines.append('moving blocks of %g s: consecutive windows are not independent).'
                  % sm.BLOCK_S)
     lines.append('')
-    lines.append('Predictors, per ' + _etiqueta_ventana(results) + ':')
+    lines.append('Predictors, per ' + _window_label(results) + ':')
     lines.append('  pitch_std / roll_std / agitation  std of attitude [rad]')
     lines.append('  vibration_rms                     RMS |gt_a| [m/s^2], la '
-                 'aceleracion propia')
-    lines.append('                                    de verdad-terreno, NO el '
+                 'proper acceleration')
+    lines.append('                                    ground truth, NOT the '
                  'IMU: ver metrics_io')
     lines.append('')
     lines.append('Responses, over the same window:')
@@ -502,19 +405,14 @@ def correlation_table(robots, results, out_path):
                   ('attitude_agitation_rad', 'agitation'),
                   ('yaw_agitation_rad', 'yaw_agit'),
                   ('vibration_rms_m_s2', 'vibration_rms'))
-    # rpe_rot va el ultimo pero es el que responde a la pregunta local:
-    # el ATE es acumulado, asi que su correlacion con lo que agita el
-    # chasis en ESTA ventana esta diluida por toda la historia previa.
     RESPONSES = (('ate_mean_m', 'ate_mean'),
                  ('ate_growth_m', 'ate_growth')) + (
         (('sweep_rot_deg', 'sweep_rot'), ('sweep_trans_m', 'sweep_trans'))
-        if _por_barrido(results) else
+        if _per_sweep(results) else
         (('rpe_rot_mean_deg_m', 'rpe_rot'), ('rpe_trans_mean_m_m', 'rpe_trans')))
 
     pooled = {}
     for robot in robots:
-        # pooled[] keeps the headline pairing: agitation against the growth of
-        # the error, which is the one the paper should quote.
         rs = []
         first = True
         for r in results[robot]:
@@ -558,10 +456,6 @@ def correlation_table(robots, results, out_path):
     return text
 
 
-# ---------------------------------------------------------------------------
-# plots
-# ---------------------------------------------------------------------------
-
 def save(fig, out_dir, name):
     for ext in ('eps', 'png'):
         fig.savefig(os.path.join(out_dir, '{}.{}'.format(name, ext)), dpi=200)
@@ -569,12 +463,7 @@ def save(fig, out_dir, name):
 
 
 def plot_ate_vs(robots, results, out_dir, against='time'):
-    """Instantaneous ATE against time or against distance travelled.
-
-    The aggregate RMSE hides where the error is produced.  Plotting the
-    instantaneous value shows whether it grows steadily (odometry drift) or
-    jumps at specific places (the ramp and the step).
-    """
+    """Instantaneous ATE against time or against distance travelled."""
     fig, ax = plt.subplots(figsize=(COLUMN_WIDTH_IN, 3.2))
     for i, robot in enumerate(robots):
         for k, r in enumerate(results[robot]):
@@ -615,9 +504,7 @@ def plot_stability_vs_error(robots, results, out_dir):
             k, b = np.polyfit(np.array(xs), np.array(ys), 1)
             xf = np.linspace(min(xs), max(xs), 50)
             ax.plot(xf, k * xf + b, color=COLORS[i % 3], linewidth=1.2)
-    # Ver la nota en plot_agitation_heading._etiqueta_ventana(): el
-    # rotulo tiene que salir del dato, no de una constante en el texto.
-    ax.set_xlabel('Attitude agitation per ' + _etiqueta_ventana(results)
+    ax.set_xlabel('Attitude agitation per ' + _window_label(results)
                   + ', '
                   r'$\sqrt{\sigma_\theta^2+\sigma_\phi^2}$ (deg)')
     ax.set_ylabel('Mean instantaneous ATE (m)')
@@ -626,19 +513,19 @@ def plot_stability_vs_error(robots, results, out_dir):
     save(fig, out_dir, 'stability_vs_error')
 
 
-def _nubes_rpe(results, robot, clave_x, clave_y, a_grados):
-    """(x, y) de todas las ventanas de un robot para un par predictor/respuesta."""
+def _rpe_clouds(results, robot, key_x, key_y, to_degrees):
+    """(x, y) of every window of one robot for a predictor/response pair."""
     xs, ys = [], []
     for r in results[robot]:
         c = r.get('corr')
         if not c:
             continue
         for w in c['windows']:
-            x, y = w.get(clave_x), w.get(clave_y)
+            x, y = w.get(key_x), w.get(key_y)
             if x is None or y is None:
                 continue
             if np.isfinite(x) and np.isfinite(y):
-                xs.append(np.degrees(x) if a_grados else x)
+                xs.append(np.degrees(x) if to_degrees else x)
                 ys.append(y)
     return np.array(xs), np.array(ys)
 
@@ -651,178 +538,125 @@ COLS_VIB_AGIT = [
      r'$\sqrt{\sigma_\theta^2+\sigma_\phi^2}$ (deg)'),
 ]
 
-# Critica de revision: alpha_k deja fuera la guinada y el RPE rotacional la
-# incluye, justo la componente que distingue al skid-steer.  Esta pareja pone
-# las dos agitaciones lado a lado sobre las mismas ventanas; la leyenda da
-# ademas r|other, la parcial con la otra agitacion descontada, que es la que
-# dice si la guinada DOMINA y no solo si acompana.
-COLS_ACTITUD_GUINADA = [
+COLS_ATTITUDE_YAW = [
     COLS_VIB_AGIT[1],
     ('yaw_agitation_rad', True,
      'Yaw agitation per %s,\n' r'$\sigma_\psi$ (deg)'),
 ]
 
 
-def _parcial_media(results, robot, clave_x, clave_y):
-    """Media por corrida de r(x, y | la otra agitacion); NaN si no existe."""
-    v = [r['corr'].get('pa_%s__%s' % (clave_x, clave_y), float('nan'))
+def _partial_mean(results, robot, key_x, key_y):
+    """Per-run mean of r(x, y | the other agitation); NaN if missing."""
+    v = [r['corr'].get('pa_%s__%s' % (key_x, key_y), float('nan'))
          for r in results[robot] if r.get('corr')]
     v = [x for x in v if np.isfinite(x)]
     return float(np.mean(v)) if v else float('nan')
 
 
 def plot_rpe_vs_agitation(robots, results, out_dir, cols=COLS_VIB_AGIT,
-                          nombre='rpe_vs_agitation'):
-    """RPE por ventana contra lo que zarandea al chasis.  Rejilla 2x2.
-
-    Filas: la componente del RPE -rotacional arriba, traslacional abajo-.
-    Columnas: el predictor -vibracion a la izquierda, agitacion de actitud a
-    la derecha-.  Cada fila comparte el eje Y y cada columna el eje X, que es
-    lo que permite comparar de un vistazo sin releer los rotulos.
-
-    UNA REJILLA, NO DOS EJES X SUPERPUESTOS.  Vibracion (m/s^2) y agitacion
-    (deg) no comparten escala ni unidad; ponerlas sobre un mismo eje obligaria
-    a leer cada nube contra un eje distinto.
-
-    POR QUE EL RPE Y NO EL ATE.  stability_vs_error ya enfrenta la agitacion
-    contra el ATE, que es un error ACUMULADO: cuando el rumbo ya se ha ido
-    sigue siendo grande aunque el metro actual se estime perfecto, asi que esa
-    nube arrastra toda la historia de la corrida y su r sale indistinguible de
-    cero.  El RPE mide el movimiento RELATIVO sobre un metro, asi que responde
-    a la pregunta local: esta sacudida, aqui, cuanto costo.
-
-    La identidad de cada plataforma va en color Y en marcador: la paleta del
-    paper no separa el rojo del verde en deuteranopia (Delta E 3.9, medido),
-    asi que el color por si solo no distingue dos de las tres series.
-    """
-    filas = _filas_respuesta(results, 'Rotational RPE per %.0f m (deg)' %
+                          name='rpe_vs_agitation'):
+    """Per-window RPE against what shakes the chassis.  2x2 grid."""
+    rows = _response_rows(results, 'Rotational RPE per %.0f m (deg)' %
                              _delta_rpe(results), 'Translational RPE per %.0f m (m)'
                              % _delta_rpe(results))
     fig, axes = plt.subplots(2, 2, figsize=(COLUMN_WIDTH_IN, 5.6),
                              sharex='col', sharey='row')
-    hay = False
-    for fi, (clave_y, rot_y) in enumerate(filas):
-        for ci, (clave_x, a_grados, rot_x) in enumerate(cols):
+    found = False
+    for fi, (key_y, rot_y) in enumerate(rows):
+        for ci, (key_x, to_degrees, rot_x) in enumerate(cols):
             ax = axes[fi][ci]
             for i, robot in enumerate(robots):
-                xs, ys = _nubes_rpe(results, robot, clave_x, clave_y, a_grados)
+                xs, ys = _rpe_clouds(results, robot, key_x, key_y, to_degrees)
                 if len(xs) < 3:
                     continue
-                hay = True
+                found = True
                 rho = float(np.corrcoef(xs, ys)[0, 1])
-                # rasterized: el backend PostScript descarta el alpha y las
-                # nubes salian opacas en el .eps, tapandose entre plataformas.
-                # Rasterizadas, Agg mezcla la transparencia y el resto del
-                # panel sigue siendo vectorial.
-                etiqueta = '%s  (r = %+.2f' % (DISPLAY_NAME.get(robot, robot),
+                tag = '%s  (r = %+.2f' % (DISPLAY_NAME.get(robot, robot),
                                                rho)
-                # r|other solo existe entre las dos agitaciones.
-                pa = _parcial_media(results, robot, clave_x, clave_y)
+                pa = _partial_mean(results, robot, key_x, key_y)
                 if np.isfinite(pa):
-                    etiqueta += ', r|other = %+.2f' % pa
+                    tag += ', r|other = %+.2f' % pa
                 ax.scatter(xs, ys, s=7, alpha=0.30, color=COLORS[i % 3],
                            marker=MARKERS[i % 3], linewidths=0, rasterized=True,
-                           label=etiqueta + ')')
+                           label=tag + ')')
                 k, b = np.polyfit(xs, ys, 1)
                 xf = np.linspace(xs.min(), xs.max(), 50)
                 ax.plot(xf, k * xf + b, color=COLORS[i % 3], linewidth=1.2)
-            # Una leyenda por panel: la r de la vibracion y la de la agitacion
-            # son distintas, y una leyenda compartida las daria por iguales.
             if ax.get_legend_handles_labels()[0]:
                 ax.legend(fontsize=6, loc='best')
-            if fi == len(filas) - 1:
-                ax.set_xlabel(rot_x % _etiqueta_ventana(results))
+            if fi == len(rows) - 1:
+                ax.set_xlabel(rot_x % _window_label(results))
         axes[fi][0].set_ylabel(rot_y)
-    if not hay:
+    if not found:
         plt.close(fig)
         return
     fig.tight_layout()
-    save(fig, out_dir, nombre)
+    save(fig, out_dir, name)
 
 
-GRUPOS_BARRIDO = (1, 2, 5, 10, 22)
+SWEEP_GROUPS = (1, 2, 5, 10, 22)
 
 
-def _barrido_ventanas(results, robot, grupos=GRUPOS_BARRIDO):
-    """Recalcula las correlaciones con ventanas de 1 a 22 barridos.
-
-    Devuelve {barridos por ventana: [corr por corrida]}.  Predictor y
-    respuesta cubren siempre el mismo intervalo (sweep_error_correlation);
-    22 barridos son ~2.2 s, lo que tarda el robot en recorrer el metro del
-    RPE.  Que r crezca con la ventana es lo esperable al promediar el ruido
-    de registro de cada barrido, que no depende de la agitacion: no prueba
-    por si solo que el efecto se acumule (critica de revision).
-
-    El bootstrap va apagado aqui (con_ci=False); el intervalo se reporta en
-    la tabla a un barrido.
-    """
-    salida = {}
+def _sweep_windows(results, robot, groups=SWEEP_GROUPS):
+    """Recompute the correlations with windows of 1 to 22 sweeps."""
+    output = {}
     for r in results[robot]:
         if r.get('sweeps') is None:
             continue
-        for g in grupos:
+        for g in groups:
             c = sm.sweep_error_correlation(r['sweeps'], r['hr'], group=g,
-                                           con_ci=False)
+                                           with_ci=False)
             if c:
-                salida.setdefault(g, []).append(c)
-    return salida
+                output.setdefault(g, []).append(c)
+    return output
 
 
 def plot_rpe_corr_vs_window(robots, results, out_dir):
-    """Como cambia la correlacion con el tamano de ventana, cruda y parcial.
-
-    LA LINEA DISCONTINUA ES LA QUE IMPORTA.  La agitacion del chasis y el
-    error por metro comparten una causa: la velocidad.  Ir mas rapido agita
-    mas Y deja menos barridos por metro, asi que parte de la r cruda puede ser
-    la velocidad mirandose al espejo.  La discontinua es
-    r(predictor, RPE | velocidad): lo que queda a igualdad de velocidad.  Si
-    las dos lineas van juntas, la velocidad no era la explicacion; si la
-    discontinua se hunde, si lo era.
-    """
-    filas = [
+    """How the correlation changes with window size, raw and partial."""
+    rows = [
         ('vibration_rms_m_s2', 'Vibration'),
         ('attitude_agitation_rad', 'Attitude agitation'),
     ]
     cols = [('sweep_rot_deg', 'Rotational error'),
             ('sweep_trans_m', 'Translational error')]
-    barridos = {}
+    sweeps = {}
     for robot in robots:
         try:
-            barridos[robot] = _barrido_ventanas(results, robot)
+            sweeps[robot] = _sweep_windows(results, robot)
         except Exception:
-            barridos[robot] = {}
-    if not any(barridos.values()):
+            sweeps[robot] = {}
+    if not any(sweeps.values()):
         return
     fig, axes = plt.subplots(2, 2, figsize=(COLUMN_WIDTH_IN, 5.2),
                              sharex=True, sharey=True)
-    ventanas = sorted(GRUPOS_BARRIDO)
-    for fi, (pred, rot_p) in enumerate(filas):
+    windows = sorted(SWEEP_GROUPS)
+    for fi, (pred, rot_p) in enumerate(rows):
         for ci, (resp, rot_r) in enumerate(cols):
             ax = axes[fi][ci]
             for i, robot in enumerate(robots):
-                for clave, estilo, sufijo in (('r_', '-', ''),
+                for key, style, suffix in (('r_', '-', ''),
                                               ('pr_', '--', ' | velocity')):
                     ys = []
-                    for w in ventanas:
-                        cs = barridos.get(robot, {}).get(w, [])
-                        vals = [c.get('%s%s__%s' % (clave, pred, resp))
+                    for w in windows:
+                        cs = sweeps.get(robot, {}).get(w, [])
+                        vals = [c.get('%s%s__%s' % (key, pred, resp))
                                 for c in cs]
                         vals = [v for v in vals
                                 if v is not None and np.isfinite(v)]
                         ys.append(float(np.mean(vals)) if vals else np.nan)
                     if not np.any(np.isfinite(ys)):
                         continue
-                    ax.plot(ventanas, ys, estilo, color=COLORS[i % 3],
+                    ax.plot(windows, ys, style, color=COLORS[i % 3],
                             marker=MARKERS[i % 3], markersize=4, linewidth=1.2,
                             label='%s%s' % (DISPLAY_NAME.get(robot, robot),
-                                            sufijo))
+                                            suffix))
             ax.set_xscale('log')
-            ax.set_xticks(ventanas)
-            ax.set_xticklabels(['%d' % w for w in ventanas], fontsize=7)
+            ax.set_xticks(windows)
+            ax.set_xticklabels(['%d' % w for w in windows], fontsize=7)
             ax.axhline(0.0, color='0.6', linewidth=0.6, zorder=0)
             ax.set_title('%s %s %s' % (rot_p, r'$\rightarrow$', rot_r),
                          fontsize=8)
-            if fi == len(filas) - 1:
+            if fi == len(rows) - 1:
                 ax.set_xlabel('Window length (sweeps, ~0.1 s each)')
             if ci == 0:
                 ax.set_ylabel('Pearson r')
@@ -833,17 +667,16 @@ def plot_rpe_corr_vs_window(robots, results, out_dir):
     save(fig, out_dir, 'rpe_corr_vs_window')
 
 
-def _filas_respuesta(results, rot_rpe, tr_rpe):
-    """(clave, rotulo) de las dos respuestas: el error del barrido cuando la
-    ventana es el barrido, el RPE del metro siguiente en el camino viejo."""
-    if _por_barrido(results):
+def _response_rows(results, rot_rpe, tr_rpe):
+    """(key, label) of the two responses."""
+    if _per_sweep(results):
         return [('sweep_rot_deg', 'Rotational error per sweep (deg)'),
                 ('sweep_trans_m', 'Translational error per sweep (m)')]
     return [('rpe_rot_mean_deg_m', rot_rpe), ('rpe_trans_mean_m_m', tr_rpe)]
 
 
 def _delta_rpe(results):
-    """El delta_m con el que se calculo el RPE: el rotulo sale del dato."""
+    """The delta_m the RPE was computed with, taken from the data."""
     for runs in results.values():
         for r in runs:
             if r.get('rpe_delta_m'):
@@ -877,8 +710,6 @@ def plot_run_spread(robots, results, out_dir):
     fig.tight_layout()
     save(fig, out_dir, 'repeatability_summary')
 
-
-# ---------------------------------------------------------------------------
 
 def write_per_run_csv(robots, results, path):
     keys = [k for k, _, _, _ in REPORTED]
@@ -968,8 +799,8 @@ def main():
     plot_stability_vs_error(robots, results, args.output_dir)
     plot_rpe_vs_agitation(robots, results, args.output_dir)
     plot_rpe_vs_agitation(robots, results, args.output_dir,
-                          cols=COLS_ACTITUD_GUINADA,
-                          nombre='rpe_vs_yaw_agitation')
+                          cols=COLS_ATTITUDE_YAW,
+                          name='rpe_vs_yaw_agitation')
     plot_rpe_corr_vs_window(robots, results, args.output_dir)
     plot_run_spread(robots, results, args.output_dir)
 

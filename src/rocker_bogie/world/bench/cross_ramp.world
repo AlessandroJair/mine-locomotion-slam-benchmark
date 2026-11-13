@@ -1,24 +1,11 @@
 <?xml version="1.0" ?>
-<!-- Banco de rampa cruzada: media via del rocker sobre un plano inclinado 20
-     grados y la otra media sobre suelo llano.
 
-     La cara superior de la caja inclinada pasa exactamente por la recta
-     y = 0, z = 0 y sube hacia +y con pendiente tan(20 deg).  Para y < 0 la
-     caja queda POR DEBAJO del ground_plane, asi que ese lado apoya en el
-     llano.  Asi el vehiculo cruza la arista con una via en cada superficie,
-     que es la condicion que un rocker-bogie deberia absorber articulando.
-
-     Geometria: una caja de grosor T girada un angulo th sobre el eje x tiene
-     su cara superior pasando por el origen si se centra en
-         y = (T/2) sin(th),  z = -(T/2) cos(th)
-     Con T = 1 y th = 20 deg:  y = 0.171010,  z = -0.469846
--->
 <sdf version="1.6">
-  <world name="rampa_cruzada">
+  <world name="cross_ramp">
     <include><uri>model://sun</uri></include>
     <include><uri>model://ground_plane</uri></include>
 
-    <model name="rampa_20">
+    <model name="ramp_20">
       <static>true</static>
       <pose>0 0.171010 -0.469846 0.3490659 0 0</pose>
       <link name="link">

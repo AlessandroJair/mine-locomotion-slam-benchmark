@@ -1,51 +1,16 @@
 <launch>
 
-    <!-- =====================================================================
-         TERRAIN MODEL PATH
-         =====================================================================
-         lcmine.world instantiates the terrain by URI - model://lc_mine,
-         model://grass_plane, model://smaze_wall, model://sun_2 - and those
-         models live in this package's world/mine directory.  package.xml only
-         exports <pkg>/model to GAZEBO_MODEL_PATH, which holds the robot
-         models, not the terrain, so nothing in this repository ever told
-         Gazebo where the terrain was.
-
-         Declaring it here makes the launch self-contained; without it the
-         path depends on whatever the interactive shell exported, and a run
-         that does not get it (a script, a CI job, a background campaign) gets
-         "Unable to find uri[model://lc_mine]" and a world with NO GROUND: the
-         robot free-falls in z while x and y never change, which reads exactly
-         like a robot that refuses to move.  optenv keeps whatever the
-         environment already had.
-         ===================================================================== -->
     <env name="GAZEBO_MODEL_PATH"
          value="$(find differential)/world/mine:$(optenv GAZEBO_MODEL_PATH)" />
 
-    <!-- these are the arguments you can pass this launch file, for example paused:=true -->
     <arg name="paused" default="true" />
     <arg name="use_sim_time" default="true" />
     <arg name="gui" default="true" />
     <arg name="headless" default="false" />
     <arg name="debug" default="false" />
 
-    <!-- =====================================================================
-         RANDOM SEED
-         =====================================================================
-         Gazebo's noise models (the IMU, and the <noise> block of the Velodyne's
-         <ray>) draw from ignition::math::Rand.  Left alone, gzserver seeds that
-         generator from the system clock, so no run can ever be repeated: the
-         sensor noise of a given run exists once and is gone.
-
-         run_campaign.sh passes seed:=<run_id>, so run 1 / 2 / 3 get seeds
-         1 / 2 / 3.  The runs still differ from each other - different seeds
-         give different noise, which is what the reported standard deviation
-         measures - but each one is now anchored and can be reproduced.
-
-         seed:=0 restores clock seeding (gzserver treats 0 as "pick your own").
-         ===================================================================== -->
     <arg name="seed" default="0" />
 
-    <!-- We resume the logic in empty_world.launch, changing only the name of the world to be launched -->
     <include file="$(find gazebo_ros)/launch/empty_world.launch">
         <arg name="world_name" value="$(find differential)/world/mine/lcmine.world" />
         <arg name="debug" value="$(arg debug)" />
@@ -56,45 +21,14 @@
         <arg name="extra_gazebo_args" value="--seed $(arg seed)" />
     </include>
 
-    <!--
-      Spawn pose - MUST match the other two platforms (see sim_config.yaml).
-      The robot used to be instantiated by an <include> inside lcmine.world,
-      which made the world file differ between packages.  It is now spawned
-      here so that the world file is byte-identical for the three robots.
-
-        x, y  : identical for all three platforms (33.5, 0.2).
-        Y     : 0 for Husky and Tracked.  The Rocker-Bogie URDF is authored
-                with its base_link facing -x, so it spawns at Y = pi to obtain
-                the SAME physical heading.  This is a model-frame convention,
-                not a different initial condition.
-        z     : drop height, per-platform, chosen so each chassis starts just
-                above the gallery floor without interpenetration.
-    -->
     <arg name="spawn_x" default="33.5" />
     <arg name="spawn_y" default="0.2" />
     <arg name="spawn_z" default="1.15025" />
-    <!-- La plataforma reposa 6 cm por debajo de este valor: suficiente para
-         no aparecer dentro del terreno, poco para golpear.  Una caida mayor
-         importa, porque con el contacto rigido el impacto hace GIRAR al
-         vehiculo en el aterrizaje y esos grados se quedan como condicion
-         inicial de la corrida. -->
+
+    <arg name="spawn_R" default="0.0" />
+    <arg name="spawn_P" default="0.0" />
     <arg name="spawn_Y" default="0.0" />
 
-    <!-- =====================================================================
-         LIDAR: normal (el de siempre) o troceado
-         =====================================================================
-         normal  el gpu_ray monolitico: 1875x16 rayos disparados TODOS en el
-                 mismo instante, asi que la nube no puede tener distorsion de
-                 movimiento.  Es el sensor con el que se tomo la campaña.
-         swept   la misma nube con la distorsion de barrido metida por
-                 formulas (robot_metrics/scripts/sweep_distortion.py), como la
-                 mediria un VLP-16 real que barre durante 100 ms.
-
-         EL SENSOR NO CAMBIA entre los dos modos: el modelo spawneado es el
-         mismo salvo el topic, asi que resolucion angular, 16 anillos, rango y
-         ruido sembrado son literalmente los mismos objetos.  Lo unico que
-         cambia es la temporizacion.
-         ===================================================================== -->
     <arg name="lidar" default="normal" />
 
     <param name="swept_robot_description"
@@ -105,19 +39,17 @@
     <node name="spawn_husky" pkg="gazebo_ros" type="spawn_model"
           unless="$(eval arg('lidar') == 'swept')"
           args="-database differential -sdf -model differential
-                -x $(arg spawn_x) -y $(arg spawn_y) -z $(arg spawn_z) -Y $(arg spawn_Y)"
+                -x $(arg spawn_x) -y $(arg spawn_y) -z $(arg spawn_z) -R $(arg spawn_R) -P $(arg spawn_P) -Y $(arg spawn_Y)"
           output="screen" />
 
     <node name="spawn_husky" pkg="gazebo_ros" type="spawn_model"
           if="$(eval arg('lidar') == 'swept')"
           args="-param swept_robot_description -sdf -model differential
-                -x $(arg spawn_x) -y $(arg spawn_y) -z $(arg spawn_z) -Y $(arg spawn_Y)"
+                -x $(arg spawn_x) -y $(arg spawn_y) -z $(arg spawn_z) -R $(arg spawn_R) -P $(arg spawn_P) -Y $(arg spawn_Y)"
           output="screen" />
 
-    <!-- Arm swept: el LiDAR monolitico con la distorsion de barrido
-         metida por formulas.  Ver sweep_distortion.launch. -->
     <arg name="cut_angle_deg" default="0.0" />
-    <arg name="rotor_dir"     default="1" />
+    <arg name="rotor_dir"     default="-1" />
     <include file="$(find robot_metrics)/launch/sweep_distortion.launch"
              if="$(eval arg('lidar') == 'swept')">
         <arg name="model_name"    value="differential" />
@@ -127,21 +59,10 @@
         <arg name="rotor_dir"     value="$(arg rotor_dir)" />
     </include>
 
-
     <group ns="husky">
 
-        <!-- Load the URDF into the ROS Parameter Server -->
         <param name="robot_description" command="xacro --inorder '$(find differential)/urdf_xacro/husky_gazebo.urdf.xacro'" />
 
-        <!--
-          Drive controllers.  This platform runs the SAME gazebo_ros_control
-          velocity loop as the other two.  A skid-steer drive plugin would
-          not be comparable: it writes target velocities and an fmax straight
-          onto the ODE joint motors, i.e. a rigid velocity source with zero
-          droop under load, while the other two sag through a PID loop.  Equal
-          torque ceilings do not make platforms comparable when one of them
-          responds to load in a different way.
-        -->
         <rosparam>
             joint_state_controller:
                 type: joint_state_controller/JointStateController
@@ -161,30 +82,6 @@
                 joint: back_right_joint
 
             gazebo_ros_control:
-                # GAINS DERIVED FROM THE SHARED ACTUATION BUDGET, not tuned
-                # here.  See robot_metrics/config/sim_config.yaml.  What is
-                # matched across platforms is the velocity-loop stiffness
-                # referred to the contact patch,
-                #
-                #     K_F = n_driven * p / r^2   [N per m/s of speed droop]
-                #     K_I = n_driven * i / r^2
-                #
-                # anchored on the Rocker-Bogie, whose gains carry a derivation.
-                # For this platform, n = 4 and r = 0.17775 m:
-                #
-                #     p = 2800.78 * 0.17775^2 / 4 = 22.123   (i = 7.090)
-                #     i =   89.76 * 0.17775^2 / 4 =  0.709
-                #
-                # d STAYS 0.0.  A derivative term on a velocity loop feeds back
-                # acceleration - the very quantity this study reports - and no
-                # platform may filter it differently from the others.  If a loop
-                # rings, move K_F for all three, do not damp one of them.
-                #
-                # i_clamp is load-bearing: control_toolbox defaults
-                # i_clamp_min/max to 0.0, which silently clamps the integral
-                # term to zero and leaves a P-only loop that never nulls the
-                # droop on a sustained grade.  It is set to this joint's torque
-                # ceiling from the budget (29.958 N*m).
                 pid_gains:
                     front_left_joint:  {p: 15.337, i: 14.746, d: 0.0, i_clamp: 30.000}
                     front_right_joint: {p: 15.337, i: 14.746, d: 0.0, i_clamp: 30.000}
@@ -192,68 +89,26 @@
                     back_right_joint:  {p: 15.337, i: 14.746, d: 0.0, i_clamp: 30.000}
         </rosparam>
 
-        <!-- Load and start controllers -->
         <node name="controller_starter" pkg="controller_manager" type="controller_manager"
               args="spawn joint_state_controller wheel_vel_controller_fl wheel_vel_controller_fr wheel_vel_controller_rl wheel_vel_controller_rr"
               output="screen" />
 
-        <!--
-          cmd_vel -> four wheel velocities.  Subscribes to cmd_vel in this
-          namespace, i.e. /husky/cmd_vel, which is where move_base.launch
-          remaps it.  track_width is the Husky's own wheelSeparation (0.5709);
-          wheel_radius is the 0.148 m collision cylinder the wheels roll on, not
-          the old plugin's wheelDiameter 0.3555: with 0.17775 the platform
-          delivered 82.5% of every commanded speed.
-        -->
         <node name="twist_to_wheels" pkg="differential" type="twist_to_wheels.py" output="screen">
             <param name="track_width"  value="0.5709" />
             <param name="wheel_radius" value="0.148" />
-            <!-- 0.0 for all three platforms; see command.min_angular_rad_s in
-                 sim_config.yaml.  The tracked platform used to force 0.25. -->
+
             <param name="min_angular"  value="0.0" />
         </node>
 
-        <!-- convert joint states to TF transforms for rviz, etc.
-             joint_state_controller above publishes the real wheel states; the
-             joint_state_publisher that used to stand in for them (because the
-             skid-steer plugin published none) is gone. -->
         <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" output="screen">
             <param name="tf_prefix" value="husky" />
         </node>
 
     </group>
 
-
-    <!-- ================= COVARIANZAS DEL IMU =============================
-         gazebo_ros_imu_sensor ata el ruido y la covarianza al mismo parametro
-         (<gaussianNoise>): llena las tres diagonales con gaussianNoise^2.
-         Aca el ruido tiene que salir del generador SEMBRADO -los bloques
-         <noise> del <sensor>, que usan ignition::math::Rand y por tanto
-         responden a la opcion seed de gzserver- y no al rand() de C del plugin,
-         que la semilla no alcanza.  Por eso <gaussianNoise> esta en 0.0, y el
-         efecto colateral fue que las covarianzas quedaron en cero, o sea
-         "desconocidas" segun la spec de sensor_msgs/Imu.  RTAB-Map consume
-         este topic.
-
-         Solucion: el plugin publica crudo en /imu/data_raw y este nodo
-         republica /imu/data con las diagonales puestas desde los stddev de
-         sim_config.yaml.  Los consumidores (rtabmap, metrics_logger,
-         rearing_guard, wheel_odom) siguen leyendo /imu/data sin cambios.
-         Medido/aplicado 2026-08-23. -->
-    <!-- AHRS.  Fusiona giroscopo y acelerometro para producir la orientacion que
-         consumen rtabmap, metrics_logger y wheel_odometry.py.  Sustituye a
-         imu_covariance.py el 2026-09-09: aquel solo rellenaba covarianzas y
-         dejaba pasar la orientacion del plugin, que es la pose EXACTA del
-         link.  No era verdad de terreno con ruido: la spec de SDF no tiene
-         elemento de ruido para la orientacion, asi que `gzserver -seed` no
-         tenia ahi nada que sembrar.  Ver la cabecera de imu_ahrs.py. -->
     <node name="imu_ahrs" pkg="robot_metrics" type="imu_ahrs.py"
           output="screen">
-        <!-- Sin esto la salida de un nodo Python se queda en el buffer cuando
-             roslaunch va redirigido a un archivo, que es como corre la
-             campana: el nodo funciona pero su log no aparece hasta que sale.
-             Aqui tapaba justo lo que hay que poder auditar, el sesgo del
-             giroscopo que se estimo al arrancar. -->
+
         <env name="PYTHONUNBUFFERED" value="1" />
         <remap from="~input"  to="/imu/data_raw"/>
         <remap from="~output" to="/imu/data"/>

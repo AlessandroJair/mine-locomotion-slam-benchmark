@@ -2,102 +2,10 @@
 <sdf version="1.5">
   <world name="default">
 
-    <!--
-      ==========================================================================
-      CANONICAL MINE WORLD - IDENTICAL FOR ALL THREE PLATFORMS
-      ==========================================================================
-      This file is byte-identical in the three robot packages:
-
-        rocker_bogie/world/mine/lcmine.world
-        differential/world/mine/lcmine.world
-        tracked/gazebo_continuous_track_example/world/mine/lcmine.world
-
-      It is verified by robot_metrics/scripts/check_sim_parity.py, which must
-      report PASS before any run used in the paper.
-
-      No robot is instantiated here.  Each platform is spawned from its own
-      launch file with spawn_model at the SAME world pose (see sim_config.yaml),
-      so that the ONLY difference between the three experiments is the robot.
-
-      === PHYSICS (reported in the paper's simulation-setup table) ============
-        engine .................. ODE (Gazebo classic default engine)
-        max_step_size ........... 0.5 ms
-        real_time_update_rate ... 1000 Hz  (target real_time_factor = 0.5)
-        solver .................. quick (iterative LCP / PGS), 100 iterations
-        sor ..................... 1.3   (successive over-relaxation)
-        cfm / erp ............... 0.0 / 0.2
-        gravity ................. 0 0 -9.81 m/s^2
-
-      Rationale for the explicit block: with no <physics> element Gazebo falls
-      back to compiled-in defaults (quick solver, 50 iterations).  50 is not
-      enough for the Rocker-Bogie, whose closed suspension chain has 6 wheel
-      contacts plus 5 passive pivots in one island: the LCP is left
-      unconverged, which shows up as contact jitter and spurious wheel lift-off
-      on the step.
-
-      MEASURED, tracked platform, headless, no SLAM, gz stats:
-        iters=150  RTF 0.41
-        iters=100  RTF 0.69      <- chosen
-        iters=50   RTF 0.65
-      50 comes out SLOWER than 100, which is what under-convergence looks
-      like: deeper penetration, more contacts, more work per step.  The solver
-      is what sets the real-time factor here, not the sensors and not RTAB-Map.
-      Do NOT "fix" this by putting max_step_size back to 1.0 ms: that gives
-      RTF 1.00 and an unstable velocity loop (p < 2*I/dt), which is the whole
-      reason for 0.5 ms.
-
-      PENDING VALIDATION: the < 2% peak-acceleration criterion has NOT been
-      re-run at 100 iterations / 0.5 ms on the Rocker-Bogie, the platform
-      whose 6 contacts + 5 pivots motivated 150.  Run it before any figure
-      that depends on step-crossing dynamics goes into the paper.
-
-      === TERRAIN FRICTION ====================================================
-      Declared explicitly on every drivable surface so it is reportable and
-      identical for the three robots - a surface with no <surface> block
-      silently takes the ODE default mu = 1.0:
-
-        lc_mine (mine gallery mesh) ... mu1 = mu2 = 1.5
-        grass_plane (outside ground) .. mu1 = mu2 = 1.5
-        ramp .......................... mu1 = mu2 = 1.5
-        step / bump ................... mu1 = mu2 = 1.5
-
-      Wheel-side friction lives in each robot's own URDF/SDF and is NOT part of
-      the terrain - that difference is a platform property, not a test bias.
-      ==========================================================================
-    -->
-
     <physics name="mine_physics" default="true" type="ode">
-      <!-- gazebo_ros_control integra el lazo de velocidad de cada joint
-           motriz explicitamente al paso de la fisica, y ese lazo es estable
-           solo si  p < 2*I/dt.  El sprocket del tracked tiene I = 0.0152
-           kg*m^2 sobre su eje -el elemento motriz mas liviano de las tres-,
-           asi que a dt = 0.001 su limite es 30.4 contra la p = 36.975 que le
-           toca por el presupuesto de actuacion: el lazo saturaba con comando
-           cero y el robot se movia solo.  A dt = 0.0005 el limite sube a 60.8.
-           Se afina dt y no p porque p esta fijada por la paridad
-           K_F = n*p/r^2.  Cuesta la mitad del factor de tiempo real, igual
-           para las tres plataformas. -->
+
       <max_step_size>0.0005</max_step_size>
-      <!-- NO cambia la fisica: max_step_size sigue en 0.0005, asi que los
-           pasos son los mismos y la trayectoria sale bit a bit igual.  Lo
-           unico que cambia es cuantos pasos da Gazebo por segundo de PARED, o
-           sea el RTF objetivo: 0.0005 * 1000 = 0.5.
 
-           EXISTE POR EL LIDAR.  El gpu_ray se temporiza contra el reloj de
-           PARED -SensorContainer::RunLoop duerme sobre world->RealTime()-
-           pero su update_rate se le exige en tiempo de SIMULACION, asi que
-           entrega
-
-               Hz_sim = min(pedido, capacidad_de_pared / RTF)
-
-           Cuanto MAS rapido corre la simulacion, MENOS nubes caben.  El cap
-           se aplica a las TRES plataformas aunque solo el Husky -el mas
-           barato de simular y el que mas RTF alcanza- se pasara: si no, la
-           calidad del LiDAR dependeria de lo barata que sea la fisica de cada
-           robot, un sesgo por plataforma que no es una propiedad del robot.
-
-           OJO: physics_rate_hz de metrics_logger NO sigue a este numero.
-           Vale 1/max_step_size = 2000 y se queda ahi. -->
       <real_time_update_rate>1000</real_time_update_rate>
       <real_time_factor>0.5</real_time_factor>
       <ode>
@@ -110,15 +18,7 @@
         <constraints>
           <cfm>0.0</cfm>
           <erp>0.2</erp>
-          <!-- Limita a que velocidad ODE puede separar dos cuerpos
-               interpenetrados; a 100 m/s no limita nada y una penetracion
-               acumulada se resuelve de golpe: medido en un vuelco del
-               Rocker-Bogie, 1.533 m de desplazamiento en UN segundo -tres
-               veces el max_vel_x de 0.5 que es lo maximo comandable- subiendo
-               0.32 m, hasta 69.3 deg de pitch.  Eso no es locomocion.
-               Las ruedas declaran maxVel 1.0 en su propia superficie, pero la
-               malla de la mina no declara ninguna, asi que ESE contacto se
-               resuelve con el valor global. -->
+
           <contact_max_correcting_vel>10.0</contact_max_correcting_vel>
           <contact_surface_layer>0.001</contact_surface_layer>
         </constraints>
@@ -136,12 +36,10 @@
       <shadows>0</shadows>
     </scene>
 
-    <!-- A global light source -->
     <include>
       <uri>model://sun_2</uri>
     </include>
 
-    <!-- A ground plane -->
     <include>
       <static>true</static>
       <pose>-70 0 -0.6 0 0 0</pose>
@@ -191,7 +89,6 @@
       <uri>model://lc_mine</uri>
     </include>
 
-    <!-- Rampa triangular: 5 m largo, 1.5 m alto, 10 m ancho -->
     <model name="ramp">
       <static>true</static>
       <pose>25.5 -9.5 1.85 1.57 0 4.71239</pose>
@@ -202,8 +99,8 @@
           <geometry>
             <polyline>
               <point>0 0</point>
-              <point>5 0</point>      <!-- largo 5 m -->
-              <point>5 1.5</point>    <!-- altura 1.5 m -->
+              <point>5 0</point>
+              <point>5 1.5</point>
               <height>10</height>
             </polyline>
           </geometry>
@@ -237,59 +134,6 @@
       </link>
     </model>
 
-    <!--
-      STEP / BUMP - the obstacle used for the step-crossing experiment.
-
-      WARNING (fixed 2026-07): this obstacle used to differ between packages.
-      Husky and Tracked ran against a 2.5 m long slab centred at y = -27.0,
-      while the Rocker-Bogie ran against a 3.0 m long slab centred at y = -27.5.
-      The three platforms were therefore NOT crossing the same obstacle and the
-      step results were not comparable.  The geometry below (2.5 m x 10 m x
-      0.1 m at y = -27.0) is now canonical for all three; every step result in
-      the paper must come from a run made after this change.
-
-      Dimensions:  3rd size component is the STEP HEIGHT = 0.10 m.
-                   The slab is rotated 1.57 rad about z, so the 10 m side spans
-                   the gallery and the 3.5 m side lies along the travel
-                   direction (rise, 3.5 m plateau, drop).
-
-      ALARGADA 1 m HACIA -y EL 2026-08-24.  Era 2.5 m centrada en y = -27.0,
-      o sea de -25.75 a -28.25.  Paso a 3.5 m centrada en y = -27.5, de
-      -25.75 a -29.25, para que la bajada ocurriera sobre geometria declarada
-      y no sobre el tramo inclinado de la malla que hay al sur.
-
-      DESPLAZADA 30 cm MAS HACIA -y EL MISMO DIA: centro y = -27.5 -> -27.8,
-      losa de -26.05 a -29.55.  Aqui SI se mueve el borde norte, a proposito:
-      con la losa en -25.75 el Rocker-Bogie subia y volcaba sobre ella,
-      medido en (55.06, -26.79) con roll -117.7 deg y z 5.896, y el
-      rearing_guard no llego a intervenir ni una vez.  Bajar el borde norte
-      corre el punto de subida mas al sur sobre la rampa de aproximacion.
-
-      BAJADA 5 cm EL MISMO DIA: pose z 5.35 -> 5.30.  Con la losa desplazada
-      el Rocker-Bogie seguia volcando, asi que se hunde 5 cm y sobresale
-      menos.  El espesor de la losa NO cambia: sigue siendo 0.10 m.
-
-      CONTABILIDAD, importante: size_m[2] y height_m en sim_config.yaml valen
-      0.10 porque son el ESPESOR de la losa, pero el escalon EFECTIVO sobre
-      el suelo de la galeria es ahora menor.  Los dos numeros han dejado de
-      ser el mismo y check_sim_parity.py solo comprueba el espesor.  Hay que
-      MEDIR el resalte real antes de que ninguno de los dos llegue a la tabla
-      de la configuracion de simulacion.
-
-      POR QUE.  Medido el 2026-08-24 sobre cuatro corridas del differential por
-      trayectoria fija: las cuatro suben y cruzan la losa sin problema -la z
-      baja los 0.12 m completos- y se paran entre 0.32 y 0.56 m PASADO el borde
-      sur, sobre un tramo de la malla de la mina con inclinacion lateral fuerte.
-      Ahi el roll depende bruscamente de x:
-          x = 54.85 / 54.92  ->  roll -14.3 / -14.5 deg  ->  atascadas
-          x = 55.07 / 55.17  ->  roll  +0.5 /  +3.1 deg  ->  seguian
-      La losa prolongada cubre ese tramo, de modo que la bajada ocurre sobre
-      geometria declarada y no sobre un accidente de la malla.
-
-      OJO: esto CAMBIA el obstaculo de ensayo.  Igual que la correccion de
-      2026-07 mas arriba, todo resultado de cruce anterior a este cambio deja
-      de ser comparable y hay que regenerarlo.
-    -->
     <model name="bump">
       <static>true</static>
       <pose>54.0 -27.8 5.30 0 0 1.57</pose>

@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<launch>
+  <arg name="output" default="$(env HOME)/sweep_raycast_motions"/>
+  <arg name="gui" default="false"/>
+
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="paused" value="false"/>
+    <arg name="use_sim_time" value="true"/>
+  </include>
+
+  <node pkg="robot_metrics" type="test_sweep_raycast_motions.py" name="sweep_raycast_motions"
+        output="screen" required="true">
+    <param name="output" value="$(arg output)"/>
+  </node>
+</launch>

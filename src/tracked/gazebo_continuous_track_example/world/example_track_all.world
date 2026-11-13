@@ -5,12 +5,10 @@
             <uri>model://ground_plane</uri>
         </include>
 
-        <!-- Global light source -->
         <include>
             <uri>model://sun</uri>
         </include>
 
-        <!-- Example tracks -->
         <include>
             <uri>model://example_track</uri>
             <pose>0 -0.7 0.3 0 0 0</pose>
@@ -26,7 +24,6 @@
             <pose>0 0.7 0.3 0 0 0</pose>
         </include>
 
-        <!-- Obstacle course -->
         <model name="obstacles">
             <static>1</static>
             <link name="rump">
@@ -91,7 +88,6 @@
             </link>
         </model>
 
-        <!-- camera angle -->
         <gui fullscreen='0'>
             <camera name='user_camera'>
                 <pose>2.0 -1.5 1.0 0.0 0.3 2.45</pose>

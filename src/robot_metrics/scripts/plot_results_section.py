@@ -1,24 +1,5 @@
 #!/usr/bin/env python3
-"""Figures for the Results section that the campaign does not draw.
-
-    dynamic_profiles_step     proper acceleration (body z and x) and pitch/roll
-                              of every platform across the step, first pass of
-                              run01, from gt_highrate (1 kHz), against distance
-    attitude_distribution     boxplots of pitch, roll and their rates, all runs
-    trajectories_gt_vs_slam   plan view per platform, run01: ground truth,
-                              online odometry and optimised graph, aligned
-                              exactly as the ATE that is quoted for them
-
-It also prints the numbers the text quotes: the crossing peaks, the attitude
-statistics and the window sweep drawn in rpe_corr_vs_window.
-
-Everything goes through the same functions as aggregate_runs.py (evaluate_run,
-_barrido_ventanas, the alignments of slam_metrics), so a number in the text and
-a number in a table cannot come from two definitions.
-
-Usage:
-    ./plot_results_section.py --results ~/metrics_final_version/fixed_trajectory/swept_lidar
-"""
+"""Figures for the Results section that the campaign does not draw."""
 
 import argparse
 import os
@@ -43,16 +24,11 @@ def short(robot):
     return ag.DISPLAY_NAME.get(robot, robot).split(' ')[0]
 
 
-# Ancho de banda de la aceleracion.  La de las tablas deriva la velocidad a
-# 1 kHz, y un impulso de contacto da un pico ~1/dt: el RMS y sobre todo los
-# picos dependen del ancho de banda (critica de revision).  Como sensibilidad
-# se da tambien con una media movil de LP_WINDOW_MS (-3 dB a ~44 Hz, primer
-# cero a 100 Hz para 10 ms).
 LP_WINDOW_MS = 10
 
 
 def boxcar(x, k):
-    """Media movil centrada de k muestras que ignora los NaN."""
+    """Centred moving average of k samples, ignoring NaN."""
     ok = np.isfinite(x)
     w = np.ones(k)
     num = np.convolve(np.where(ok, x, 0.0), w, 'same')
@@ -61,30 +37,17 @@ def boxcar(x, k):
 
 
 def accel_lowpass(hr):
-    """gt_ax/ay/az de gt_highrate pasados por boxcar(LP_WINDOW_MS)."""
+    """gt_ax/ay/az from gt_highrate through boxcar(LP_WINDOW_MS)."""
     k = int(round(LP_WINDOW_MS / (1e3 * np.median(np.diff(hr['timestamp'].values)))))
     return {c: boxcar(hr[c].values, max(k, 1)) for c in ('gt_ax', 'gt_ay', 'gt_az')}
 
 
-# Vuelta: primera vez que la verdad-terreno vuelve a menos de LAP_RADIUS_M del
-# inicio despues de recorrer LAP_MIN_TRAVEL_M.
 LAP_RADIUS_M = 3.0
 LAP_MIN_TRAVEL_M = 50.0
 
 
 def review_checks(res):
-    """Cifras que el texto cita en respuesta a la revision, por corrida.
-
-    pairing   RPE/ATE emparejados fila a fila (lo que habia) frente a por
-              estimacion (las tablas): el sesgo de retencion.
-    latency   RPE con la verdad-terreno retrasada tau (sensibilidad).
-    offset    delta de la estimacion y el ATE segun como se corrija.
-    prox      detecciones de proximidad: cuantas en la primera vuelta y a que
-              distancia real estan los nodos que enlazan (gt_gap del logger;
-              las de gt_gap=nan no tienen nodo conocido y no cuentan).
-    autocorr  autocorrelacion de las series por barrido al lag del bloque del
-              bootstrap: justifica su longitud.
-    """
+    """Per-run figures the text quotes in reply to the review."""
     df, hr = res['df'], res['hr']
     old = sm.evaluate(df)
     tr_tau, ro_tau = sm.rpe_at_delay(df, hr, res['latency_s'])
@@ -112,15 +75,13 @@ def review_checks(res):
         x = x - np.nanmean(x)
         ac[k] = float(np.nansum(x[:-L] * x[L:]) / np.nansum(x * x))
 
-    # vibracion de toda la corrida, mismo tramo que la tabla, con y sin filtro
     t = df['timestamp'].values
     tt = hr['timestamp'].values
-    tramo = (tt >= t[0]) & (tt <= t[-1])
+    segment = (tt >= t[0]) & (tt <= t[-1])
     lp = accel_lowpass(hr)
-    a_lp = np.sqrt(sum(lp[c][tramo] ** 2 for c in lp))
+    a_lp = np.sqrt(sum(lp[c][segment] ** 2 for c in lp))
     vib_lp = float(np.sqrt(np.nanmean(a_lp ** 2)))
 
-    # contacto de ruedas (solo el rocker los lleva), filas de metrics.csv
     cc = [c for c in df.columns if c.startswith('contact_')]
     if cc:
         C = df[cc].values > 0.5
@@ -130,9 +91,6 @@ def review_checks(res):
     else:
         contact = None
 
-    # Latencia: tau estimado frente al tiempo de proceso de RTAB-Map, tasa de
-    # nubes procesadas y si el jitter del proceso explica la correlacion con
-    # la agitacion (critica de revision).
     sw = res['sweeps']
     proc = sw['proc'][np.isfinite(sw['proc'])]
     span = sw['t1'][-1] - sw['t0'][0]
@@ -167,8 +125,7 @@ def review_checks(res):
 
 
 def print_review(robots, chk):
-    """Imprime, por plataforma, las cifras de review_checks tal y como las
-    cita el texto: medias sobre corridas o rangos entre corridas."""
+    """Print the review_checks figures per platform."""
     def mean(r, k):
         return np.mean([c[k] for c in chk[r]])
 
@@ -197,10 +154,10 @@ def print_review(robots, chk):
                  np.degrees(mean(r, 'rpe_r_tau')), np.degrees(sd('rpe_r_tau')),
                  pct(mean(r, 'rpe_r'), mean(r, 'rpe_r_tau'))))
     for k, name in (('rpe_t', 'trans'), ('rpe_r', 'rot')):
-        for suf, cual in (('', 'table'), ('_tau', 'tau')):
-            orden = sorted(robots, key=lambda r: mean(r, k + suf))
-            print('  ranking %-5s %-5s : %s' % (name, cual,
-                                                ' < '.join(short(r) for r in orden)))
+        for suf, which in (('', 'table'), ('_tau', 'tau')):
+            order = sorted(robots, key=lambda r: mean(r, k + suf))
+            print('  ranking %-5s %-5s : %s' % (name, which,
+                                                ' < '.join(short(r) for r in order)))
 
     print('\n=== LATENCY vs RTAB-Map PROCESSING TIME (per run -> mean over runs) ===')
     print('tau: GT delay minimising RPE; proc: OdomInfo processing time per '
@@ -227,8 +184,8 @@ def print_review(robots, chk):
               '|ATE uncorrected - own| max %.3f m (%.1f%%)'
               % (short(r), min(d), max(d), max(dg), max(dn), max(dnp)))
     for k in ('ate_own', 'ate_gt_offset', 'ate_uncorrected'):
-        orden = sorted(robots, key=lambda r: np.mean([c['offset'][k] for c in chk[r]]))
-        print('  ranking %-16s: %s' % (k, ' < '.join(short(r) for r in orden)))
+        order = sorted(robots, key=lambda r: np.mean([c['offset'][k] for c in chk[r]]))
+        print('  ranking %-16s: %s' % (k, ' < '.join(short(r) for r in order)))
 
     print('\n=== PROXIMITY DETECTIONS with known node gap: lap split at first '
           'return within %.0f m of start after %.0f m ===' % (LAP_RADIUS_M,
@@ -287,13 +244,8 @@ def print_review(robots, chk):
 
 
 def first_crossing(hr, step, margin):
-    """(samples of the first pass within `margin` m of the slab, (i_on, i_off)).
-
-    Not plot_wheel_contact.find_step_window: that one returns first..last
-    sample, and on a two-lap run that spans the whole lap in between.
-    """
+    """(samples of the first pass within `margin` m of the slab, (i_on, i_off))."""
     cx, cy = step['pose_xyzrpy'][0], step['pose_xyzrpy'][1]
-    # slab rotated 1.57 rad about z: size_m[1] lies along world x
     half_x, half_y = step['size_m'][1] / 2.0, step['size_m'][0] / 2.0
     x, y, t = hr['gt_x'].values, hr['gt_y'].values, hr['timestamp'].values
 
@@ -303,9 +255,9 @@ def first_crossing(hr, step, margin):
     near = np.where(inside(margin))[0]
     if near.size == 0:
         return None, None
-    salida = np.where(np.diff(t[near]) > 5.0)[0]     # left and came back later
-    if salida.size:
-        near = near[:salida[0] + 1]
+    output = np.where(np.diff(t[near]) > 5.0)[0]
+    if output.size:
+        near = near[:output[0] + 1]
     on = near[inside(0.0)[near]]
     return near, ((on[0], on[-1]) if on.size else None)
 
@@ -373,7 +325,6 @@ def plot_distribution(robots, stats, out_dir):
                        showfliers=False, widths=0.55, patch_artist=True,
                        medianprops={'color': 'black', 'linewidth': 1.0})
         for patch, c in zip(b['boxes'], ag.COLORS):
-            # solid tint, not alpha: the PostScript backend drops alpha
             patch.set_facecolor([1.0 - 0.65 * (1.0 - v) for v in to_rgb(c)])
         ax.set_xticks(range(1, len(robots) + 1))
         ax.set_xticklabels([short(r) for r in robots], rotation=35, ha='right',
@@ -385,8 +336,7 @@ def plot_distribution(robots, stats, out_dir):
 
 
 def plan(res):
-    """GT, online odometry and optimised graph in the plane, shifted so the
-    ground truth starts at the origin.  Same alignments as the quoted ATEs."""
+    """GT, online odometry and optimised graph in the plane, shifted so the"""
     df = res['df']
     T_gt = sm.poses_from_rpy(df['gt_x'].values, df['gt_y'].values,
                              df['gt_z'].values, df['gt_roll'].values,
@@ -483,10 +433,10 @@ def print_numbers(robots, prof, stats, sweeps, latency, noshift, rms_rot):
         for w in sorted(sweeps[r]):
             cs = sweeps[r][w]
             cells = []
-            for pred, resp, nombre in pares:
+            for pred, resp, name in pares:
                 rr = np.nanmean([c.get('r_%s__%s' % (pred, resp)) for c in cs])
                 pr = np.nanmean([c.get('pr_%s__%s' % (pred, resp)) for c in cs])
-                cells.append('%s %.3f|%.3f' % (nombre, rr, pr))
+                cells.append('%s %.3f|%.3f' % (name, rr, pr))
             print('%-14s %2d sw  %s' % (short(r), w, '  '.join(cells)))
 
     print('\n=== LATENCY and SENSITIVITY (one sweep per window) ===')
@@ -543,11 +493,11 @@ def main():
                 rate_deg_s(t[keep], hr['gt_pitch'].values[keep]))
             stats[robot]['roll_rate'].append(
                 rate_deg_s(t[keep], hr['gt_roll'].values[keep]))
-            for w, cs in ag._barrido_ventanas({robot: [res]}, robot).items():
+            for w, cs in ag._sweep_windows({robot: [res]}, robot).items():
                 sweeps[robot].setdefault(w, []).extend(cs)
             latency.setdefault(robot, []).append(res['latency_s'])
             noshift.setdefault(robot, []).append(sm.sweep_error_correlation(
-                res['sweeps_noshift'], hr, con_ci=False) or {})
+                res['sweeps_noshift'], hr, with_ci=False) or {})
             chk.setdefault(robot, []).append(review_checks(res))
             rms_rot.setdefault(robot, []).append(tuple(
                 float(np.sqrt(np.nanmean(res[k]['rot'] ** 2)))
@@ -555,7 +505,7 @@ def main():
             if robot not in first:
                 prof[robot] = profile(res, step, args.margin)
                 first[robot] = res
-            res['hr'] = None          # 1 kHz frames are large; keep RAM bounded
+            res['hr'] = None
             del hr
         for k in STATS:
             stats[robot][k] = np.concatenate(stats[robot][k])

@@ -1,12 +1,5 @@
 <robot name="example_lugged_wheel" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-    <!-- URDF file for general ROS systems such as ros_control, rviz, etc.           -->
-    <!-- We define here;                                                             -->
-    <!--     * a stabilizer plate as a parent body of wheels                         -->
-    <!--     * a shaft to drive the wheels                                           -->
-    <!--     * an axle and actuator for the sprocket                                 -->
-    <!-- Other entities specialized for Gazebo are defined in *_gazebo.urdf.xacro .  -->
-
     <xacro:macro name="make_box_inertia" params="mass size_x size_y size_z">
         <inertial>
             <mass value="${mass}" />
@@ -17,12 +10,10 @@
     <xacro:macro name="make_wheel_inertia" params="mass radius length">
         <inertial>
             <mass value="${mass}" />
-            <!-- assuming axis of cylinder is y, not z -->
+
             <inertia ixx="${mass * (radius * radius / 4 + length * length / 12)}" ixy="0" ixz="0" iyy="${mass * radius * radius / 2}" iyz="0" izz="${mass * (radius * radius / 4 + length * length / 12)}" />
         </inertial>
     </xacro:macro>
-
-    <!-- stabilizer plate -->
 
     <link name="stabilizer">
         <xacro:make_box_inertia mass="0.1" size_x="0.5" size_y="0.1" size_z="0.01" />
@@ -39,8 +30,6 @@
             </geometry>
         </collision>
     </link>
-
-    <!-- shaft driving the wheels -->
 
     <link name="shaft">
         <xacro:make_wheel_inertia mass="0.05" radius="0.005" length="0.1" />

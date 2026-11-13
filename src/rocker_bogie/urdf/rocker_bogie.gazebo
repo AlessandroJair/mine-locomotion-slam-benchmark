@@ -1,16 +1,14 @@
 <?xml version="1.0" ?>
-<robot name="ensamblajeurdf" xmlns:xacro="http://www.ros.org/wiki/xacro" >
+<robot name="rocker_bogie" xmlns:xacro="http://www.ros.org/wiki/xacro" >
 
 <xacro:property name="body_color" value="Gazebo/Silver" />
 
-<!-- ================= GAZEBO ROS CONTROL ================= -->
 <gazebo>
   <plugin name="gazebo_ros_control" filename="libgazebo_ros_control.so">
     <robotNamespace>/rocker_bogie</robotNamespace>
   </plugin>
 </gazebo>
 
-<!-- ================= BODY MATERIALS ================= -->
 <gazebo reference="chassis_link">
   <material>${body_color}</material>
   <mu1>0.2</mu1>
@@ -49,48 +47,6 @@
   <self_collide>false</self_collide>
 </gazebo>
 
-<!-- ================= WHEEL FRICTION AND CONTACT ================= -->
-<!--
-  mu1  : traccion (rodadura)          mu2 : lateral (deslizamiento para giro)
-  fdir1: direccion de rodadura en frame del body (X=adelante)
-  kp/kd: rigidez y amortiguamiento normal del contacto (ODE)
-
-  CONTACT STIFFNESS - is it stiff enough to FAKE a loss of contact on the
-  step?  No: at a static load of ~65 N per wheel and kp = 1e5 N/m the
-  equilibrium penetration is 0.65 mm, which is soft (the stock Husky wheels
-  use 1e6..1e7).  maxVel caps the contact-correcting velocity, which is what
-  actually suppresses restitution, and minDepth keeps the solver from
-  chattering around zero penetration.  The values in use are shared by the
-  three platforms and declared in sim_config.yaml.
-
-  What DID cause lift-off on the step, both fixed: a suspension mechanically
-  unable to articulate (welded rocker sides and stray transmissions holding
-  the pivots at zero velocity), and an under-converged ODE solver - 6 wheel
-  contacts plus the passive pivots in one constraint island do not converge at
-  the default 50 iterations, and the residual shows up as contact jitter.
-
-  The claim is testable rather than argued: the contact sensors further down
-  log the real per-wheel contact state and plot_wheel_contact.py turns them
-  into the figure that replaces Fig. 2.  For a sensitivity check, sweep kp
-  over 1e4 / 1e5 / 1e6 with everything else fixed and compare the traces.
--->
-<!-- FRICCION DE LAS SEIS RUEDAS, declarada en sim_config.yaml
-     (robot_contact) y verificada por check_sim_parity.py.  El ancla es la
-     plataforma de orugas; ODE toma el minimo contra la superficie que toca,
-     asi que una rueda anisotropa y una oruga isotropa son dos modelos de
-     contacto distintos en un estudio que los compara.  fdir1 se deja para
-     dejar constancia del marco al que se refieren los coeficientes. -->
-
-<!-- Rueda_1_1: esquina (rev_12 - RL) -->
-<!-- FRICCION POR GRUPOS.  Los siete eslabones NO motrices -chasis,
-     acoples y barras del balancin- llevan mu1 = 0.2 a proposito: si un brazo
-     de la suspension roza el terreno tiene que DESLIZAR, no agarrarse.
-     Igualarlos a las ruedas traba el mecanismo: medido, dos de las seis
-     ruedas dejaron de tocar el suelo (26.8 % y 18.4 % del tiempo sobre una
-     vuelta) mientras otra soportaba 200 N de los 441 que pesa, y un
-     rocker-bogie existe para repartir entre las seis.
-     Solo los seis links Rueda_* son superficie de contacto declarada en
-     sim_config.yaml; estos siete no. -->
 <gazebo reference="Rueda_1_1">
   <material>Gazebo/DarkGrey</material>
   <mu1>1.0</mu1>
@@ -103,7 +59,6 @@
   <self_collide>false</self_collide>
 </gazebo>
 
-<!-- Rueda_2_1: esquina (rev_9 - FR) -->
 <gazebo reference="Rueda_2_1">
   <material>Gazebo/DarkGrey</material>
   <mu1>1.0</mu1>
@@ -116,7 +71,6 @@
   <self_collide>false</self_collide>
 </gazebo>
 
-<!-- Rueda_3_1: MEDIO (rev_13 - ML) -->
 <gazebo reference="Rueda_3_1">
   <material>Gazebo/DarkGrey</material>
   <mu1>1.0</mu1>
@@ -129,7 +83,6 @@
   <self_collide>false</self_collide>
 </gazebo>
 
-<!-- Rueda_4_1: MEDIO (rev_10 - MR) -->
 <gazebo reference="Rueda_4_1">
   <material>Gazebo/DarkGrey</material>
   <mu1>1.0</mu1>
@@ -142,7 +95,6 @@
   <self_collide>false</self_collide>
 </gazebo>
 
-<!-- Rueda_5_1: esquina (rev_14 - FL) -->
 <gazebo reference="Rueda_5_1">
   <material>Gazebo/DarkGrey</material>
   <mu1>1.0</mu1>
@@ -155,7 +107,6 @@
   <self_collide>false</self_collide>
 </gazebo>
 
-<!-- Rueda_6_1: esquina (rev_11 - RR) -->
 <gazebo reference="Rueda_6_1">
   <material>Gazebo/DarkGrey</material>
   <mu1>1.0</mu1>
@@ -177,33 +128,6 @@
   <material>${body_color}</material>
   <self_collide>false</self_collide>
 </gazebo>
-
-<!-- ================= WHEEL CONTACT SENSORS ================= -->
-<!--
-  One contact sensor per wheel, added to produce the measured wheel-ground
-  contact figure that replaces Fig. 2 (which was drawn from an idealised MATLAB
-  model and does not necessarily reflect what the physics engine does).
-
-  Each sensor publishes gazebo_msgs/ContactsState on
-      /wheel_contacts/<link name>
-  from which metrics_logger.py derives, per wheel and per sample:
-      * contact      - boolean, true when the states array is non-empty;
-      * normal force - |total_wrench.force|, in newtons.
-
-  The collision element referenced below is named "<link>_collision": that is
-  the name Gazebo's URDF parser assigns to a link's single unnamed <collision>.
-  If a wheel ever gains a second collision the names become
-  "<link>_collision_1" etc. and these references must be updated, otherwise the
-  sensor silently reports no contact for ever.
-
-  update_rate is 100 Hz, twice the 50 Hz logging rate, so a contact event
-  shorter than one log sample is still caught by the sensor and latched.
-
-  Wheel naming (see sim_config.yaml):
-      Rueda_5_1 front-left    Rueda_2_1 front-right
-      Rueda_3_1 middle-left   Rueda_4_1 middle-right
-      Rueda_1_1 rear-left     Rueda_6_1 rear-right
--->
 
 <gazebo reference="Rueda_1_1">
   <sensor name="contact_Rueda_1_1" type="contact">
@@ -289,41 +213,17 @@
   </sensor>
 </gazebo>
 
-<!-- ================= PASSIVE SUSPENSION JOINT STATES ================= -->
-<!--
-  The bogie pivots have no transmission (that is what makes them passive), so
-  gazebo_ros_control does not know about them and they never appear in
-  /rocker_bogie/joint_states.  Their angles are nonetheless the quantity of
-  interest for the suspension analysis, so they are published directly by
-  Gazebo on a dedicated topic.
-
-  rocker_differential.py consumes this topic, which also keeps the differential
-  independent of controller-spawn ordering.
--->
 <gazebo>
   <plugin name="suspension_joint_state_publisher"
           filename="libgazebo_ros_joint_state_publisher.so">
     <robotNamespace>/rocker_bogie</robotNamespace>
     <jointName>rocker_pivot_left, rocker_pivot_right, rev_3, rev_4</jointName>
-    <!-- NO PONGAS <topicName> AQUI.  gazebo_plugins 2.9.3 no lo lee: el
-         nombre "joint_states" esta hardcodeado en el plugin (compruebalo con
-         `strings libgazebo_ros_joint_state_publisher.so | grep -x topicName`,
-         que no devuelve nada) y el topic sale siempre en
-         <robotNamespace>/joint_states, aqui /rocker_bogie/joint_states.
-         Un <topicName> puesto aqui no falla: se ignora en silencio, y el que
-         lo lea creera que el topic se llama de otra forma.  Eso costo una
-         campana entera con las columnas de suspension en NaN (2026-09-10).
 
-         OJO: el joint_state_controller de ros_control publica en ESE MISMO
-         topic, en el mismo namespace, con los 12 joints actuados.  Los dos
-         mensajes se alternan, asi que quien lea de aqui tiene que buscar POR
-         NOMBRE y no por indice. -->
     <updateRate>200</updateRate>
     <alwaysOn>true</alwaysOn>
   </plugin>
 </gazebo>
 
-<!-- ================= VELODYNE VLP-16 SENSOR ================= -->
 <gazebo reference="velodyne_base_link">
   <sensor name="velodyne-VLP16" type="gpu_ray">
     <pose>0 0 0.0641 0 0 0</pose>
@@ -349,20 +249,7 @@
         <max>101.0</max>
         <resolution>0.001</resolution>
       </range>
-      <!-- ==================== LIDAR NOISE ====================
-           Single seeded source.  This model used to declare 0.008 here AND
-           0.008 in the plugin's <gaussianNoise> below: two independent
-           Gaussians that add in quadrature, so the LiDAR actually saw
-           0.008*sqrt(2) = 0.011314 m, not the 0.008 the paper would state.
-           Worse, the plugin's half was outside any seed - symbol inspection
-           shows libgazebo_ros_velodyne_gpu_laser.so imports the C library's
-           rand(), while this <noise> block goes through Gazebo's
-           ignition::math::Rand, which the gzserver seed option does control.
 
-           The effective noise level is deliberately UNCHANGED at 0.011314 m so
-           this does not alter the experiment; it is simply moved entirely into
-           the seeded generator and stated correctly.
-           ==================================================== -->
       <noise>
         <type>gaussian</type>
         <mean>0.0</mean>
@@ -374,13 +261,12 @@
       <frameName>rocker_bogie/velodyne_base_link</frameName>
       <min_range>0.9</min_range>
       <max_range>100.0</max_range>
-      <!-- Zero: all LiDAR noise now comes from the seeded <noise> block. -->
+
       <gaussianNoise>0.0</gaussianNoise>
     </plugin>
   </sensor>
 </gazebo>
 
-<!-- ================= IMU SENSOR ================= -->
 <gazebo reference="imu_link">
   <gravity>true</gravity>
   <sensor name="imu_sensor" type="imu">
@@ -414,7 +300,6 @@
   </sensor>
 </gazebo>
 
-<!-- ================= CAMERA SENSOR ================= -->
 <gazebo reference="camera_link">
   <sensor name="camera_sensor" type="camera">
     <update_rate>10</update_rate>
@@ -452,10 +337,6 @@
   </sensor>
 </gazebo>
 
-<!-- SENSORES COMO LINKS PROPIOS (2026-09-13).  Sin esto la conversion
-     URDF->SDF fusiona LiDAR, IMU y camara en el chasis; el husky y el tracked
-     spawnean SDF y los tienen como links unidos por junta fija.  Asi cuelgan
-     igual en las tres. -->
 <gazebo reference="velodyne_base_mount_joint">
   <preserveFixedJoint>true</preserveFixedJoint>
 </gazebo>
@@ -467,6 +348,14 @@
 </gazebo>
 <gazebo reference="camera_optical_joint">
   <preserveFixedJoint>true</preserveFixedJoint>
+</gazebo>
+
+<gazebo>
+<plugin name="gt_p3d" filename="libgazebo_ros_p3d.so">
+  <bodyName>base_link</bodyName><frameName>world</frameName>
+  <topicName>/ground_truth/odom</topicName>
+  <updateRate>0</updateRate><gaussianNoise>0</gaussianNoise>
+</plugin>
 </gazebo>
 
 </robot>

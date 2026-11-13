@@ -1,66 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Chassis agitation against SLAM HEADING error - the relationship the
-translational analysis could not see.
-
-WHY THIS FIGURE EXISTS
-======================
-The stability analysis correlated attitude agitation against translational ATE
-and came out null: nothing replicated between two runs of the same platform,
-and the signs flipped.  That is a real result for position error, and it is not
-the whole story, because in a corridor the two are not equally constrained.
-The walls fix a LiDAR ICP laterally; almost nothing fixes it in heading.  Yaw
-is the degree of freedom that chassis roll should hurt, by tilting the plane
-the sensor sweeps - and a heading error is what makes a trajectory diverge
-globally while its local relative motion stays accurate.
-
-That is the shape of the campaign's numbers.  Across the three platforms the
-ATE ordering does not follow the RPE ordering:
-
-    vibration RMS  2.27 < 3.00 < 3.10    rocker, differential, tracked
-    ATE rotational 7.51 < 10.1 < 15.1    same order
-    ATE trans      2.03 < 2.84 < 5.07    same order
-    RPE trans      0.059  0.096  0.054   NOT the same order
-
-CUIDADO CON ESA PRIMERA FILA.  Esos numeros de vibracion son del IMU con
-`accel_z - 9.81`, que es lo que este fichero calculaba hasta 2026-09-04, y ese
-orden NO es el de la vibracion real: en esta ruta el residuo de gravedad que
-deja sin quitar tiene un RMS de ~1.9 m/s^2 y coloca al rocker por debajo del
-husky.  Con gt_a*, en la campana de rtf025_3robots, el orden es
-
-    vibration RMS  1.153 < 2.110 < 2.423   husky, rocker, tracked
-
-El panel (c) ya usa gt_a*.  La fila de arriba se deja porque documenta la
-comparacion tal como se leyo entonces; no se cite.
-
-slam_metrics has always computed ate_rot_series, and nothing consumed it.
-
-WHAT THE THREE PANELS SAY, AND WHAT THEY DO NOT
-===============================================
-(a) The trend, binned.  Raw 1 s windows are a noise cloud - the effect is a few
-    tenths of a percent of the variance - so the windows are pooled into
-    agitation deciles per platform and the panel shows the mean heading-error
-    growth in each, with the standard error.  The faint points behind are the
-    raw windows, so the reader can see how much scatter the bins are hiding.
-
-(b) Why the claim is "consistent", not "significant".  Every run's correlation
-    with its bootstrap CI.  Against heading error all six are positive; against
-    translational error the sign is mixed.  Most individual CIs span zero: the
-    evidence here is the agreement of the sign, not any one run.  And the six
-    runs are NOT independent - they are two runs of each of three platforms -
-    so the honest count is three, which is p ~ 0.25 under a sign test, not the
-    p ~ 0.03 that six independent runs would give.  Suggestive.  Not proof.
-
-(c) Where the strong signal actually is: between platforms, not within runs.
-    Six points, monotonic.  Also the panel that shows why (a) and (b) cannot
-    carry the claim on their own - with three platforms, vibration is
-    confounded with every other thing that distinguishes one chassis from
-    another.
-
-Usage:
-    ./plot_agitation_heading.py --results ~/metrics_output/fixed_trajectory \\
-        --output_dir ~/metrics_output/fixed_trajectory/paper_tables
-"""
+"""Chassis agitation against SLAM HEADING error - the relationship the"""
 import argparse
 import math
 import os
@@ -76,11 +16,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import slam_metrics as sm                                # noqa: E402
 from metrics_io import (load_metrics, load_gt_highrate,  # noqa: E402
-                        ventanas_alta_frecuencia, vibration_rms)
+                        high_rate_windows, vibration_rms)
 from aggregate_runs import trim_warmup                   # noqa: E402
 
-# Same palette and typography as analyze_metrics.py, so the figure sits beside
-# the others without looking like it came from somewhere else.
 COLORS = {'rocker_bogie': '#2ca02c',
           'differential': '#1f77b4',
           'tracked': '#d62728'}
@@ -101,13 +39,11 @@ matplotlib.rcParams.update({
     'savefig.pad_inches': 0.03,
 })
 
-# 100 ms: un barrido del LiDAR.  Ver load_gt_highrate() en
-# metrics_io.py para por que era 1 s y por que ya no hace falta.
 WINDOW_S = 0.1
 
 
-def _etiqueta_ventana():
-    """'100 ms' o '1 s', segun WINDOW_S.  Para que los ejes no mientan."""
+def _window_label():
+    """'100 ms' or '1 s', from WINDOW_S."""
     return ('%.0f ms' % (WINDOW_S * 1000.0) if WINDOW_S < 1.0
             else '%g s' % WINDOW_S)
 
@@ -120,17 +56,11 @@ def windows(df, res):
     t = t[:n]
     e_tr = np.asarray(res['ate_trans_series'][:n], dtype=float)
     e_ro = np.degrees(np.asarray(res['ate_rot_series'][:n], dtype=float))
-    # Verdad-terreno, no IMU: el ruido de orientacion del sensor entra en
-    # la std de la ventana en cuadratura y no es movimiento del chasis.
     pitch = (df['gt_pitch'] if 'gt_pitch' in df.columns else df['pitch']).values[:n]
     roll = (df['gt_roll'] if 'gt_roll' in df.columns else df['roll']).values[:n]
 
-    # Agitacion desde gt_highrate cuando la corrida lo tiene: verdad-terreno
-    # a 1000 Hz, que es lo que hace viable la ventana de 100 ms.  A los 50 Hz
-    # de metrics.csv una ventana asi tiene 5 muestras y la std no significa
-    # nada.  Las corridas viejas caen al calculo de siempre.
     hr = load_gt_highrate(df.attrs.get('source', ''))
-    hr_win = (ventanas_alta_frecuencia(hr, df['timestamp'].values[0], WINDOW_S)
+    hr_win = (high_rate_windows(hr, df['timestamp'].values[0], WINDOW_S)
               if hr is not None else {})
 
     edges = np.arange(0.0, t[-1] + WINDOW_S, WINDOW_S)
@@ -140,11 +70,11 @@ def windows(df, res):
         m = idx == k
         if m.sum() < (3 if hr_win else 5):
             continue
-        clave = round(float(edges[k]), 6)
+        key = round(float(edges[k]), 6)
         if hr_win:
-            if clave not in hr_win:
+            if key not in hr_win:
                 continue
-            agit.append(math.degrees(hr_win[clave][0]))
+            agit.append(math.degrees(hr_win[key][0]))
         else:
             agit.append(math.degrees(math.hypot(float(np.std(pitch[m])),
                                                 float(np.std(roll[m])))))
@@ -171,13 +101,9 @@ def collect(results_dir):
                 'agit': agit, 'g_ro': g_ro, 'g_tr': g_tr,
                 'ate_rot': res.get('ate_origin_rot_rmse_deg',
                                    math.degrees(res.get('ate_origin_rot_rmse', float('nan')))),
-                # La misma vibracion que las tablas: verdad-terreno.  Este
-                # panel leia el IMU con `accel_z - 9.81`, que en esta ruta es
-                # sobre todo la proyeccion de g del cabeceo, y ponia al rocker
-                # POR DEBAJO del husky mientras la tabla lo ponia por encima.
                 'vib': vibration_rms(df, '%s %s' % (robot, run)),
             })
-            print('  %-13s %s  %4d ventanas' % (robot, run, len(agit)))
+            print('  %-13s %s  %4d windows' % (robot, run, len(agit)))
     return out
 
 
@@ -194,7 +120,6 @@ def panel_trend(ax, data):
         c = COLORS[robot]
         ax.plot(agit, g_ro, '.', color=c, alpha=0.10, markersize=2,
                 rasterized=True)
-        # deciles of agitation, so every bin holds the same number of windows
         qs = np.quantile(agit, np.linspace(0, 1, 11))
         qs = np.unique(qs)
         xs, ys, es = [], [], []
@@ -212,9 +137,6 @@ def panel_trend(ax, data):
         bin_e.extend(es)
     ax.axhline(0.0, color='0.4', linewidth=0.7, linestyle=':')
 
-    # Scale to the BINNED means.  The raw windows span about +-17 deg while the
-    # bins live inside +-0.5, so autoscaling on the cloud flattened the trend
-    # onto the axis line and the panel showed nothing at all.
     allb = np.array(bin_y)
     alle = np.array(bin_e)
     if len(allb):
@@ -224,11 +146,7 @@ def panel_trend(ax, data):
         ax.set_ylim(lo - pad, hi + pad)
     if len(bin_x):
         ax.set_xlim(0.0, float(np.percentile(np.concatenate(all_agit), 98)))
-    # El rotulo sale de WINDOW_S, no escrito a mano: el 2026-09-01 la
-    # ventana bajo a 100 ms y la figura siguio diciendo "1 s" mientras
-    # dibujaba datos de 100 ms.  Una figura que se lee mal es peor que
-    # una que falta.
-    ax.set_xlabel('Attitude agitation per ' + _etiqueta_ventana() +
+    ax.set_xlabel('Attitude agitation per ' + _window_label() +
                   ' window,' + chr(10) +
                   r'$\sqrt{\sigma_\theta^2+\sigma_\phi^2}$ (deg)')
     ax.set_ylabel('Heading-error growth\nin the window (deg)')
@@ -289,10 +207,10 @@ def main():
     ap.add_argument('--output_dir', required=True)
     a = ap.parse_args()
 
-    print('leyendo corridas...')
+    print('reading runs...')
     data = collect(a.results)
     if not data:
-        sys.exit('ABORTA: no encontre corridas en %s' % a.results)
+        sys.exit('ABORT: no runs found in %s' % a.results)
 
     fig, axes = plt.subplots(1, 3, figsize=(11.0, 3.5))
     panel_trend(axes[0], data)
@@ -307,7 +225,6 @@ def main():
                     dpi=200)
     plt.close(fig)
 
-    # The numbers behind the figure, so the caption can be written from them.
     print('')
     print('%-13s %6s %8s %8s' % ('robot', 'run', 'r(head)', 'r(pos)'))
     signs = []
@@ -318,9 +235,9 @@ def main():
         print('%-13s %6s %8.3f %8.3f' % (d['robot'], d['run'], r_ro, r_tr))
     s = np.array(signs)
     print('')
-    print('r(heading): media %.3f, rango [%.3f, %.3f], %d de %d positivas'
+    print('r(heading): mean %.3f, range [%.3f, %.3f], %d of %d positive'
           % (s.mean(), s.min(), s.max(), (s > 0).sum(), len(s)))
-    print('figura escrita en %s/agitation_vs_heading.{eps,png}' % a.output_dir)
+    print('figure written to %s/agitation_vs_heading.{eps,png}' % a.output_dir)
 
 
 if __name__ == '__main__':

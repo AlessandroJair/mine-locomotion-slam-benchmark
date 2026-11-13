@@ -3,14 +3,6 @@
 
     <xacro:include filename="husky.urdf.xacro" />
 
-    <!-- The drive loop is gazebo_ros_control, declared in
-         model/differential/model.sdf (that is the file Gazebo spawns) and
-         configured in launch/lcmine_husky_world.launch.  The four
-         VelocityJointInterface transmissions it needs are already in
-         husky.urdf.xacro; they were there all along, unused, while the
-         platform ran on libgazebo_ros_skid_steer_drive.so instead. -->
-
-    <!-- ================= VELODYNE SENSOR PLUGIN ================= -->
     <gazebo reference="velodyne_base_link">
         <sensor type="gpu_ray" name="velodyne-VLP16">
             <pose>0 0 0.0377 0 0 0</pose>
@@ -52,12 +44,10 @@
         </sensor>
     </gazebo>
 
-    <!-- Material del Velodyne -->
     <gazebo reference="velodyne_base_link">
         <material>Gazebo/Black</material>
     </gazebo>
 
-    <!-- ================= IMU SENSOR PLUGIN ================= -->
     <gazebo reference="imu_link">
         <gravity>true</gravity>
         <sensor name="imu_sensor" type="imu">
@@ -77,7 +67,6 @@
             </plugin>
             <pose>0 0 0 0 0 0</pose>
 
-            <!-- Configuracion del ruido del IMU -->
             <imu>
                 <angular_velocity>
                     <x>
@@ -153,7 +142,6 @@
         </sensor>
     </gazebo>
 
-    <!-- ================= CAMERA PLUGIN ================= -->
     <gazebo reference="camera_link">
         <sensor type="camera" name="camera_sensor">
             <update_rate>10</update_rate>
@@ -195,7 +183,6 @@
         <material>Gazebo/Black</material>
     </gazebo>
 
-    <!-- ================= MATERIALS FOR WHEELS ================= -->
     <gazebo reference="back_left_wheel">
         <material>Gazebo/DarkGrey</material>
         <mu1>100.0</mu1>
@@ -236,7 +223,6 @@
         <maxVel>1.0</maxVel>
     </gazebo>
 
-    <!-- ================= MATERIALS FOR BODY ================= -->
     <gazebo reference="base_link">
         <material>Gazebo/FlatBlack</material>
     </gazebo>

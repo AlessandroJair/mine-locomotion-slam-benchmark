@@ -1,11 +1,7 @@
 <robot name="example_track" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-    <!-- -->
-
     <xacro:include filename="$(find gazebo_continuous_track)/urdf_xacro/macros_track_gazebo.urdf.xacro" />
     <xacro:include filename="example_track.urdf.xacro" />
-
-    <!-- -->
 
     <xacro:property name="track_material">
         <material>
@@ -39,8 +35,6 @@
             </element>
         </pattern>
     </xacro:make_track>
-
-    <!-- ros_control for gazebo -->
 
     <gazebo>
         <plugin name="gazebo_ros_control" filename="libgazebo_ros_control.so">

@@ -4,11 +4,6 @@
     <pose>0 0 0.5 0 0 0</pose>
     <static>false</static>
 
-    <!-- This model is loaded from URDF via the launch file.
-         The SDF here is a placeholder for Gazebo model database.
-         The actual robot description comes from the xacro URDF
-         loaded by robot_state_publisher in the launch file. -->
-
     <link name="base_link">
       <inertial>
         <mass>12.548</mass>

@@ -7,8 +7,7 @@
 #
 # Robot          : rocker_bogie
 # Spawn pose     : x=33.5 y=0.2 yaw=0.0 deg (world frame)
-# Map frame yaw  : 0.0 deg = yaw_spawn + base_yaw_offset, porque el
-#                  SLAM se ancla al frame de navegacion, no siempre a base_link
+# Map frame yaw  : 0.0 deg = yaw_spawn + base_yaw_offset
 # Transform      : p_map = R(-yaw_map) * (p_world - p_spawn)
 # Route          : mine_loop_2026, 43 waypoints, 139.5 m
 #

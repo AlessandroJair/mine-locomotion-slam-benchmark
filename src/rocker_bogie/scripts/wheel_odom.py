@@ -15,34 +15,27 @@ class WheelOdom:
         self.wheel_separation = rospy.get_param('~wheel_separation', 0.6775)
         self.wheel_radius = rospy.get_param('~wheel_radius', 0.148)
 
-        # Joints: left = rev_14(fl), rev_13(ml), rev_12(rl)
-        #         right = rev_9(fr), rev_10(mr), rev_11(rr)
         self.left_joints = ['rev_14', 'rev_13', 'rev_12']
         self.right_joints = ['rev_9', 'rev_10', 'rev_11']
 
-        # State
         self.x = 0.0
         self.y = 0.0
         self.theta = 0.0
         self.last_time = None
 
-        # IMU roll/pitch (updated by IMU callback)
         self.imu_roll = 0.0
         self.imu_pitch = 0.0
 
-        # Publishers
         self.odom_pub = rospy.Publisher('odom', Odometry, queue_size=50)
         self.tf_broadcaster = tf.TransformBroadcaster()
 
-        # Subscribers
         rospy.Subscriber('joint_states', JointState, self.joint_states_cb)
         rospy.Subscriber('/imu/data', Imu, self.imu_cb)
 
-        rospy.loginfo("wheel_odom iniciado (sep=%.3f, rad=%.3f) con IMU roll/pitch",
+        rospy.loginfo("wheel_odom started (sep=%.3f, rad=%.3f) with IMU roll/pitch",
                       self.wheel_separation, self.wheel_radius)
 
     def imu_cb(self, msg):
-        # Extract roll and pitch from IMU orientation
         q = msg.orientation
         euler = tf.transformations.euler_from_quaternion([q.x, q.y, q.z, q.w])
         self.imu_roll = euler[0]
@@ -53,13 +46,11 @@ class WheelOdom:
         if now.to_sec() == 0:
             now = rospy.Time.now()
 
-        # Build name-to-velocity map
         vel_map = {}
         for i, name in enumerate(msg.name):
             if i < len(msg.velocity):
                 vel_map[name] = msg.velocity[i]
 
-        # Average left and right wheel angular velocities
         left_vels = [vel_map[j] for j in self.left_joints if j in vel_map]
         right_vels = [vel_map[j] for j in self.right_joints if j in vel_map]
 
@@ -69,15 +60,12 @@ class WheelOdom:
         avg_left = sum(left_vels) / len(left_vels)
         avg_right = sum(right_vels) / len(right_vels)
 
-        # Convert to linear velocities (negated for inverted robot)
         v_left = -avg_left * self.wheel_radius
         v_right = -avg_right * self.wheel_radius
 
-        # Differential drive kinematics
         linear_vel = (v_right + v_left) / 2.0
         angular_vel = (v_right - v_left) / self.wheel_separation
 
-        # Integrate position (2D)
         if self.last_time is not None:
             dt = (now - self.last_time).to_sec()
             if dt > 0 and dt < 1.0:
@@ -91,11 +79,9 @@ class WheelOdom:
 
         self.last_time = now
 
-        # Quaternion with roll/pitch from IMU + yaw from wheels
         odom_quat = tf.transformations.quaternion_from_euler(
             self.imu_roll, self.imu_pitch, self.theta)
 
-        # Publish TF: odom -> base_link (includes real roll/pitch)
         self.tf_broadcaster.sendTransform(
             (self.x, self.y, 0.0),
             odom_quat,
@@ -104,7 +90,6 @@ class WheelOdom:
             "odom"
         )
 
-        # Publish Odometry message
         odom = Odometry()
         odom.header.stamp = now
         odom.header.frame_id = "odom"

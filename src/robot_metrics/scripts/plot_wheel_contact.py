@@ -1,38 +1,5 @@
 #!/usr/bin/env python3
-"""Per-wheel ground contact during the step crossing - the figure that
-replaces (or backs up) Fig. 2.
-
-Fig. 2 as submitted came from an idealised MATLAB model of the suspension.  It
-describes what the mechanism is supposed to do, not what the simulated robot
-actually did, and the reviewer was right that the two need not agree.  This
-script plots the measured quantity instead: the contact state and normal force
-reported by a Gazebo contact sensor on each of the six wheels, taken from the
-same run that produced the SLAM numbers.
-
-WHAT IS PLOTTED
-===============
-Top panel   contact raster - a filled band per wheel wherever that wheel is
-            touching the ground.  Gaps are real losses of contact.
-Middle      normal force per wheel [N].  A wheel that is nominally in contact
-            but carrying almost no load is visible here and not in the raster,
-            which matters: the rocker-bogie's advantage is not just keeping six
-            wheels down, it is keeping load on them.
-Bottom      chassis pitch and roll over the same interval, so the contact
-            pattern can be read against what the body did.
-
-The shaded span marks the step obstacle, located from sim_config.yaml.
-
-WHY THE INTERVAL IS CHOSEN THE WAY IT IS
-========================================
-The window is derived from ground truth: the samples where the robot is within
-`--margin` metres of the step slab.  Falling back on "where the vertical
-acceleration was biggest" would beg the question, since that is part of what is
-being measured.
-
-Usage:
-    ./plot_wheel_contact.py --run ~/metrics_output/rocker_bogie/run01
-    ./plot_wheel_contact.py --run ... --output_dir ~/paper_tables
-"""
+"""Per-wheel ground contact during the step crossing - the figure that"""
 
 import argparse
 import os
@@ -60,7 +27,6 @@ matplotlib.rcParams.update({
     'savefig.bbox': 'tight', 'savefig.pad_inches': 0.03,
 })
 
-# Row order top-to-bottom, and the colour of each side.
 WHEEL_ORDER = [
     ('front_left', '#1f77b4'), ('middle_left', '#1f77b4'), ('rear_left', '#1f77b4'),
     ('front_right', '#d62728'), ('middle_right', '#d62728'), ('rear_right', '#d62728'),
@@ -83,8 +49,6 @@ def find_step_window(df, step, margin):
         return None
     cx, cy = step['pose_xyzrpy'][0], step['pose_xyzrpy'][1]
     sx, sy = step['size_m'][0], step['size_m'][1]
-    # The slab is rotated 1.57 rad about z, so its world footprint is
-    # sy along x and sx along y.
     half_x, half_y = sy / 2.0, sx / 2.0
 
     near = ((np.abs(df['gt_x'].values - cx) <= half_x + margin) &
@@ -129,18 +93,17 @@ def main():
         print('No contact_* columns in {}.'.format(run_dir))
         print('This platform has no wheel contact sensors, or the run predates '
               'them. For the Rocker-Bogie, check that the contact sensors in '
-              'ensamblajeurdf.gazebo are present and that waypoint_navigation '
+              'rocker_bogie.gazebo are present and that waypoint_navigation '
               'passed wheel_links to the logger.')
         return 1
 
-    # Order the wheels by physical position when the layout is known.
     pos_of = {link: layout.get(link, link) for link in present}
     ordered = []
     for name, colour in WHEEL_ORDER:
         for link, pos in pos_of.items():
             if pos == name:
                 ordered.append((link, name, colour))
-    for link in present:                       # anything unmapped, appended
+    for link in present:
         if not any(link == l for l, _, _ in ordered):
             ordered.append((link, pos_of[link], '0.4'))
 
@@ -164,14 +127,11 @@ def main():
     fig, axes = plt.subplots(3, 1, figsize=(6.5, 6.2), sharex=True,
                              gridspec_kw={'height_ratios': [1.5, 1.4, 1.0]})
 
-    # ---- raster ----
     ax = axes[0]
     for row, (link, name, colour) in enumerate(ordered):
         c = df['contact_' + link].values[sl].astype(float)
         f = df['normal_force_' + link].values[sl]
         y = len(ordered) - 1 - row
-        # A wheel touching but unloaded is drawn hollow: contact alone can be
-        # a grazing touch that carries no weight.
         loaded = (c > 0.5) & (f >= args.force_threshold)
         touching = (c > 0.5) & (f < args.force_threshold)
         ax.fill_between(tt, y + 0.12, y + 0.88, where=loaded,
@@ -187,7 +147,6 @@ def main():
                  'pale = touching but unloaded'.format(args.force_threshold),
                  fontsize=7, pad=4)
 
-    # ---- normal force ----
     ax = axes[1]
     for link, name, colour in ordered:
         f = df['normal_force_' + link].values[sl]
@@ -198,7 +157,6 @@ def main():
     ax.set_ylabel('Normal force (N)')
     ax.legend(ncol=3, fontsize=6.5)
 
-    # ---- attitude ----
     ax = axes[2]
     ax.plot(tt, np.degrees(df['pitch'].values[sl]), '-', color='#333333',
             linewidth=1.0, label='pitch')
@@ -214,7 +172,6 @@ def main():
         fig.savefig('{}.{}'.format(base, ext), dpi=200)
     plt.close(fig)
 
-    # ---- numbers to quote in the text ----
     print('')
     print('Contact statistics over the plotted interval ({:.2f} s):'
           .format(tt[-1] - tt[0]))

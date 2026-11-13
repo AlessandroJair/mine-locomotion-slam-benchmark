@@ -1,14 +1,6 @@
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-    <!--                                                                                              -->
-    <!-- macros for making simple track                                                               -->
-    <!--     * useful when difining entities for ContinuousTrackSimple plugin                         -->
-    <!--     * see gazebo_continuous_track_example/urdf/example_track_simple.urdf.xacro to know usage -->
-    <!--                                                                                              -->
-
     <xacro:include filename="macros_common_gazebo.urdf.xacro" />
-
-    <!-- macro which expands to simple plugin definition -->
 
     <xacro:macro name="make_track_simple_plugin" params="name sprocket_joint:=^ pitch_diameter:=^">
         <gazebo>
@@ -60,8 +52,6 @@
             </plugin>
         </gazebo>
     </xacro:macro>
-
-    <!-- main entry point: macro for making oval track by ContinuousTrackSimple plugin -->
 
     <xacro:macro name="make_track_simple" params="name x:=^|0 y:=^|0 z:=^|0 roll:=^|0 pitch:=^|0 yaw:=^|0 mass:=^ length:=^ radius:=^ width:=^ parent:=^ sprocket_joint:=^ pitch_diameter:=^ mu:=^|0.5 min_depth:=^|0.01 implicit_spring_damper:=^|1 *material">
         <xacro:populate_straight_segments name_prefix="${name}_straight_segment" x="${x - length / 2}" z="${z + radius}" dx="${length}" dz="${-2 * radius}" dpitch="${pi}" mass="${mass / 4}" size_x="${length}" size_y="${width}" size_z="${radius}" count="2">

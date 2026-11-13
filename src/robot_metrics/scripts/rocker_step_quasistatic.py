@@ -1,27 +1,5 @@
 #!/usr/bin/env python3
-"""Quasi-static climb of a vertical step by one side of the rocker-bogie.
-
-Reproduces the model of the paper (Sect. "Quasi-static step-climbing model")
-and Fig. rb_step_snapshot (Imagenes/rocker_bogie_step_20cm.eps).
-
-The geometry is read from the expanded URDF, left side, in the XZ plane of
-base_link.  The differential holds the rocker rigid to the chassis on a step
-that spans the full track, so the pose is q = [x_c, z_c, theta, eta]
-(chassis position, chassis pitch, bogie angle relative to the chassis).
-Three closed contacts plus a progress constraint make the system square; it
-is SOLVED (Powell hybrid), not optimised, station by station along the sum of
-the wheel-centre arc lengths, with a linear predictor.
-
-Phases:
-  F_G  front, middle and rear wheels on the terrain          (g_fm >= 0)
-  F_W  middle wheel resting on the front wheel, off terrain  (g_m  >= 0)
-A station is also rejected if the bogie leaves its joint limits.
-
-Usage (in WSL, same matplotlib as the published figure):
-  python3 rocker_step_quasistatic.py [--urdf expanded.urdf] [--h 0.20]
-                                     [--out fig.eps]
-Without --urdf the xacro is expanded with the campaign launch arguments.
-"""
+"""Quasi-static climb of a vertical step by one side of the rocker-bogie."""
 import argparse
 import subprocess
 import xml.etree.ElementTree as ET
@@ -29,23 +7,19 @@ import xml.etree.ElementTree as ET
 import numpy as np
 from scipy.optimize import root
 
-# Campaign arguments of lcmine_rocker_bogie_world.launch.
 XACRO_ARGS = ['differential_linkage:=true', 'bogie_upper:=0.6',
               'bogie_drop:=0.0', 'rocker_drop:=0.299477']
-L_TERRAIN = 3.0        # half-length of each terrain level [m]
-DS = 0.006             # progress step [m]
-TOL = 1e-8             # accepted residual [m]
-START_CX = -1.3        # chassis x at the first station [m]
-END_CX = 0.8495        # sweep stops past this chassis x [m]
-# Stations of the published figure.  They reproduce the wheel centres stored
-# in the published EPS to within 0.05 mm.
+L_TERRAIN = 3.0
+DS = 0.006
+TOL = 1e-8
+START_CX = -1.3
+END_CX = 0.8495
 SNAP_STATIONS = (0, 434, 541, 651, 839, -1)
 SNAP_TITLES = ['(a) on the lower level', '(b) front wheel climbing',
                '(c) front wheel up', '(d) middle wheel climbing',
                '(e) rear wheel climbing', '(f) on the upper level']
 
 
-# ----------------------------------------------------------------- geometry
 def _rpy(r, p, y):
     cr, sr, cp, sp, cy, sy = (np.cos(r), np.sin(r), np.cos(p), np.sin(p),
                               np.cos(y), np.sin(y))
@@ -113,10 +87,8 @@ def load_geometry(urdf_text):
         arm_tip=np.array([pivot[0], beam[1]]))
 
 
-# ------------------------------------------------------------------ terrain
 class Step:
-    """Polyline (-L,0) (0,0) (0,h) (L,h) and the arc length of a wheel centre
-    along the terrain offset by R (the path of a centre while in contact)."""
+    """Polyline (-L,0) (0,0) (0,h) (L,h) and the arc length of a wheel centre"""
 
     def __init__(self, h, R, L=L_TERRAIN):
         self.h, self.R, self.L = h, R, L
@@ -156,7 +128,6 @@ class Step:
         return self.C[2] + q[0]
 
 
-# -------------------------------------------------------------------- model
 def rot(a):
     c, s = np.cos(a), np.sin(a)
     return np.array([[c, -s], [s, c]])
@@ -215,12 +186,11 @@ def sweep(G, h):
     return T, out, True
 
 
-# --------------------------------------------------------------------- plot
 def draw(ax, G, T, q, title, first, dim):
     import matplotlib.patches as mp
     R, h, L = G['R'], T.h, T.L
     Rt = rot(q[2])
-    X = lambda v: q[:2] + Rt @ v                       # chassis -> world
+    X = lambda v: q[:2] + Rt @ v
     p = wheels(q, G)
     cx = q[0]
     x0, x1 = cx - 0.75, cx + 0.80
@@ -229,8 +199,6 @@ def draw(ax, G, T, q, title, first, dim):
     ax.set_aspect('equal')
     ax.axis('off')
 
-    # Two layers around the text (zorder 3): terrain and body below, the
-    # mechanism above.  Within a layer, insertion order is drawing order.
     lo, hi = dict(zorder=1), dict(zorder=4)
     ax.add_patch(mp.Polygon([(-L, 0), (0, 0), (0, h), (L, h), (L, -0.5), (-L, -0.5)],
                             fill=False, hatch='/////', edgecolor='0.55', lw=0, **lo))
@@ -293,7 +261,7 @@ def figure(G, T, snaps, path):
     import matplotlib.pyplot as plt
     plt.rcParams.update({'font.family': 'serif', 'font.serif': ['DejaVu Serif'],
                          'mathtext.fontset': 'cm'})
-    W, H = 367.02, 227.667069          # published figure, in points
+    W, H = 367.02, 227.667069
     fig = plt.figure(figsize=(W / 72, H / 72))
     for k, ((_, _, q, _), title) in enumerate(zip(snaps, SNAP_TITLES)):
         x = (2.16, 125.01, 247.86)[k % 3]
@@ -305,7 +273,6 @@ def figure(G, T, snaps, path):
         fig.savefig(path[:-4] + '.png', dpi=200)
 
 
-# --------------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -318,7 +285,7 @@ def main():
         text = open(a.urdf).read()
     else:
         xacro = subprocess.check_output(['rospack', 'find', 'rocker_bogie'],
-                                        text=True).strip() + '/urdf/ensamblajeurdf.xacro'
+                                        text=True).strip() + '/urdf/rocker_bogie.xacro'
         text = subprocess.check_output(['xacro', xacro] + XACRO_ARGS, text=True)
     G = load_geometry(text)
     T, st, done = sweep(G, a.h)
