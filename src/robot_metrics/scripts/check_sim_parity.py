@@ -236,7 +236,7 @@ def check_terrain_friction(src, cfg, rep):
 
 
 def _declared_friction(path, kind, link):
-    """(mu_along_fdir1, mu_across) as declared for one link, or (None, None)."""
+    """(mu1, mu2, fdir1) as declared for one link, or (None, None, None)."""
     root = ET.parse(path).getroot()
     if kind == 'sdf_collision':
         for elem in root.iter('link'):
@@ -246,15 +246,36 @@ def _declared_friction(path, kind, link):
                 ode = coll.find('./surface/friction/ode')
                 if ode is None:
                     continue
-                return (find_text(ode, 'mu'), find_text(ode, 'mu2'))
-        return (None, None)
+                return (find_text(ode, 'mu'), find_text(ode, 'mu2'),
+                        find_text(ode, 'fdir1'))
+        return (None, None, None)
     if kind == 'gazebo_reference':
         for elem in root.iter('gazebo'):
             if elem.get('reference') != link:
                 continue
-            return (find_text(elem, 'mu1'), find_text(elem, 'mu2'))
-        return (None, None)
+            return (find_text(elem, 'mu1'), find_text(elem, 'mu2'),
+                    find_text(elem, 'fdir1'))
+        return (None, None, None)
     raise ValueError('unknown friction declaration kind: %s' % kind)
+
+
+def _fdir_axis(fdir1):
+    """'axle' for 0 0 +-1, 'travel' for +-1 0 0, else None."""
+    if fdir1 is None:
+        return None
+    v = [abs(float(c)) for c in fdir1.split()]
+    if len(v) != 3:
+        return None
+    if approx(v[0], 0) and approx(v[1], 0) and approx(v[2], 1):
+        return 'axle'
+    if approx(v[0], 1) and approx(v[1], 0) and approx(v[2], 0):
+        return 'travel'
+    return None
+
+
+def _long_lat(mu1, mu2, axis):
+    """Gazebo puts mu1 along fdir1: on the axle that is the lateral one."""
+    return (mu2, mu1) if axis == 'axle' else (mu1, mu2)
 
 
 def _declared_stiffness(path, kind, link):
@@ -337,11 +358,9 @@ def check_contact_stiffness(src, cfg, rep):
         rep.fail('fdir1 declared in %s with mu1 == mu2: it selects nothing and '
                  'misleads the reader' % ', '.join(with_fdir))
     elif with_fdir:
-        rep.ok('fdir1 in %s, with mu1 %.2f != mu2 %.2f: deliberate '
-               'anisotropy' % (', '.join(with_fdir), exp1, exp2))
-        rep.warn('fdir1 lives in the COLLISION frame, which turns with a wheel, '
-                 'so the direction is not fixed (gazebo-classic#2068).  '
-                 'Declared knowingly.')
+        rep.ok('fdir1 in %s, longitudinal %.2f != lateral %.2f: deliberate '
+               'anisotropy, axis checked per link in section 14'
+               % (', '.join(with_fdir), exp1, exp2))
     elif not isotropic:
         rep.fail('mu1 != mu2 without fdir1: the "lateral" direction is '
                  'undefined and mu2 means nothing')
@@ -364,13 +383,28 @@ def check_robot_contact(src, cfg, rep):
         if not os.path.isfile(path):
             rep.fail('{}: {} missing'.format(robot, spec['declared_in']))
             continue
-        bad, missing = [], []
+        bad, missing, axis_bad = [], [], []
+        spinning = set(spec.get('spinning', []))
         for link in spec['links']:
-            mu1, mu2 = _declared_friction(path, spec['kind'], link)
+            mu1, mu2, fdir1 = _declared_friction(path, spec['kind'], link)
+            axis = _fdir_axis(fdir1)
             if mu1 is None or mu2 is None:
                 missing.append(link)
-            elif not (approx(mu1, exp1_robot) and approx(mu2, exp2)):
-                bad.append('{}({}/{})'.format(link, mu1, mu2))
+                continue
+            if not approx(exp1, exp2):
+                want_axis = 'axle' if link in spinning else 'travel'
+                if axis != want_axis:
+                    axis_bad.append('{}(fdir1 {}, needs the {})'.format(
+                        link, fdir1, want_axis))
+            mu_long, mu_lat = _long_lat(mu1, mu2, axis)
+            if not (approx(mu_long, exp1_robot) and approx(mu_lat, exp2)):
+                bad.append('{}({}/{})'.format(link, mu_long, mu_lat))
+        if axis_bad:
+            rep.fail('{:<13s} {}: a collision that turns with its joint '
+                     'carries fdir1 round with it (ODEPhysics.cc rotates it by '
+                     'the collision pose, contact.cpp uses it unprojected); '
+                     'only its axle stays put'.format(robot,
+                                                      ', '.join(axis_bad)))
         if missing:
             rep.fail('{:<13s} no friction declared on {} -> the contact is an '
                      'undocumented ODE default'.format(robot,
@@ -378,14 +412,12 @@ def check_robot_contact(src, cfg, rep):
         if bad:
             rep.fail('{:<13s} {} (config says {}/{})'.format(
                 robot, ', '.join(bad), exp1_robot, exp2))
-        if not missing and not bad:
+        if not missing and not bad and not axis_bad:
             note = '' if approx(exp1_robot, exp1) else                    '  <- per-platform mu1, declared'
-            rep.ok('{:<13s} {} surfaces at mu {}/{}{}'.format(
-                robot, len(spec['links']), exp1_robot, exp2, note))
-    if not approx(exp1, exp2):
-        rep.warn('mu1 != mu2: the contact is anisotropic, so fdir1 selects '
-                 'which axis is which and every platform\'s must be verified '
-                 'in the same frame before anything is compared')
+            rep.ok('{:<13s} {} surfaces at longitudinal/lateral mu {}/{}, '
+                   '{} on the axle{}'.format(
+                       robot, len(spec['links']), exp1_robot, exp2,
+                       len(spinning), note))
 
 
 def check_terrain_shared(src, rep):
@@ -610,11 +642,21 @@ def _attr(text, tag, attr):
     return float(m.group(1)) if m else None
 
 
+def _side_gain(text, joint, key):
+    """The gain of the side controller whose joints list holds this joint."""
+    for m in re.finditer(r'joints:\s*\[([^\]]*)\]\s*\n\s*pid:\s*\{([^}]*)\}', text):
+        if joint in [j.strip() for j in m.group(1).split(',')]:
+            g = re.search(r'(?<![\w]){}\s*:\s*([-\d.eE+]+)'.format(re.escape(key)),
+                          m.group(2))
+            return float(g.group(1)) if g else None
+    return None
+
+
 def _gain(text, joint, key):
     """One PID gain of one joint out of a rosparam block."""
     m = re.search(r'\b{}\s*:'.format(re.escape(joint)), text)
     if not m:
-        return None
+        return _side_gain(text, joint, key)
     window = text[m.end():m.end() + 400]
     for other in [j for js in DRIVE_JOINTS.values() for j in js if j != joint]:
         cut = window.find(other + ':')

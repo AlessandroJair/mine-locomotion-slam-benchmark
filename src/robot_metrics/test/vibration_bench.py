@@ -17,14 +17,38 @@ SRC = os.path.abspath(os.path.join(HERE, '..', '..'))
 CONFIG = os.path.join(HERE, '..', 'config', 'sim_config.yaml')
 sys.path.insert(0, os.path.join(HERE, '..', 'scripts'))
 
-from metrics_io import vibration_rms               # noqa: E402
+from metrics_io import vibration_magnitude, vibration_rms  # noqa: E402
 import check_sim_parity as csp                     # noqa: E402
 
 ROBOTS = ('differential', 'rocker_bogie', 'tracked')
 CMD_VEL = {'differential': '/husky/cmd_vel',
            'rocker_bogie': '/rocker_bogie/cmd_vel',
            'tracked': '/example_two_track/cmd_vel'}
-TRACK_SDF = 'tracked/gazebo_continuous_track_example/model/two_track_robot/model.sdf'
+W_MAX = 1.0
+
+
+def clamp(x, lo, hi):
+    return max(lo, min(hi, x))
+
+
+def line_frame(x, y, line):
+    """(along, lateral) of a point in the frame of the straight path; lateral > 0 is left."""
+    x0, y0, psi = line
+    c, s = math.cos(psi), math.sin(psi)
+    return c * (x - x0) + s * (y - y0), -s * (x - x0) + c * (y - y0)
+
+
+def steer(x, y, yaw, line, v, f):
+    """trajectory_follower's law on a straight path: pure pursuit plus k_xte * cross-track."""
+    _, e = line_frame(x, y, line)
+    th = math.atan2(math.sin(yaw - line[2]), math.cos(yaw - line[2]))
+    la = clamp(f['lookahead_min_m'] + f['lookahead_k_s'] * abs(v),
+               f['lookahead_min_m'], f['lookahead_max_m'])
+    lx = math.cos(th) * la - math.sin(th) * e
+    ly = -math.sin(th) * la - math.cos(th) * e
+    curv = 2.0 * ly / (lx * lx + ly * ly)
+    curv += clamp(-f['k_xte'] * e, -f['xte_curv_max'], f['xte_curv_max'])
+    return clamp(curv * max(v, f['w_v_floor_m_s']), -W_MAX, W_MAX)
 
 
 def run(a):
@@ -49,19 +73,30 @@ def run(a):
     while not rows and not rospy.is_shutdown():
         rospy.sleep(0.1)
 
-    def hold(duration, v):
+    cfg = yaml.safe_load(io.open(CONFIG, encoding='utf-8'))
+    follow = cfg['actuation']['trajectory_follower']
+
+    def yaw(r):
+        qx, qy, qz, qw = r[4:8]
+        return math.atan2(2.0 * (qw * qz + qx * qy), 1.0 - 2.0 * (qy * qy + qz * qz))
+
+    def hold(duration, v, line=None):
         t_end = rows[-1][0] + duration
         rate = rospy.Rate(20)
         tw = Twist()
         tw.linear.x = v
         while not rospy.is_shutdown() and rows[-1][0] < t_end:
+            if line:
+                r = rows[-1]
+                tw.angular.z = steer(r[8], r[9], yaw(r), line, v, follow)
             pub.publish(tw)
             rate.sleep()
         return rows[-1][0]
 
     t_rest = hold(a.settle, 0.0)
     t_drive = hold(a.rest, 0.0)
-    t_end = hold(a.drive, a.v)
+    line = (rows[-1][8], rows[-1][9], yaw(rows[-1]))
+    t_end = hold(a.drive, a.v, line)
     hold(1.0, 0.0)
     sub.unregister()
 
@@ -79,21 +114,28 @@ def run(a):
                header='timestamp,gt_ax,gt_ay,gt_az,gt_x,gt_y,gt_z', comments='')
     with io.open(out + '.json', 'w') as f:
         json.dump({'robot': a.robot, 'v_cmd': a.v, 't_rest': [t_rest, t_drive],
-                   't_drive': [t_drive, t_end], 'p3d_messages': len(rows)}, f,
+                   't_drive': [t_drive, t_end], 'path_line': line,
+                   'p3d_messages': len(rows)}, f,
                   indent=1)
     rospy.loginfo('vibration_bench: %s saved to %s.csv', a.robot, out)
 
 
-def spectral_peak(t, a, f_min=2.0):
-    """Peak frequency of the power summed over the three axes (|a| would double it)."""
+def spectrum(t, a):
+    """Power summed over the three axes (|a| would double the frequency)."""
     m = np.isfinite(a).all(axis=1)
     t, a = t[m], a[m]
     if len(a) < 256:
-        return float('nan')
+        return None, None
     fs = 1.0 / np.median(np.diff(t))
     x = (a - a.mean(axis=0)) * np.hanning(len(a))[:, None]
     f = np.fft.rfftfreq(len(x), 1.0 / fs)
-    p = (np.abs(np.fft.rfft(x, axis=0)) ** 2).sum(axis=1)
+    return f, (np.abs(np.fft.rfft(x, axis=0)) ** 2).sum(axis=1)
+
+
+def spectral_peak(t, a, f_min=2.0):
+    f, p = spectrum(t, a)
+    if f is None:
+        return float('nan')
     m = f > f_min
     return float(f[m][np.argmax(p[m])])
 
@@ -102,7 +144,8 @@ def ode_contact(cfg, robot):
     s = cfg['robot_contact']['surfaces'][robot]
     path = os.path.join(SRC, s['declared_in'])
     link = s['links'][0]
-    return (csp._declared_friction(path, s['kind'], link),
+    mu1, mu2, fdir1 = csp._declared_friction(path, s['kind'], link)
+    return (csp._long_lat(mu1, mu2, csp._fdir_axis(fdir1)),
             csp._declared_stiffness(path, s['kind'], link), len(s['links']))
 
 
@@ -116,16 +159,51 @@ def ode_physics(robot):
     return {k: csp.find_text(ph, p) for k, p in keys.items()}
 
 
-def track_element_spacing():
-    txt = io.open(os.path.join(SRC, TRACK_SDF), encoding='utf-8').read()
-    d = float(re.search(r'<pitch_diameter>([\d.]+)<', txt).group(1))
-    n = int(re.search(r'<elements_per_round>(\d+)<', txt).group(1))
-    return math.pi * d / n, n
+def plot(res, out_dir):
+    if not res:
+        return
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+
+    fig, axes = plt.subplots(len(res) + 1, 1, figsize=(10, 2.6 * (len(res) + 1)))
+    for ax, r in zip(axes, res):
+        df, meta = r['df'], r['meta']
+        t0 = meta['t_rest'][0]
+        t = df['timestamp'].values - t0
+        ax.plot(t, vibration_magnitude(df), linewidth=0.4)
+        ax.axvspan(0.0, meta['t_rest'][1] - t0, color='0.9', zorder=0, label='rest')
+        ax.axvspan(meta['t_drive'][0] - t0, meta['t_drive'][1] - t0,
+                   color='#cfe3f5', zorder=0, label='drive')
+        ax.set_xlim(t[0], meta['t_drive'][1] - t0 + 1.0)
+        ax.set_title('%s   rest %.3f   drive %.3f   corrected %.3f m/s$^2$ RMS'
+                     % (r['robot'], r['rest'], r['drive'], r['corrected']))
+        ax.set_ylabel('|a| [m/s$^2$]')
+        ax.legend(loc='upper left', fontsize=8)
+    axes[-2].set_xlabel('time from rest start [s]')
+
+    ax = axes[-1]
+    for r in res:
+        drive = r['df'][(r['df']['timestamp'] >= r['meta']['t_drive'][0])
+                        & (r['df']['timestamp'] < r['meta']['t_drive'][1])]
+        f, p = spectrum(drive['timestamp'].values,
+                        drive[['gt_ax', 'gt_ay', 'gt_az']].values)
+        if f is not None:
+            ax.semilogy(f[1:], p[1:], linewidth=0.6,
+                        label='%s (peak %.1f Hz)' % (r['robot'], r['peak_hz']))
+    ax.set_xlabel('frequency [Hz]')
+    ax.set_ylabel('power, drive phase')
+    ax.set_xlim(0, 100)
+    ax.legend(fontsize=8)
+    fig.tight_layout()
+    path = os.path.join(out_dir, 'vibration.png')
+    fig.savefig(path, dpi=150)
+    fig.savefig(path[:-4] + '.eps')
+    print('figure: %s' % path)
 
 
-def table(out_dir):
+def measure(out_dir):
     import pandas as pd
-    cfg = yaml.safe_load(io.open(CONFIG, encoding='utf-8'))
     res = []
     for robot in ROBOTS:
         base = os.path.join(out_dir, robot)
@@ -146,28 +224,92 @@ def table(out_dir):
             corrected=math.sqrt(max(v_drive ** 2 - v_rest ** 2, 0.0)),
             peak_hz=spectral_peak(drive['timestamp'].values,
                                   drive[['gt_ax', 'gt_ay', 'gt_az']].values),
-            v_mean=math.hypot(dx, dy) / dur, dx=dx))
+            v_mean=math.hypot(dx, dy) / dur, dx=dx,
+            xte=max(abs(line_frame(x, y, meta['path_line'])[1])
+                    for x, y in zip(drive['gt_x'], drive['gt_y']))
+            if 'path_line' in meta else float('nan'),
+            df=df, meta=meta))
+    return res
+
+
+def sweep(out_dir):
+    pat = re.compile(r'^(?:mu1_([^_]+)_)?mu2_([^_]+)_kp_([^_]+)_kd_([^_]+)$')
+    runs = sorted((tuple(float(x) if x is not None else 1.0
+                         for x in pat.match(d).groups()),
+                   os.path.join(out_dir, d))
+                  for d in os.listdir(out_dir) if pat.match(d))
+    rows = [(k, r) for k, d in runs for r in measure(d)]
+    if not rows:
+        print('no mu2_*_kp_*_kd_* folders with results in %s' % out_dir)
+        return
+
+    def label(k):
+        return 'mu1=%g mu2=%g kp=%g kd=%g' % k
+
+    print('\nCONTACT SENSITIVITY  |gt_a| RMS [m/s^2], rest (static) and drive'
+          '  (mu1 longitudinal, mu2 lateral)')
+    print('%6s %6s %10s %7s %-13s %8s %8s %10s %8s %8s' % (
+        'mu1', 'mu2', 'kp', 'kd', 'robot', 'rest', 'drive', 'corrected',
+        'peak_Hz', 'v_m/s'))
+    for k, r in rows:
+        print('%6g %6g %10g %7g %-13s %8.3f %8.3f %10.3f %8.1f %8.3f' % (
+            k + (r['robot'], r['rest'], r['drive'], r['corrected'],
+                 r['peak_hz'], r['v_mean'])))
+    print('\nranking (most vibration first) and tracked ratio')
+    for k, _ in runs:
+        c = {r['robot']: r['corrected'] for m, r in rows if m == k}
+        rank = ' > '.join(sorted(c, key=c.get, reverse=True))
+        ratios = '  '.join('tracked/%s %.2f' % (o, c['tracked'] / c[o])
+                           for o in ('differential', 'rocker_bogie')
+                           if 'tracked' in c and c.get(o))
+        print('%-30s %s   %s' % (label(k), rank, ratios))
+
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    keys = [k for k, _ in runs]
+    fig, axes = plt.subplots(2, 1, sharex=True,
+                             figsize=(max(6, 1.1 * len(keys)), 7))
+    for ax, key, ylabel in zip(
+            axes, ('rest', 'corrected'),
+            ('rest (static) |a| RMS [m/s$^2$]',
+             'drive |a| RMS, rest-corrected [m/s$^2$]')):
+        for robot in ROBOTS:
+            pts = [(keys.index(k), r[key]) for k, r in rows if r['robot'] == robot]
+            if pts:
+                ax.plot(*zip(*pts), 'o-', label=robot)
+        ax.set_ylabel(ylabel)
+        ax.grid(alpha=0.3)
+    axes[0].legend()
+    ax = axes[1]
+    ax.set_xticks(range(len(keys)))
+    ax.set_xticklabels([label(k).replace(' ', '\n') for k in keys], fontsize=7)
+    fig.tight_layout()
+    path = os.path.join(out_dir, 'contact_sweep.png')
+    fig.savefig(path, dpi=150)
+    fig.savefig(path[:-4] + '.eps')
+    print('figure: %s' % path)
+
+
+def table(out_dir):
+    cfg = yaml.safe_load(io.open(CONFIG, encoding='utf-8'))
+    res = measure(out_dir)
+    plot(res, out_dir)
 
     print('\nVIBRATION  |gt_a| RMS [m/s^2], 1 kHz, body frame')
-    print('%-13s %8s %8s %10s %8s %8s %8s' % (
-        'robot', 'rest', 'drive', 'corrected', 'peak_Hz', 'v_m/s', 'dx_m'))
+    print('%-13s %8s %8s %10s %8s %8s %8s %10s' % (
+        'robot', 'rest', 'drive', 'corrected', 'peak_Hz', 'v_m/s', 'dx_m',
+        'xte_max_m'))
     for r in res:
-        print('%-13s %8.3f %8.3f %10.3f %8.1f %8.3f %8.2f' % (
+        print('%-13s %8.3f %8.3f %10.3f %8.1f %8.3f %8.2f %10.3f' % (
             r['robot'], r['rest'], r['drive'], r['corrected'],
-            r['peak_hz'], r['v_mean'], r['dx']))
+            r['peak_hz'], r['v_mean'], r['dx'], r['xte']))
         if r['dx'] < 0:
             print('  ! %s drove towards -x: check the spawn heading' % r['robot'])
-    spacing, n = track_element_spacing()
-    for r in res:
-        if r['robot'] == 'tracked':
-            print('tracked: element passing frequency at v_mean -> %.1f Hz '
-                  '(N=%d, spacing %.4f m).  If it matches peak_Hz, the drive '
-                  'phase measures the track, not the terrain.'
-                  % (r['v_mean'] / spacing, n, spacing))
 
     print('\nODE CONTACT declared (first driving link)')
     print('%-13s %5s %6s %6s %9s %6s %9s %7s' % (
-        'robot', 'links', 'mu', 'mu2', 'kp', 'kd', 'min_depth', 'max_vel'))
+        'robot', 'links', 'mu_lon', 'mu_lat', 'kp', 'kd', 'min_depth', 'max_vel'))
     for robot in ROBOTS:
         (mu, mu2), (kp, kd, md, mv), nl = ode_contact(cfg, robot)
         print('%-13s %5d %6s %6s %9s %6s %9s %7s' % (
@@ -190,11 +332,15 @@ def main():
     r.add_argument('--drive', type=float, default=20.0)
     t = sp.add_parser('table')
     t.add_argument('out_dir')
+    s = sp.add_parser('sweep')
+    s.add_argument('out_dir')
     a = p.parse_args([x for x in sys.argv[1:] if ':=' not in x])
     if a.mode == 'run':
         run(a)
     elif a.mode == 'table':
         table(a.out_dir)
+    elif a.mode == 'sweep':
+        sweep(a.out_dir)
     else:
         p.print_help()
 

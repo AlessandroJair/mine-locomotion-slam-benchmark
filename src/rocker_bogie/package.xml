@@ -33,10 +33,6 @@
   <exec_depend>velocity_controllers</exec_depend>
   <!-- Steering knuckles (rev_5..rev_8) are position-controlled. -->
   <exec_depend>position_controllers</exec_depend>
-  <!-- The two rocker pivots are effort-controlled so rocker_differential.py
-       can apply the differential coupling torque; a zero command leaves them
-       free, which keeps the suspension passive. -->
-  <exec_depend>effort_controllers</exec_depend>
   <exec_depend>controller_manager</exec_depend>
   <!-- Wheel contact sensors publish gazebo_msgs/ContactsState via
        libgazebo_ros_bumper.so (gazebo_plugins). -->

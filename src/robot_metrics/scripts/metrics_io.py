@@ -91,6 +91,13 @@ def velocity_columns(joints):
             for j in joints]
 
 
+def effort_columns(joints):
+    """Effort applied at each driven joint."""
+    return [('effort_{}'.format(j), 'N.m',
+             'Measured joint effort at driven joint {}'.format(j))
+            for j in joints]
+
+
 def csv_header(columns):
     """['timestamp[s]', 'pitch[rad]', ...]"""
     return ['{}[{}]'.format(name, unit) for name, unit, _ in columns]
@@ -154,7 +161,9 @@ def high_rate_windows(hr, t0, window_s):
             float(np.hypot(np.std(p[m]), np.std(r[m]))),
             float(np.sqrt(np.nanmean(a[m] ** 2))),
             n,
-            float(np.std(y[m])))
+            float(np.std(y[m])),
+            float(np.std(p[m])),
+            float(np.std(r[m])))
     return out
 
 

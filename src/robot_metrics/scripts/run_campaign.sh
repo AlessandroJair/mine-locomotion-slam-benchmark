@@ -86,7 +86,9 @@ if [[ "$LIDAR" == "swept" ]]; then
   [[ $DESKEW -eq 1 ]] && OUTPUT_DIR="${OUTPUT_DIR}_deskew"
 elif [[ $DESKEW -eq 1 ]]; then
   echo "WARNING: --deskew with --lidar normal: the instantaneous cloud has no time channel, nothing to correct" >&2
-  OUTPUT_DIR="${OUTPUT_DIR}/normal_deskew"
+  OUTPUT_DIR="${OUTPUT_DIR}/normal_lidar_deskew"
+else
+  OUTPUT_DIR="${OUTPUT_DIR}/normal_lidar"
 fi
 DESKEW_ARG=$([[ $DESKEW -eq 1 ]] && echo true || echo false)
 
@@ -135,7 +137,7 @@ wheel_links() {
 }
 suspension_joints() {
   case "$1" in
-    rocker_bogie) echo "rocker_pivot_left,rocker_pivot_right,rev_3,rev_4" ;;
+    rocker_bogie) echo "rocker_pivot_left,rocker_pivot_right,rev_3,rev_4,rev_5,rev_6,rev_7,rev_8" ;;
     *)            echo "" ;;
   esac
 }
@@ -325,6 +327,7 @@ run_one() {
     echo "robot: ${robot}"
     echo "run_id: ${run_id}"
     echo "gazebo_seed: ${seed}"
+    echo "steering: $(grep -oP '<arg name="steering" default="\K[^"]+' "$(rospack find "${wpkg}")/launch/${wlaunch}" 2>/dev/null || echo none)"
     echo "start_s_m: ${start_s}"
     echo "spawn: '${spawn_args[*]-launch defaults}'"
     echo "lidar: ${LIDAR}"
@@ -370,7 +373,7 @@ run_one() {
         cmd_vel_topic:="$(cmd_topic "$robot")" \
         wheel_links:="$(wheel_links "$robot")" \
         suspension_joints:="$(suspension_joints "$robot")" \
-        velocity_joints:="$(velocity_joints "$robot")" \
+        velocity_joints:="$(velocity_joints "$robot")"         effort_joints:="$(velocity_joints "$robot")" \
         suspension_topic:="$(joint_states_topic "$robot")" \
         spawn_yaw:="${viz_yaw}" \
         base_yaw_offset:="$(base_yaw_offset "$robot")" \

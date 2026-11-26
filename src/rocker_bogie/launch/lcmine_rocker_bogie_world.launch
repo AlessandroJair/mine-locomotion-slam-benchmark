@@ -10,6 +10,8 @@
     <arg name="debug" default="false" />
 
     <arg name="seed" default="0" />
+    <arg name="gazebo_args" default="" />
+    <arg name="retopic_args" default="" />
 
     <include file="$(find gazebo_ros)/launch/empty_world.launch">
         <arg name="world_name" value="$(find rocker_bogie)/world/mine/lcmine.world" />
@@ -18,18 +20,18 @@
         <arg name="paused" value="$(arg paused)" />
         <arg name="use_sim_time" value="$(arg use_sim_time)" />
         <arg name="headless" value="$(arg headless)" />
-        <arg name="extra_gazebo_args" value="--seed $(arg seed)" />
+        <arg name="extra_gazebo_args" value="--seed $(arg seed) $(arg gazebo_args)" />
     </include>
 
-    <arg name="bogie_upper" default="0.6" />
+    <arg name="steering" default="true" />
 
-    <arg name="bogie_drop" default="0.0" />
+    <arg name="bogie_upper" default="0.6" />
 
     <arg name="rocker_drop" default="0.299477" />
 
     <arg name="differential_linkage" default="true" />
 
-    <param name="rocker_bogie/robot_description" command="xacro --inorder '$(find rocker_bogie)/urdf/rocker_bogie.xacro' differential_linkage:=$(arg differential_linkage) bogie_upper:=$(arg bogie_upper) bogie_drop:=$(arg bogie_drop) rocker_drop:=$(arg rocker_drop)" />
+    <param name="rocker_bogie/robot_description" command="xacro --inorder '$(find rocker_bogie)/urdf/rocker_bogie.xacro' differential_linkage:=$(arg differential_linkage) steering:=$(arg steering) bogie_upper:=$(arg bogie_upper) rocker_drop:=$(arg rocker_drop)" />
 
     <arg name="spawn_x" default="33.5" />
     <arg name="spawn_y" default="0.2" />
@@ -44,11 +46,11 @@
 
     <param name="swept_robot_description"
            if="$(eval arg('lidar') == 'swept')"
-           command="$(find robot_metrics)/scripts/retopic_lidar.py --xacro
+           command="$(find robot_metrics)/scripts/retopic_lidar.py $(arg retopic_args) --xacro
                     $(find rocker_bogie)/urdf/rocker_bogie.xacro
                     --xacro-arg differential_linkage:=$(arg differential_linkage)
+                    steering:=$(arg steering)
                     bogie_upper:=$(arg bogie_upper)
-                    bogie_drop:=$(arg bogie_drop)
                     rocker_drop:=$(arg rocker_drop)" />
 
     <node name="spawn_rocker_bogie" pkg="gazebo_ros" type="spawn_model"
@@ -79,59 +81,50 @@
                 type: joint_state_controller/JointStateController
                 publish_rate: 50
 
-            wheel_vel_controller_fl:
-                type: velocity_controllers/JointVelocityController
-                joint: rev_11
-            wheel_vel_controller_fr:
-                type: velocity_controllers/JointVelocityController
-                joint: rev_12
-            wheel_vel_controller_ml:
-                type: velocity_controllers/JointVelocityController
-                joint: rev_10
-            wheel_vel_controller_mr:
-                type: velocity_controllers/JointVelocityController
-                joint: rev_13
-            wheel_vel_controller_rl:
-                type: velocity_controllers/JointVelocityController
-                joint: rev_9
-            wheel_vel_controller_rr:
-                type: velocity_controllers/JointVelocityController
-                joint: rev_14
-
-            rocker_diff_effort_left:
-                type: effort_controllers/JointEffortController
-                joint: rocker_pivot_left
-            rocker_diff_effort_right:
-                type: effort_controllers/JointEffortController
-                joint: rocker_pivot_right
+            side_controller_left:
+                type: side_drive_controller/SideVelocityController
+                joints: [rev_11, rev_10, rev_9]
+                pid: {p: 10.225, i: 9.831, d: 0.0, i_clamp: 20.000}
+            side_controller_right:
+                type: side_drive_controller/SideVelocityController
+                joints: [rev_12, rev_13, rev_14]
+                pid: {p: 10.225, i: 9.831, d: 0.0, i_clamp: 20.000}
+            steer_controller_fl:
+                type: position_controllers/JointPositionController
+                joint: rev_5
+            steer_controller_fr:
+                type: position_controllers/JointPositionController
+                joint: rev_7
+            steer_controller_rl:
+                type: position_controllers/JointPositionController
+                joint: rev_6
+            steer_controller_rr:
+                type: position_controllers/JointPositionController
+                joint: rev_8
 
             gazebo_ros_control:
                 pid_gains:
-                    rev_9:  {p: 10.225, i: 9.831, d: 0.0, i_clamp: 20.000}
-                    rev_10: {p: 10.225, i: 9.831, d: 0.0, i_clamp: 20.000}
-                    rev_11: {p: 10.225, i: 9.831, d: 0.0, i_clamp: 20.000}
-                    rev_12: {p: 10.225, i: 9.831, d: 0.0, i_clamp: 20.000}
-                    rev_13: {p: 10.225, i: 9.831, d: 0.0, i_clamp: 20.000}
-                    rev_14: {p: 10.225, i: 9.831, d: 0.0, i_clamp: 20.000}
+                    rev_5:  {p: 500.0, i: 0.0, d: 5.0}
+                    rev_6:  {p: 500.0, i: 0.0, d: 5.0}
+                    rev_7:  {p: 500.0, i: 0.0, d: 5.0}
+                    rev_8:  {p: 500.0, i: 0.0, d: 5.0}
         </rosparam>
 
+        <arg name="wheel_ctrls" value="joint_state_controller side_controller_left side_controller_right" />
         <node name="controller_starter" pkg="controller_manager" type="controller_manager"
-              args="spawn joint_state_controller wheel_vel_controller_fl wheel_vel_controller_ml wheel_vel_controller_rl wheel_vel_controller_fr wheel_vel_controller_mr wheel_vel_controller_rr rocker_diff_effort_left rocker_diff_effort_right"
-              output="screen" />
+              unless="$(arg steering)" args="spawn $(arg wheel_ctrls)" output="screen" />
+        <node name="controller_starter" pkg="controller_manager" type="controller_manager"
+              if="$(arg steering)" output="screen"
+              args="spawn $(arg wheel_ctrls) steer_controller_fl steer_controller_fr steer_controller_rl steer_controller_rr" />
 
-        <node name="rocker_differential" pkg="rocker_bogie" type="rocker_differential.py" output="screen">
-
-            <param name="enabled"   value="false" />
-
-            <param name="stiffness" value="948.08" />
-
-            <param name="damping"   value="28.44" />
-            <param name="inertia"   value="4.046" />
-            <param name="max_torque" value="189.6" />
-        </node>
 
         <node name="twist_to_wheels" pkg="rocker_bogie" type="twist_to_wheels.py" output="screen">
+            <param name="steering" value="$(arg steering)" />
             <param name="track_width" value="0.5325" />
+            <param name="wheelbase" value="0.7354" />
+            <param name="front_track" value="0.2370" />
+            <param name="rear_track" value="0.3664" />
+            <param name="max_steer_angle" value="1.1" />
             <param name="wheel_radius" value="0.148" />
 
             <param name="min_angular" value="0.0" />

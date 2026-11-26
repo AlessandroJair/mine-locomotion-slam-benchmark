@@ -1,0 +1,7 @@
+<library path="lib/libside_drive_controller">
+  <class name="side_drive_controller/SideVelocityController"
+         type="side_drive_controller::SideVelocityController"
+         base_class_type="controller_interface::ControllerBase">
+    <description>Velocity loop on the mean speed of a group of joints; the same effort goes to every joint.</description>
+  </class>
+</library>

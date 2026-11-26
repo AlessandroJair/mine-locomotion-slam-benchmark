@@ -42,20 +42,13 @@ def to_map_frame(wp, spawn_x, spawn_y, map_yaw_rad):
     }
 
 
-def in_no_go(x, y, zones):
-    for z in zones:
-        if (z['x_min'] <= x <= z['x_max']) and (z['y_min'] <= y <= z['y_max']):
-            return z.get('name', 'zone')
-    return None
-
-
-def densify(waypoints, max_spacing, zones):
+def densify(waypoints, max_spacing):
     """Subdivide the route so no gap exceeds max_spacing, without moving any of"""
     if not max_spacing or max_spacing <= 0:
-        return list(waypoints), 0, 0
+        return list(waypoints), 0
 
     out = []
-    added = skipped = 0
+    added = 0
     for a, b in zip(waypoints, waypoints[1:]):
         out.append(a)
         d = math.hypot(b['x'] - a['x'], b['y'] - a['y'])
@@ -67,10 +60,6 @@ def densify(waypoints, max_spacing, zones):
             f = float(k) / (n + 1)
             x = a['x'] + f * (b['x'] - a['x'])
             y = a['y'] + f * (b['y'] - a['y'])
-            zone = in_no_go(x, y, zones)
-            if zone:
-                skipped += 1
-                continue
             out.append({
                 'name': '%s_i%d' % (a['name'], k),
                 'x': round(x, 3),
@@ -79,7 +68,7 @@ def densify(waypoints, max_spacing, zones):
             })
             added += 1
     out.append(waypoints[-1])
-    return out, added, skipped
+    return out, added
 
 def route_length(waypoints):
     total = 0.0
@@ -123,10 +112,9 @@ def build(robot, route, cfg):
     syaw = spawn[robot]['yaw_rad']
     myaw = wrap_rad(syaw + spawn[robot].get('base_yaw_offset_rad', 0.0))
 
-    dense, _added, _skipped = densify(
+    dense, _added = densify(
         route['route']['waypoints'],
-        route['route'].get('max_spacing_m'),
-        route['route'].get('no_waypoint_zones') or [])
+        route['route'].get('max_spacing_m'))
 
     waypoints = [to_map_frame(w, sx, sy, myaw) for w in dense]
 
@@ -207,24 +195,17 @@ def main():
         cfg = yaml.safe_load(f)
 
     corners = route['route']['waypoints']
-    wps, added, skipped = densify(
-        corners, route['route'].get('max_spacing_m'),
-        route['route'].get('no_waypoint_zones') or [])
+    wps, added = densify(corners, route['route'].get('max_spacing_m'))
     print('Route "{}": {} corner points, {:.1f} m in world coordinates'
           .format(route['route']['name'], len(corners), route_length(corners)))
-    if added or skipped:
-        print('  densified to {} waypoints at max_spacing_m = {}: {} inserted, '
-              '{} dropped inside a no-waypoint zone'
-              .format(len(wps), route['route'].get('max_spacing_m'),
-                      added, skipped))
+    if added:
+        print('  densified to {} waypoints at max_spacing_m = {}: {} inserted'
+              .format(len(wps), route['route'].get('max_spacing_m'), added))
     print('')
     print('Segment spacing of the generated route:')
     segs = segment_report(wps)
     for a, b, d in segs:
-        flag = ''
-        if d > 2.0 * (route['route'].get('max_spacing_m') or 1e9):
-            flag = '  <- long: interpolation was blocked by a no-waypoint zone'
-        print('  {:<22s} -> {:<22s} {:6.2f} m{}'.format(a, b, d, flag))
+        print('  {:<22s} -> {:<22s} {:6.2f} m'.format(a, b, d))
     lengths = [d for _, _, d in segs]
     print('')
     print('  min {:.2f} m   mean {:.2f} m   max {:.2f} m'

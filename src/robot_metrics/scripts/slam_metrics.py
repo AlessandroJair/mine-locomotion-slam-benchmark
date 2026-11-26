@@ -177,12 +177,14 @@ def summarize(trans, rot, prefix):
 
 
 def _pair_at_estimates(df, hr, col, tau=0.0):
-    """One sample per odometry estimate, with the ground truth at its own instant."""
+    """One sample per odometry estimate inside the ground-truth time span, with the ground truth at its own instant."""
     idx = _estimate_rows(df, col)
-    t = estimate_times(df, idx) - tau
     th = hr['timestamp'].values
     order = np.argsort(th)
     th = th[order]
+    t = estimate_times(df, idx) - tau
+    inside = (t >= th[0]) & (t <= th[-1])
+    idx, t = idx[inside], t[inside]
 
     def g(k, ang=False):
         v = hr[k].values[order]
@@ -292,7 +294,7 @@ def evaluate(df, rpe_delta_m=1.0, hr=None):
                                col('gt_pitch'), col('gt_yaw'))
     if hr is not None:
         idx, T_est, T_gt = _pair_at_estimates(df, hr, col)
-        held = np.searchsorted(idx, np.arange(len(df)), side='right') - 1
+        held = np.maximum(np.searchsorted(idx, np.arange(len(df)), side='right') - 1, 0)
     else:
         T_gt = T_gt_rows
         T_est = poses_from_rpy(df['odom_x'].values, df['odom_y'].values,
@@ -454,8 +456,7 @@ def stability_error_correlation(df, ate_trans, window_s=None, hr=None,
         if hr_win:
             if key not in hr_win:
                 continue
-            agit, vib, _n, yaw_std = hr_win[key]
-            p_std = r_std = float('nan')
+            agit, vib, _n, yaw_std, p_std, r_std = hr_win[key]
         else:
             p_std, r_std = float(np.std(p)), float(np.std(r))
             yaw_std = float(np.std(yaw[m]))
@@ -530,6 +531,8 @@ def sweep_error_correlation(sw, hr, group=1, with_ci=True, cmd=None):
         na = csum['na'][j] - csum['na'][i]
         rows.append({
             'window_start_s': float(t0[g[0]]),
+            'pitch_std_rad': std('p'),
+            'roll_std_rad': std('r'),
             'attitude_agitation_rad': math.hypot(std('p'), std('r')),
             'yaw_agitation_rad': std('y'),
             'yaw_resid_agitation_rad': std('yr'),

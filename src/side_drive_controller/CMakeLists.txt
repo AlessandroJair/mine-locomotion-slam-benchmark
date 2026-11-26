@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.0.2)
+project(side_drive_controller)
+find_package(catkin REQUIRED COMPONENTS roscpp std_msgs controller_interface
+  hardware_interface control_toolbox realtime_tools pluginlib)
+catkin_package(LIBRARIES ${PROJECT_NAME})
+include_directories(${catkin_INCLUDE_DIRS})
+add_library(${PROJECT_NAME} src/side_velocity_controller.cpp)
+target_link_libraries(${PROJECT_NAME} ${catkin_LIBRARIES})
+install(TARGETS ${PROJECT_NAME} LIBRARY DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION})
+install(FILES side_drive_controller_plugins.xml DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION})

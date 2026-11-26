@@ -8,7 +8,7 @@ import numpy as np
 from scipy.optimize import root
 
 XACRO_ARGS = ['differential_linkage:=true', 'bogie_upper:=0.6',
-              'bogie_drop:=0.0', 'rocker_drop:=0.299477']
+              'rocker_drop:=0.299477']
 L_TERRAIN = 3.0
 DS = 0.006
 TOL = 1e-8

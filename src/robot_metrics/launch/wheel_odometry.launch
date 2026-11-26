@@ -42,18 +42,18 @@
     <node name="wheel_odometry" pkg="robot_metrics" type="wheel_odometry.py"
           output="screen">
       <env name="PYTHONUNBUFFERED" value="1" />
-      <param name="wheel_radius" value="0.178" />
+      <param name="wheel_radius" value="0.148" />
       <param name="joint_sign"   value="-1.0" />
       <param name="base_frame"   value="rocker_bogie/base_link" />
       <param name="odom_frame"   value="$(arg odom_frame)" />
       <param name="joint_states_topic" value="/rocker_bogie/joint_states" />
       <rosparam param="wheels">
-        - {joint: rev_11, x:  0.4265, y:  0.298}
-        - {joint: rev_12, x:  0.4265, y: -0.298}
-        - {joint: rev_10, x:  0.0,    y:  0.391}
-        - {joint: rev_13, x:  0.0,    y: -0.391}
-        - {joint: rev_9,  x: -0.4265, y:  0.391}
-        - {joint: rev_14, x: -0.4265, y: -0.391}
+        - {joint: rev_11, x:  0.3677, y:  0.1185, steer: rev_5}
+        - {joint: rev_12, x:  0.3677, y: -0.1185, steer: rev_7}
+        - {joint: rev_10, x:  0.0,    y:  0.1832}
+        - {joint: rev_13, x:  0.0,    y: -0.1832}
+        - {joint: rev_9,  x: -0.3677, y:  0.1832, steer: rev_6}
+        - {joint: rev_14, x: -0.3677, y: -0.1832, steer: rev_8}
       </rosparam>
     </node>
   </group>

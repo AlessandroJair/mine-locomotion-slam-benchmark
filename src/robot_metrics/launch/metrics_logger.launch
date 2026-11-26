@@ -15,6 +15,7 @@
   <arg name="suspension_topic" default="/rocker_bogie/joint_states"/>
 
   <arg name="velocity_joints" default=""/>
+  <arg name="effort_joints" default=""/>
 
   <arg name="rate"            default="50"/>
   <arg name="gt_rate_hz"      default="800"/>
@@ -33,6 +34,7 @@
     <param name="suspension_joints" value="$(arg suspension_joints)"/>
     <param name="suspension_topic" value="$(arg suspension_topic)"/>
     <param name="velocity_joints" value="$(arg velocity_joints)"/>
+    <param name="effort_joints" value="$(arg effort_joints)"/>
     <param name="rate" value="$(arg rate)"/>
     <param name="gt_rate_hz" value="$(arg gt_rate_hz)"/>
     <param name="physics_rate_hz" value="$(arg physics_rate_hz)"/>

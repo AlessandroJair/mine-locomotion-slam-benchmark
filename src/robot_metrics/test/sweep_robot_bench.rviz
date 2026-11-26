@@ -1,0 +1,57 @@
+Panels:
+  - Class: rviz/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 1
+      Plane Cell Count: 20
+    - Class: rviz/TF
+      Name: TF
+      Enabled: true
+      Marker Scale: 1
+    - Class: rviz/PointCloud2
+      Name: instant
+      Enabled: true
+      Topic: /bench/instant
+      Style: Points
+      Size (Pixels): 3
+      Color Transformer: FlatColor
+      Color: 46; 204; 113
+      Decay Time: 0
+    - Class: rviz/PointCloud2
+      Name: parts (360 captures)
+      Enabled: true
+      Topic: /bench/truth
+      Style: Points
+      Size (Pixels): 3
+      Color Transformer: FlatColor
+      Color: 239; 125; 34
+      Decay Time: 0
+    - Class: rviz/PointCloud2
+      Name: model (formula)
+      Enabled: true
+      Topic: /bench/model
+      Style: Points
+      Size (Pixels): 3
+      Color Transformer: FlatColor
+      Color: 52; 152; 219
+      Decay Time: 0
+  Enabled: true
+  Global Options:
+    Background Color: 40; 40; 40
+    Fixed Frame: husky/velodyne_base_link
+    Frame Rate: 30
+  Views:
+    Current:
+      Class: rviz/Orbit
+      Distance: 14
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0
+      Pitch: 0.9
+      Yaw: 0.6

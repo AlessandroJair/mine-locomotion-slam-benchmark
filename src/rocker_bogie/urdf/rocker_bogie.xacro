@@ -11,10 +11,11 @@
                 value="${'$(arg diff_longitudinal)' == 'true' and
                          '$(arg differential_linkage)' == 'true'}"/>
 
+<xacro:arg name="steering" default="false"/>
+<xacro:property name="steer_type" value="${'revolute' if '$(arg steering)' == 'true' else 'fixed'}"/>
 <xacro:arg name="bogie_upper" default="0.6"/>
 
-<xacro:arg name="bogie_drop" default="0.0"/>
-<xacro:property name="bogie_drop" value="$(arg bogie_drop)"/>
+<xacro:property name="bogie_drop" value="0.0"/>
 
 <xacro:arg name="rocker_drop" default="0.299477"/>
 <xacro:property name="rocker_drop" value="$(arg rocker_drop)"/>
@@ -392,28 +393,40 @@
   <dynamics damping="5.0" friction="0.2"/>
 </joint>
 
-<joint name="rev_5" type="fixed">
+<joint name="rev_5" type="${steer_type}">
   <origin xyz="${(-0.0509408)+(-0.246072)+(-0.0707323)} ${(-0.0161893)+(0.0000000)+(0.0000000)} ${(-0.053192)+(rk_front_z)+(rk_p74)}" rpy="0 0 0"/>
   <parent link="AcopleTuboRB_2_1"/>
   <child link="BarraRuedas_1_1"/>
+  <axis xyz="0 0 1"/>
+  <limit lower="-1.1" upper="1.1" effort="100" velocity="1.0"/>
+  <dynamics damping="10.0" friction="1.0"/>
 </joint>
 
-<joint name="rev_6" type="fixed">
+<joint name="rev_6" type="${steer_type}">
   <origin xyz="${(0.0509408)+(0.0828882)+(0.0707323)} ${(-0.0161893)+(0.0000000)+(0.0000000)} ${(-0.053192 + bogie_drop)+(-0.086551)+(rk_p74)}" rpy="0 0 0"/>
   <parent link="Acople_Rodamiento_1_1"/>
   <child link="BarraRuedas_3_1"/>
+  <axis xyz="0 0 1"/>
+  <limit lower="-1.1" upper="1.1" effort="100" velocity="1.0"/>
+  <dynamics damping="10.0" friction="1.0"/>
 </joint>
 
-<joint name="rev_7" type="fixed">
+<joint name="rev_7" type="${steer_type}">
   <origin xyz="${(-0.0509408)+(-0.246072)+(-0.0707323)} ${(0.0161893)+(0.0000000)+(0.0000000)} ${(-0.053192)+(rk_front_z)+(rk_p74)}" rpy="0 0 0"/>
   <parent link="AcopleTuboRB_1_1"/>
   <child link="BarraRuedas_4_1"/>
+  <axis xyz="0 0 1"/>
+  <limit lower="-1.1" upper="1.1" effort="100" velocity="1.0"/>
+  <dynamics damping="10.0" friction="1.0"/>
 </joint>
 
-<joint name="rev_8" type="fixed">
+<joint name="rev_8" type="${steer_type}">
   <origin xyz="${(0.0509408)+(0.0828882)+(0.0707323)} ${(0.0161893)+(0.0000000)+(0.0000000)} ${(-0.053192 + bogie_drop)+(-0.086551)+(rk_p74)}" rpy="0 0 0"/>
   <parent link="Acople_Rodamiento_2_1"/>
   <child link="BarraRuedas_6_1"/>
+  <axis xyz="0 0 1"/>
+  <limit lower="-1.1" upper="1.1" effort="100" velocity="1.0"/>
+  <dynamics damping="10.0" friction="1.0"/>
 </joint>
 
 <joint name="rev_9" type="continuous">
@@ -525,7 +538,7 @@
 
   <xacro:property name="imu_z_drop"
                   value="${2*1.39525*mass_scale*bogie_drop / (45.0 - 0.0149159)}"/>
-  <origin xyz="0.248647 0.100343 0.474405" rpy="0 0 3.141592653589793"/>
+  <origin xyz="0.248647 0.100343 ${0.474405 - imu_z_drop}" rpy="0 0 3.141592653589793"/>
   <parent link="chassis_link"/>
   <child link="imu_link"/>
 </joint>

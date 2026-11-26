@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from metrics_io import (METRIC_COLUMNS, contact_columns, csv_header,  # noqa: E402
                         suspension_columns,
-                        velocity_columns, write_tum, write_units_reference)
+                        velocity_columns, effort_columns, write_tum, write_units_reference)
 
 def _rotate_world_to_body(v_world, quat):
     """Rotate a vector from the world frame into the body frame."""
@@ -101,6 +101,10 @@ class MetricsLogger(object):
         if isinstance(vel, str):
             vel = [j.strip() for j in vel.split(',') if j.strip()]
         self.velocity_joints = vel
+        eff = rospy.get_param('~effort_joints', [])
+        if isinstance(eff, str):
+            eff = [j.strip() for j in eff.split(',') if j.strip()]
+        self.effort_joints = eff
         base_output = rospy.get_param(
             '~output_dir', os.path.expanduser('~/metrics_output'))
         self.run_dir = os.path.join(
@@ -111,7 +115,8 @@ class MetricsLogger(object):
         self.columns = (list(METRIC_COLUMNS)
                         + contact_columns(self.wheel_links)
                         + suspension_columns(self.suspension_joints)
-                        + velocity_columns(self.velocity_joints))
+                        + velocity_columns(self.velocity_joints)
+                        + effort_columns(self.effort_joints))
 
         self.rows = []
         self.gt_poses = []
@@ -140,6 +145,9 @@ class MetricsLogger(object):
         if self.velocity_joints:
             rospy.loginfo('  velocities: %d driven joints',
                           len(self.velocity_joints))
+        if self.effort_joints:
+            rospy.loginfo('  efforts   : %d driven joints',
+                          len(self.effort_joints))
         rospy.loginfo('  metrics   : %.1f Hz', self.log_rate)
     def _open_gt_highrate(self):
         """Stream data of ground truth at a high rate to a separate file."""
@@ -219,6 +227,9 @@ class MetricsLogger(object):
 
         self.loop_closures = 0
         self.proximity = 0
+        self.loop_true_radius = float(rospy.get_param('~loop_true_radius', 3.0))
+        self.proximity_true_radius = float(rospy.get_param('~proximity_true_radius', 20.0))
+        self._node_gt = {}
         self.inliers = self.matches = 0
         self.icp_ratio = 0.0
         self.icp_corr = 0
@@ -234,6 +245,7 @@ class MetricsLogger(object):
         self.normal_force = {l: 0.0 for l in self.wheel_links}
         self.suspension = {j: float('nan') for j in self.suspension_joints}
         self.velocity = {j: float('nan') for j in self.velocity_joints}
+        self.effort = {j: float('nan') for j in self.effort_joints}
         self._susp_seen = 0
 
         self.tf_dx = self.tf_dy = self.tf_dyaw = 0.0
@@ -260,7 +272,7 @@ class MetricsLogger(object):
             rospy.logwarn('gazebo_msgs.ContactsState unavailable: wheel '
                           'contact columns will stay at zero.')
 
-        if self.suspension_joints or self.velocity_joints:
+        if self.suspension_joints or self.velocity_joints or self.effort_joints:
             rospy.Subscriber(self.suspension_topic, JointState,
                              self.suspension_cb, queue_size=1)
 
@@ -381,8 +393,14 @@ class MetricsLogger(object):
         for name, w in zip(msg.name, msg.velocity):
             if name in self.velocity:
                 self.velocity[name] = w
+        for name, e in zip(msg.name, msg.effort):
+            if name in self.effort:
+                self.effort[name] = e
 
     def info_cb(self, msg):
+        if getattr(msg, 'refId', 0) > 0 and self.gt_ready:
+            self._node_gt[msg.refId] = (self.gt[0], self.gt[1])
+
         lc_id = getattr(msg, 'loopClosureId', 0)
         if lc_id > 0:
             self.loop_closures += 1
@@ -394,7 +412,15 @@ class MetricsLogger(object):
             self._classify_closure('proximity_detection', prox_id)
 
     def _classify_closure(self, kind, node_id):
-        self.log_event(kind, 'id={}'.format(node_id))
+        radius = (self.proximity_true_radius
+                  if kind == 'proximity_detection' else self.loop_true_radius)
+        ref = self._node_gt.get(node_id)
+        if ref is None or not self.gt_ready:
+            verdict, dist = 'unknown', float('nan')
+        else:
+            dist = math.hypot(self.gt[0] - ref[0], self.gt[1] - ref[1])
+            verdict = 'true' if dist <= radius else 'false'
+        self.log_event(kind, 'id={} verdict={} gt_gap={:.3f}m'.format(node_id, verdict, dist))
 
     def odom_info_cb(self, msg):
         self.inliers = msg.inliers
@@ -479,6 +505,8 @@ class MetricsLogger(object):
                 row.append(self.suspension[j])
             for j in self.velocity_joints:
                 row.append(self.velocity[j])
+            for j in self.effort_joints:
+                row.append(self.effort[j])
 
             self.rows.append(row)
 
@@ -581,6 +609,7 @@ class MetricsLogger(object):
                                  if self.suspension_joints else None),
             'suspension_messages': self._susp_seen,
             'velocity_joints': self.velocity_joints,
+            'effort_joints': self.effort_joints,
             'ros_time_is_sim_time': rospy.get_param('/use_sim_time', False),
             'git_commit': self._git_commit(),
         }

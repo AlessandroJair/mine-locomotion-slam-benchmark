@@ -66,14 +66,14 @@ physics:
 terrain:
   lc_mine:      { mu1: 1.0, mu2: 1.0, note: "mine gallery mesh, drivable surface" }
   grass_plane:  { mu1: 1.0, mu2: 1.0, note: "ground plane outside the gallery" }
-  ramp:         { mu1: 1.5, mu2: 1.5, note: "5 m long, 1.5 m high, 10 m wide" }
+  ramp:         { mu1: 1.5, mu2: 1.5, note: "7.5 m long, 1.95 m high (14.6 deg), 10 m wide" }
   step:         { mu1: 1.5, mu2: 1.5, note: "the step obstacle, see below" }
 
 robot_contact:
   anchor: tracked
   mu1: 1.0
   mu2: 0.75
-  note: "1.0 along fdir1 / 0.75 across on the three; ODE takes min() against the terrain"
+  note: "mu1 = longitudinal 1.0, mu2 = lateral 0.75 on the three; ODE takes min() against the terrain. A collision that turns with its joint (wheels, track arcs) carries fdir1 round with it, so there fdir1 is the axle (0 0 1 in the collision frame) and the file's mu1/mu2 are swapped: <mu1> 0.75 lateral, <mu2> 1.0 longitudinal. `spinning` lists those links."
 
   contact_stiffness:
     kp: 1000000.0
@@ -86,11 +86,15 @@ robot_contact:
       kind: sdf_collision
       links: [back_left_wheel, back_right_wheel,
               front_left_wheel, front_right_wheel]
+      spinning: [back_left_wheel, back_right_wheel,
+                 front_left_wheel, front_right_wheel]
     rocker_bogie:
       declared_in: "rocker_bogie/urdf/rocker_bogie.gazebo"
       kind: gazebo_reference
       links: [Rueda_1_1, Rueda_2_1, Rueda_3_1,
               Rueda_4_1, Rueda_5_1, Rueda_6_1]
+      spinning: [Rueda_1_1, Rueda_2_1, Rueda_3_1,
+                 Rueda_4_1, Rueda_5_1, Rueda_6_1]
     tracked:
       declared_in: "tracked/gazebo_continuous_track_example/model/two_track_robot/model.sdf"
       kind: sdf_collision
@@ -102,6 +106,8 @@ robot_contact:
               right_track_straight_segment_link1,
               right_track_arc_segment_link0,
               right_track_arc_segment_link1]
+      spinning: [left_track_arc_segment_link0, left_track_arc_segment_link1,
+                 right_track_arc_segment_link0, right_track_arc_segment_link1]
 
 step_obstacle:
   model_name: "bump"
@@ -117,7 +123,7 @@ actuation:
   traction_force_budget_N: 810.811
 
   friction_force_ceiling_N: 662.2
-  ramp_force_demand_N: 126.7
+  ramp_force_demand_N: 111.1
 
   platforms:
     differential:

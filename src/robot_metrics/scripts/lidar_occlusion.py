@@ -118,7 +118,7 @@ def load_data(robot, rocker_drop=None):
     if kind == 'sdf':
         return mp.load_sdf(path), path
     args = ['xacro', '--inorder', path, 'differential:=false',
-            'differential_linkage:=true', 'bogie_upper:=0.6', 'bogie_drop:=0.0']
+            'differential_linkage:=true', 'bogie_upper:=0.6']
     if rocker_drop is not None:
         args.append('rocker_drop:=%s' % rocker_drop)
     urdf = subprocess.check_output(args)

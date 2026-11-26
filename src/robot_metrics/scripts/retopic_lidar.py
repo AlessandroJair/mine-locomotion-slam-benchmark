@@ -15,8 +15,8 @@ def find_lidar_sdf(root):
         for link in model.findall('link'):
             for sensor in link.findall('sensor'):
                 if sensor.get('type') in ('gpu_ray', 'ray'):
-                    return sensor
-    return None
+                    return link, sensor
+    return None, None
 
 
 def find_lidar_urdf(root):
@@ -24,14 +24,26 @@ def find_lidar_urdf(root):
     for gz in root.findall('gazebo'):
         for sensor in gz.findall('sensor'):
             if sensor.get('type') in ('gpu_ray', 'ray'):
-                return sensor
-    return None
+                return gz, sensor
+    return None, None
 
 
-def retopic(root, is_urdf):
-    sensor = find_lidar_urdf(root) if is_urdf else find_lidar_sdf(root)
+def add_twin(parent, sensor, hz, topic):
+    twin = ET.fromstring(ET.tostring(sensor))
+    twin.set('name', sensor.get('name') + '-twin')
+    twin.find('update_rate').text = str(hz)
+    for plug in twin.findall('plugin'):
+        plug.set('name', plug.get('name') + '_twin')
+        plug.find('topicName').text = topic
+    parent.append(twin)
+
+
+def retopic(root, is_urdf, twin=None):
+    parent, sensor = find_lidar_urdf(root) if is_urdf else find_lidar_sdf(root)
     if sensor is None:
         return 'the model has no gpu_ray sensor'
+    if twin:
+        add_twin(parent, sensor, *twin)
     touched = 0
     for plug in sensor.findall('plugin'):
         t = plug.find('topicName')
@@ -53,6 +65,8 @@ def main():
                     help='args passed to xacro.  MUST match the ones that build '
                          'robot_description; the xacro defaults differ from '
                          'the launch ones')
+    ap.add_argument('--twin', nargs=2, metavar=('HZ', 'TOPIC'),
+                    help='also add a copy of the LiDAR at HZ publishing on TOPIC')
     a = ap.parse_args()
 
     if a.xacro:
@@ -63,10 +77,10 @@ def main():
             sys.stderr.write('xacro failed on %s: %s\n' % (a.xacro, exc))
             return 1
         root = ET.fromstring(xml_text)
-        error = retopic(root, True)
+        error = retopic(root, True, a.twin)
     elif a.model:
         root = ET.parse(a.model).getroot()
-        error = retopic(root, False)
+        error = retopic(root, False, a.twin)
     else:
         ap.error('a model.sdf or --xacro is required')
         return 1

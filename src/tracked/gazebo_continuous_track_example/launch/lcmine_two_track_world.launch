@@ -10,6 +10,8 @@
     <arg name="debug" default="false" />
 
     <arg name="seed" default="0" />
+    <arg name="gazebo_args" default="" />
+    <arg name="retopic_args" default="" />
 
     <include file="$(find gazebo_ros)/launch/empty_world.launch">
         <arg name="world_name" value="$(find gazebo_continuous_track_example)/world/mine/lcmine.world" />
@@ -18,7 +20,7 @@
         <arg name="paused" value="$(arg paused)" />
         <arg name="use_sim_time" value="$(arg use_sim_time)" />
         <arg name="headless" value="$(arg headless)" />
-        <arg name="extra_gazebo_args" value="--seed $(arg seed)" />
+        <arg name="extra_gazebo_args" value="--seed $(arg seed) $(arg gazebo_args)" />
     </include>
 
     <arg name="spawn_x" default="33.5" />
@@ -34,7 +36,7 @@
 
     <param name="swept_robot_description"
            if="$(eval arg('lidar') == 'swept')"
-           command="$(find robot_metrics)/scripts/retopic_lidar.py
+           command="$(find robot_metrics)/scripts/retopic_lidar.py $(arg retopic_args)
                     $(find gazebo_continuous_track_example)/model/two_track_robot/model.sdf" />
 
     <node name="spawn_two_track" pkg="gazebo_ros" type="spawn_model"

@@ -82,11 +82,7 @@ class WheelOdometry(object):
         for w in self.wheels:
             if w['joint'] not in vel:
                 continue
-            d = 0.0
-            if w['steer'] is not None:
-                if w['steer'] not in pos:
-                    continue
-                d = pos[w['steer']]
+            d = pos.get(w['steer'], 0.0)
             s = self.sign * vel[w['joint']] * self.radio
             c, sn = math.cos(d), math.sin(d)
             A.append([c, w['x'] * sn - w['y'] * c])

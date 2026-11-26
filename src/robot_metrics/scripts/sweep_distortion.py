@@ -10,6 +10,14 @@ import numpy as np
 NPT = {1: 'i1', 2: 'u1', 3: 'i2', 4: 'u2', 5: 'i4', 6: 'u4', 7: 'f4', 8: 'f8'}
 PF_FLOAT32 = 7
 RESERVED = ('t', 'time', 'stamps', 'timestamp')
+COLUMNS = 1875
+AZ_MIN = -3.14159
+AZ_STEP = 2 * 3.14159 / (COLUMNS - 1)
+RINGS = 16
+EDGE_ABS, EDGE_REL = 0.10, 0.03
+GRAZING = 0.1
+NORMAL_SPAN = 6
+HISTORY = 2.0
 
 
 def quat_mat(q):
@@ -49,14 +57,36 @@ def phase(x, y, cut, direction):
                   2.0 * math.pi) / (2.0 * math.pi)
 
 
-def deform(xyz, u, sectors, pose_de_u):
-    """(1) by sectors: apply the sweep distortion to an instantaneous cloud."""
+def surface(p, ring, span=1):
+    """Depth-jump edges within +-span columns and range-image normals of a ring-organised cloud."""
+    col = np.mod(np.round(np.mod(np.arctan2(p[:, 1], p[:, 0]) - AZ_MIN, 2 * math.pi)
+                          / AZ_STEP).astype(int), COLUMNS - 1)
+    r = ring.astype(int) + 1
+    img = np.full((RINGS + 2, COLUMNS - 1, 3), np.nan)
+    img[r, col] = p
+    rng = np.linalg.norm(img, axis=2)
+    jump = lambda s: np.nan_to_num(np.abs(rng - np.roll(rng, s, 1)), nan=np.inf)[r, col]
+    edge = (np.max([jump(s) for s in range(-span, span + 1) if s], axis=0)
+            > np.maximum(EDGE_ABS, EDGE_REL * np.linalg.norm(p, axis=1)))
+    h = np.roll(img, -span, 1)[r, col] - np.roll(img, span, 1)[r, col]
+    up, down = img[r + 1, col], img[r - 1, col]
+    v = np.where(np.isnan(up), p, up) - np.where(np.isnan(down), p, down)
+    with np.errstate(invalid='ignore', divide='ignore'):
+        n = np.cross(h, v)
+        n /= np.linalg.norm(n, axis=1, keepdims=True)
+    return edge, n
+
+
+def deform(xyz, u, sectors, pose_de_u, normal=None):
+    """(1) by sectors: apply the sweep distortion to an instantaneous cloud.
+    With normals, each point then slides on its local plane back onto its own ray."""
     T0 = pose_de_u(0.0)
     if T0 is None:
         return xyz.copy()
     R0, x0 = T0
     k = np.minimum((u * sectors).astype(np.int64), sectors - 1)
     out = xyz.copy()
+    n = None if normal is None else normal.copy()
     for s in np.unique(k):
         sel = k == s
         Ti = pose_de_u((s + 0.5) / sectors)
@@ -64,6 +94,16 @@ def deform(xyz, u, sectors, pose_de_u):
             continue
         Ri, xi = Ti
         out[sel] = (R0.dot(xyz[sel].T).T + (x0 - xi)).dot(Ri)
+        if n is not None:
+            n[sel] = R0.dot(normal[sel].T).T.dot(Ri)
+    if n is None:
+        return out
+    ray = xyz / np.linalg.norm(xyz, axis=1, keepdims=True)
+    c = (n * ray).sum(1)
+    with np.errstate(invalid='ignore', divide='ignore'):
+        d = (n * out).sum(1) / c
+    ok = np.isfinite(d) & (np.abs(c) > GRAZING)
+    out[ok] = ray[ok] * d[ok, None]
     return out
 
 
@@ -147,7 +187,7 @@ class Deformer(object):
                 np.array([p.position.x, p.position.y, p.position.z]),
                 np.array([p.orientation.x, p.orientation.y,
                           p.orientation.z, p.orientation.w])))
-            while self.poses and t - self.poses[0][0] > 0.5:
+            while self.poses and t - self.poses[0][0] > HISTORY:
                 self.poses.popleft()
 
     def prepare(self, msg):
@@ -179,10 +219,8 @@ class Deformer(object):
             PointField(name=self.t_field, offset=msg.point_step,
                        datatype=PF_FLOAT32, count=1)]
 
-    def pose_base(self, t):
-        """World pose of the base at t, interpolated from the history."""
-        with self.lock:
-            P = list(self.poses)
+    def pose_base(self, t, P):
+        """World pose of the base at t, interpolated from the history snapshot P."""
         if len(P) < 2 or t < P[0][0] or t > P[-1][0]:
             return None
         lo, hi = 0, len(P) - 1
@@ -197,9 +235,9 @@ class Deformer(object):
         u = 0.0 if t1 <= t0 else (t - t0) / (t1 - t0)
         return x0 + u * (x1 - x0), slerp(q0, q1, u)
 
-    def pose_sensor(self, t):
+    def pose_sensor(self, t, P):
         """T_mundo<-sensor(t) = T_mundo<-base(t) * T_base<-sensor."""
-        pb = self.pose_base(t)
+        pb = self.pose_base(t, P)
         if pb is None or self.mount is None:
             return None
         x, q = pb
@@ -264,9 +302,11 @@ class Deformer(object):
         z = a['z'].astype(np.float64)
         ok = np.isfinite(x) & np.isfinite(y) & np.isfinite(z)
         u = phase(x, y, self.cut, self.dir)
+        with self.lock:
+            P = list(self.poses)
 
         def pose_de_u(us):
-            return self.pose_sensor(t0 + us * self.rev)
+            return self.pose_sensor(t0 + us * self.rev, P)
 
         if pose_de_u(0.0) is None or pose_de_u(1.0) is None:
             self.n_no_pose += 1
@@ -277,8 +317,14 @@ class Deformer(object):
                 self.n_no_pose, self.n_in)
             out = np.stack([x, y, z], axis=1)
         else:
-            out = deform(np.stack([x, y, z], axis=1), u, self.sectors,
-                          pose_de_u)
+            xyz = np.stack([x, y, z], axis=1)
+            normal = None
+            if 'ring' in self.dtype.names:
+                normal = np.full_like(xyz, np.nan)
+                edge, n = surface(xyz[ok], a['ring'][ok], NORMAL_SPAN)
+                n[edge] = np.nan
+                normal[ok] = n
+            out = deform(xyz, u, self.sectors, pose_de_u, normal)
 
         rec = np.zeros(int(np.count_nonzero(ok)), dtype=self.dtype_out)
         for name in self.dtype.names:

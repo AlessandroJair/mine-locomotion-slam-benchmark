@@ -9,7 +9,7 @@
 # Spawn pose     : x=33.5 y=0.2 yaw=0.0 deg (world frame)
 # Map frame yaw  : 0.0 deg = yaw_spawn + base_yaw_offset
 # Transform      : p_map = R(-yaw_map) * (p_world - p_spawn)
-# Route          : mine_loop_2026, 43 waypoints, 139.5 m
+# Route          : mine_loop_2026, 45 waypoints, 139.5 m
 #
 # To change the route, edit route_mine.yaml and re-run generate_waypoints.py.
 # Editing this file by hand puts this platform on a different route from the
@@ -76,6 +76,14 @@ waypoints:
 - name: step_run_up
   x: 20.5
   y: -23.2
+  yaw: -90.0
+- name: step_run_up_i1
+  x: 21.0
+  y: -25.867
+  yaw: -90.0
+- name: step_run_up_i2
+  x: 21.5
+  y: -28.533
   yaw: -90.0
 - name: step_exit
   x: 22.0
