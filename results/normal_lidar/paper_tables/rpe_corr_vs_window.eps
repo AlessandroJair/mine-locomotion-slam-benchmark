@@ -1,0 +1,5944 @@
+%!PS-Adobe-3.0 EPSF-3.0
+%%Title: rpe_corr_vs_window.eps
+%%Creator: Matplotlib v3.7.5, https://matplotlib.org/
+%%CreationDate: Wed Nov 25 02:00:49 2026
+%%Orientation: portrait
+%%BoundingBox: 80 218 532 574
+%%HiResBoundingBox: 80.835000 218.007500 531.165000 573.992500
+%%EndComments
+%%BeginProlog
+/mpldict 12 dict def
+mpldict begin
+/_d { bind def } bind def
+/m { moveto } _d
+/l { lineto } _d
+/r { rlineto } _d
+/c { curveto } _d
+/cl { closepath } _d
+/ce { closepath eofill } _d
+/box {
+      m
+      1 index 0 r
+      0 exch r
+      neg 0 r
+      cl
+    } _d
+/clipbox {
+      box
+      clip
+      newpath
+    } _d
+/sc { setcachedevice } _d
+%!PS-Adobe-3.0 Resource-Font
+%%Creator: Converted from TrueType to Type 3 by Matplotlib.
+10 dict begin
+/FontName /DejaVuSerif def
+/PaintType 0 def
+/FontMatrix [0.00048828125 0 0 0.00048828125 0 0] def
+/FontBBox [-1576 -710 4312 2272] def
+/FontType 3 def
+/Encoding [/endash /space /parenleft /parenright /comma /period /zero /one /two /three /four /five /six /seven /A /D /P /R /T /V /W /a /b /c /d /e /f /g /h /i /k /l /n /o /p /r /s /t /u /v /w /y /bar /asciitilde] def
+/CharStrings 45 dict dup begin
+/.notdef 0 def
+/endash{1024 0 90 477 934 610 sc
+90 610 m
+934 610 l
+934 477 l
+90 477 l
+90 610 l
+
+ce} _d
+/space{651 0 0 0 0 0 sc
+ce} _d
+/parenleft{799 0 162 -319 653 1556 sc
+653 -319 m
+491 -246 369 -131 286 26 c
+203 184 162 381 162 618 c
+162 855 203 1053 286 1210 c
+369 1368 491 1483 653 1556 c
+653 1458 l
+550 1387 477 1288 432 1159 c
+387 1031 365 851 365 618 c
+365 386 387 206 432 77 c
+477 -51 550 -150 653 -221 c
+653 -319 l
+
+ce} _d
+/parenright{799 0 145 -319 637 1556 sc
+145 -319 m
+145 -221 l
+248 -150 321 -51 366 77 c
+411 206 434 386 434 618 c
+434 851 411 1031 366 1159 c
+321 1288 248 1387 145 1458 c
+145 1556 l
+308 1483 430 1368 513 1210 c
+596 1053 637 855 637 618 c
+637 381 596 184 513 26 c
+430 -131 308 -246 145 -319 c
+
+ce} _d
+/comma{651 0 74 -279 453 227 sc
+74 -199 m
+137 -153 183 -99 212 -36 c
+241 26 256 101 256 190 c
+256 227 l
+453 227 l
+448 113 421 15 372 -66 c
+324 -148 251 -219 154 -279 c
+74 -199 l
+
+ce} _d
+/period{651 0 193 -29 459 238 sc
+193 104 m
+193 141 206 173 231 199 c
+256 225 288 238 326 238 c
+363 238 394 225 420 199 c
+446 173 459 141 459 104 c
+459 67 446 36 420 10 c
+394 -16 363 -29 326 -29 c
+288 -29 256 -16 231 9 c
+206 35 193 67 193 104 c
+
+ce} _d
+/zero{1303 0 135 -29 1167 1520 sc
+651 70 m
+753 70 829 126 880 238 c
+931 350 956 519 956 745 c
+956 972 931 1141 880 1253 c
+829 1365 753 1421 651 1421 c
+549 1421 473 1365 422 1253 c
+371 1141 346 972 346 745 c
+346 519 371 350 422 238 c
+473 126 549 70 651 70 c
+
+651 -29 m
+489 -29 362 39 271 175 c
+180 311 135 501 135 745 c
+135 990 180 1180 271 1316 c
+362 1452 489 1520 651 1520 c
+814 1520 940 1452 1031 1316 c
+1122 1180 1167 990 1167 745 c
+1167 501 1122 311 1031 175 c
+940 39 814 -29 651 -29 c
+
+ce} _d
+/one{1303 0 250 0 1012 1520 sc
+291 0 m
+291 106 l
+551 106 l
+551 1348 l
+250 1153 l
+250 1284 l
+614 1520 l
+752 1520 l
+752 106 l
+1012 106 l
+1012 0 l
+291 0 l
+
+ce} _d
+/two{1303 0 139 0 1102 1520 sc
+262 1137 m
+150 1137 l
+150 1403 l
+221 1441 293 1470 365 1490 c
+438 1510 509 1520 578 1520 c
+733 1520 856 1482 946 1407 c
+1036 1332 1081 1229 1081 1100 c
+1081 954 979 779 775 576 c
+759 561 747 549 739 541 c
+362 164 l
+985 164 l
+985 348 l
+1102 348 l
+1102 0 l
+139 0 l
+139 109 l
+592 561 l
+692 661 763 753 806 836 c
+849 920 870 1008 870 1100 c
+870 1201 844 1279 791 1336 c
+739 1393 667 1421 575 1421 c
+480 1421 406 1397 354 1350 c
+302 1303 271 1232 262 1137 c
+
+ce} _d
+/three{1303 0 156 -29 1151 1520 sc
+199 1430 m
+277 1459 352 1482 423 1497 c
+495 1512 562 1520 625 1520 c
+771 1520 885 1488 967 1425 c
+1049 1362 1090 1275 1090 1163 c
+1090 1073 1062 998 1005 937 c
+948 877 868 836 764 815 c
+887 798 982 753 1049 681 c
+1117 610 1151 517 1151 403 c
+1151 264 1104 157 1010 82 c
+917 8 782 -29 606 -29 c
+528 -29 452 -21 377 -4 c
+303 13 229 38 156 72 c
+156 362 l
+268 362 l
+275 266 307 193 365 144 c
+423 95 505 70 610 70 c
+712 70 792 99 851 158 c
+910 217 940 298 940 401 c
+940 518 910 607 849 667 c
+788 728 699 758 582 758 c
+487 758 l
+487 860 l
+537 860 l
+654 860 741 884 799 932 c
+858 981 887 1054 887 1151 c
+887 1238 863 1305 815 1351 c
+767 1398 698 1421 608 1421 c
+518 1421 448 1400 398 1357 c
+349 1314 320 1251 311 1167 c
+199 1167 l
+199 1430 l
+
+ce} _d
+/four{1303 0 63 0 1200 1520 sc
+715 506 m
+715 1300 l
+205 506 l
+715 506 l
+
+1155 0 m
+475 0 l
+475 106 l
+715 106 l
+715 399 l
+63 399 l
+63 508 l
+717 1520 l
+915 1520 l
+915 506 l
+1200 506 l
+1200 399 l
+915 399 l
+915 106 l
+1155 106 l
+1155 0 l
+
+ce} _d
+/five{1303 0 174 -29 1145 1493 sc
+1030 1493 m
+1030 1329 l
+346 1329 l
+346 901 l
+381 925 421 943 467 955 c
+514 967 566 973 623 973 c
+784 973 912 928 1005 839 c
+1098 750 1145 628 1145 473 c
+1145 315 1098 192 1003 103 c
+909 15 777 -29 606 -29 c
+537 -29 467 -21 395 -4 c
+323 13 249 38 174 72 c
+174 362 l
+287 362 l
+293 267 323 195 377 145 c
+432 95 508 70 606 70 c
+711 70 792 105 849 174 c
+906 243 934 343 934 473 c
+934 602 906 701 849 770 c
+793 839 712 874 606 874 c
+546 874 493 863 447 842 c
+402 821 361 788 326 743 c
+240 743 l
+240 1493 l
+1030 1493 l
+
+ce} _d
+/six{1303 0 137 -29 1174 1520 sc
+670 70 m
+764 70 836 104 887 173 c
+938 242 963 342 963 471 c
+963 600 938 699 887 768 c
+836 837 764 872 670 872 c
+575 872 502 839 452 772 c
+402 705 377 609 377 483 c
+377 350 402 248 453 177 c
+504 106 576 70 670 70 c
+
+344 822 m
+389 872 441 909 498 934 c
+555 959 620 971 692 971 c
+841 971 958 926 1044 837 c
+1131 748 1174 626 1174 471 c
+1174 320 1127 198 1034 107 c
+941 16 817 -29 662 -29 c
+493 -29 364 34 273 159 c
+182 285 137 465 137 698 c
+137 959 191 1162 298 1305 c
+405 1448 557 1520 752 1520 c
+805 1520 860 1515 918 1505 c
+976 1495 1035 1480 1096 1460 c
+1096 1214 l
+983 1214 l
+975 1281 949 1333 906 1368 c
+863 1403 804 1421 731 1421 c
+602 1421 505 1372 442 1274 c
+379 1176 346 1025 344 822 c
+
+ce} _d
+/seven{1303 0 172 0 1155 1493 sc
+1155 1391 m
+571 0 l
+422 0 l
+979 1329 l
+289 1329 l
+289 1145 l
+172 1145 l
+172 1493 l
+1155 1493 l
+1155 1391 l
+
+ce} _d
+/A{1479 0 -12 0 1499 1493 sc
+410 541 m
+958 541 l
+684 1251 l
+410 541 l
+
+-12 0 m
+-12 106 l
+119 106 l
+651 1493 l
+819 1493 l
+1352 106 l
+1499 106 l
+1499 0 l
+956 0 l
+956 106 l
+1122 106 l
+997 434 l
+369 434 l
+244 106 l
+408 106 l
+408 0 l
+-12 0 l
+
+ce} _d
+/D{1642 0 113 0 1524 1493 sc
+506 106 m
+692 106 l
+886 106 1035 161 1138 272 c
+1242 383 1294 541 1294 748 c
+1294 955 1242 1113 1139 1222 c
+1036 1331 887 1386 692 1386 c
+506 1386 l
+506 106 l
+
+113 0 m
+113 106 l
+303 106 l
+303 1386 l
+113 1386 l
+113 1493 l
+707 1493 l
+964 1493 1165 1427 1308 1296 c
+1452 1165 1524 982 1524 748 c
+1524 513 1452 330 1308 198 c
+1164 66 964 0 707 0 c
+113 0 l
+
+ce} _d
+/P{1378 0 113 0 1305 1493 sc
+506 760 m
+770 760 l
+869 760 945 787 997 840 c
+1049 894 1075 972 1075 1073 c
+1075 1175 1049 1253 997 1306 c
+945 1359 869 1386 770 1386 c
+506 1386 l
+506 760 l
+
+113 0 m
+113 106 l
+303 106 l
+303 1386 l
+113 1386 l
+113 1493 l
+819 1493 l
+968 1493 1087 1455 1174 1379 c
+1261 1304 1305 1202 1305 1073 c
+1305 945 1261 843 1174 767 c
+1087 691 968 653 819 653 c
+506 653 l
+506 106 l
+737 106 l
+737 0 l
+113 0 l
+
+ce} _d
+/R{1542 0 113 0 1591 1493 sc
+981 741 m
+1028 728 1068 707 1101 676 c
+1135 646 1165 604 1192 549 c
+1409 106 l
+1591 106 l
+1591 0 l
+1239 0 l
+1006 475 l
+961 567 920 626 883 653 c
+846 680 794 694 729 694 c
+506 694 l
+506 106 l
+717 106 l
+717 0 l
+113 0 l
+113 106 l
+303 106 l
+303 1386 l
+113 1386 l
+113 1493 l
+870 1493 l
+1015 1493 1127 1458 1206 1389 c
+1285 1320 1325 1221 1325 1094 c
+1325 991 1296 910 1238 851 c
+1181 792 1095 756 981 741 c
+
+506 801 m
+801 801 l
+902 801 976 825 1024 872 c
+1072 920 1096 994 1096 1094 c
+1096 1194 1072 1268 1024 1315 c
+976 1362 902 1386 801 1386 c
+506 1386 l
+506 801 l
+
+ce} _d
+/T{1366 0 20 0 1346 1493 sc
+391 0 m
+391 106 l
+582 106 l
+582 1374 l
+143 1374 l
+143 1141 l
+20 1141 l
+20 1493 l
+1346 1493 l
+1346 1141 l
+1223 1141 l
+1223 1374 l
+784 1374 l
+784 106 l
+975 106 l
+975 0 l
+391 0 l
+
+ce} _d
+/V{1479 0 -20 0 1509 1493 sc
+358 1386 m
+799 240 l
+1239 1386 l
+1071 1386 l
+1071 1493 l
+1509 1493 l
+1509 1386 l
+1364 1386 l
+831 0 l
+659 0 l
+129 1386 l
+-20 1386 l
+-20 1493 l
+524 1493 l
+524 1386 l
+358 1386 l
+
+ce} _d
+/W{2105 0 10 0 2099 1493 sc
+1561 0 m
+1397 0 l
+1055 1214 l
+713 0 l
+549 0 l
+158 1386 l
+10 1386 l
+10 1493 l
+555 1493 l
+555 1386 l
+369 1386 l
+680 283 l
+1020 1493 l
+1182 1493 l
+1528 270 l
+1841 1386 l
+1669 1386 l
+1669 1493 l
+2099 1493 l
+2099 1386 l
+1952 1386 l
+1561 0 l
+
+ce} _d
+/a{1221 0 102 -29 1163 1092 sc
+815 334 m
+815 559 l
+578 559 l
+487 559 419 539 374 500 c
+329 461 307 400 307 319 c
+307 245 330 186 375 143 c
+420 100 482 78 559 78 c
+636 78 697 102 744 149 c
+791 196 815 258 815 334 c
+
+999 664 m
+999 106 l
+1163 106 l
+1163 0 l
+815 0 l
+815 115 l
+774 66 727 29 674 6 c
+621 -17 558 -29 487 -29 c
+369 -29 275 2 206 65 c
+137 128 102 212 102 319 c
+102 429 142 514 221 575 c
+300 636 412 666 557 666 c
+815 666 l
+815 739 l
+815 820 790 882 741 926 c
+692 971 624 993 535 993 c
+462 993 403 976 360 943 c
+317 910 290 860 279 795 c
+184 795 l
+184 1010 l
+248 1037 310 1058 370 1071 c
+431 1085 490 1092 547 1092 c
+694 1092 806 1055 883 982 c
+960 909 999 803 999 664 c
+
+ce} _d
+/b{1311 0 59 -29 1208 1556 sc
+236 106 m
+236 1450 l
+59 1450 l
+59 1556 l
+420 1556 l
+420 897 l
+456 964 502 1013 557 1044 c
+613 1076 682 1092 764 1092 c
+895 1092 1001 1040 1084 937 c
+1167 834 1208 699 1208 532 c
+1208 365 1167 230 1084 126 c
+1001 23 895 -29 764 -29 c
+682 -29 613 -13 557 18 c
+502 50 456 99 420 166 c
+420 0 l
+59 0 l
+59 106 l
+236 106 l
+
+420 479 m
+420 351 444 253 493 186 c
+542 119 614 86 707 86 c
+801 86 872 124 920 199 c
+969 274 993 385 993 532 c
+993 679 969 790 920 865 c
+872 940 801 977 707 977 c
+614 977 542 943 493 876 c
+444 809 420 711 420 584 c
+420 479 l
+
+ce} _d
+/c{1147 0 102 -29 1053 1092 sc
+1053 319 m
+1027 206 977 119 903 60 c
+829 1 733 -29 616 -29 c
+461 -29 337 22 243 124 c
+149 227 102 363 102 532 c
+102 702 149 838 243 939 c
+337 1041 461 1092 616 1092 c
+683 1092 750 1084 817 1068 c
+884 1053 951 1029 1018 997 c
+1018 725 l
+911 725 l
+897 818 866 886 819 929 c
+772 972 705 993 618 993 c
+519 993 444 954 393 877 c
+342 800 317 685 317 532 c
+317 379 342 263 392 186 c
+443 109 518 70 618 70 c
+697 70 761 91 808 132 c
+855 173 888 236 905 319 c
+1053 319 l
+
+ce} _d
+/d{1311 0 102 -29 1251 1556 sc
+1075 106 m
+1251 106 l
+1251 0 l
+891 0 l
+891 166 l
+855 99 809 50 753 18 c
+698 -13 629 -29 547 -29 c
+416 -29 309 23 226 126 c
+143 230 102 365 102 532 c
+102 699 143 834 226 937 c
+309 1040 416 1092 547 1092 c
+629 1092 698 1076 753 1044 c
+809 1013 855 964 891 897 c
+891 1450 l
+717 1450 l
+717 1556 l
+1075 1556 l
+1075 106 l
+
+891 479 m
+891 584 l
+891 711 866 809 817 876 c
+768 943 697 977 604 977 c
+509 977 438 940 389 865 c
+341 790 317 679 317 532 c
+317 385 341 274 389 199 c
+438 124 509 86 604 86 c
+697 86 768 119 817 186 c
+866 253 891 351 891 479 c
+
+ce} _d
+/e{1212 0 102 -29 1110 1092 sc
+1110 512 m
+317 512 l
+317 504 l
+317 361 344 252 398 179 c
+452 106 532 70 637 70 c
+718 70 784 91 835 133 c
+887 176 923 239 944 322 c
+1092 322 l
+1063 205 1008 118 929 59 c
+850 0 747 -29 618 -29 c
+463 -29 338 22 243 124 c
+149 227 102 363 102 532 c
+102 700 148 835 241 938 c
+334 1041 455 1092 606 1092 c
+767 1092 890 1042 976 943 c
+1062 844 1107 701 1110 512 c
+
+893 618 m
+889 742 863 835 814 898 c
+766 961 697 993 606 993 c
+521 993 455 961 406 898 c
+357 835 328 741 317 618 c
+893 618 l
+
+ce} _d
+/f{758 0 74 0 881 1556 sc
+881 1305 m
+784 1305 l
+783 1355 769 1393 741 1419 c
+714 1445 674 1458 621 1458 c
+552 1458 504 1439 476 1401 c
+448 1364 434 1297 434 1200 c
+434 1063 l
+731 1063 l
+731 956 l
+434 956 l
+434 106 l
+670 106 l
+670 0 l
+74 0 l
+74 106 l
+250 106 l
+250 956 l
+74 956 l
+74 1063 l
+250 1063 l
+250 1196 l
+250 1315 281 1404 342 1465 c
+404 1526 495 1556 614 1556 c
+659 1556 703 1552 748 1544 c
+793 1536 837 1524 881 1507 c
+881 1305 l
+
+ce} _d
+/g{1311 0 102 -455 1251 1092 sc
+1075 956 m
+1075 23 l
+1075 -130 1033 -247 949 -330 c
+865 -413 745 -455 590 -455 c
+520 -455 453 -449 389 -436 c
+325 -423 264 -404 205 -379 c
+205 -156 l
+301 -156 l
+313 -225 341 -276 386 -308 c
+431 -340 495 -356 578 -356 c
+686 -356 765 -325 815 -264 c
+866 -203 891 -108 891 23 c
+891 166 l
+855 99 809 50 753 18 c
+698 -13 629 -29 547 -29 c
+416 -29 309 23 226 126 c
+143 230 102 365 102 532 c
+102 699 143 834 226 937 c
+309 1040 416 1092 547 1092 c
+629 1092 698 1076 753 1044 c
+809 1013 855 964 891 897 c
+891 1063 l
+1251 1063 l
+1251 956 l
+1075 956 l
+
+891 584 m
+891 711 866 809 817 876 c
+768 943 697 977 604 977 c
+509 977 438 940 389 865 c
+341 790 317 679 317 532 c
+317 385 341 274 389 199 c
+438 124 509 86 604 86 c
+697 86 768 119 817 186 c
+866 253 891 351 891 479 c
+891 584 l
+
+ce} _d
+/h{1319 0 74 0 1262 1556 sc
+84 0 m
+84 106 l
+250 106 l
+250 1450 l
+74 1450 l
+74 1556 l
+434 1556 l
+434 874 l
+468 946 512 1000 566 1037 c
+621 1074 684 1092 756 1092 c
+873 1092 960 1058 1015 991 c
+1070 924 1098 819 1098 676 c
+1098 106 l
+1262 106 l
+1262 0 l
+754 0 l
+754 106 l
+913 106 l
+913 618 l
+913 748 897 837 865 884 c
+834 932 777 956 696 956 c
+611 956 546 925 501 863 c
+456 801 434 711 434 592 c
+434 106 l
+594 106 l
+594 0 l
+84 0 l
+
+ce} _d
+/i{655 0 74 0 608 1507 sc
+199 1393 m
+199 1424 210 1450 232 1473 c
+255 1496 282 1507 313 1507 c
+344 1507 370 1496 392 1473 c
+415 1450 426 1424 426 1393 c
+426 1362 415 1335 393 1313 c
+371 1291 344 1280 313 1280 c
+282 1280 255 1291 232 1313 c
+210 1335 199 1362 199 1393 c
+
+434 106 m
+608 106 l
+608 0 l
+74 0 l
+74 106 l
+250 106 l
+250 956 l
+74 956 l
+74 1063 l
+434 1063 l
+434 106 l
+
+ce} _d
+/k{1241 0 59 0 1255 1556 sc
+586 0 m
+70 0 l
+70 106 l
+236 106 l
+236 1450 l
+59 1450 l
+59 1556 l
+420 1556 l
+420 543 l
+868 956 l
+715 956 l
+715 1063 l
+1196 1063 l
+1196 956 l
+1014 956 l
+698 664 l
+1102 106 l
+1255 106 l
+1255 0 l
+731 0 l
+731 106 l
+883 106 l
+565 543 l
+420 408 l
+420 106 l
+586 106 l
+586 0 l
+
+ce} _d
+/l{655 0 59 0 594 1556 sc
+420 106 m
+594 106 l
+594 0 l
+59 0 l
+59 106 l
+236 106 l
+236 1450 l
+59 1450 l
+59 1556 l
+420 1556 l
+420 106 l
+
+ce} _d
+/n{1319 0 74 0 1262 1092 sc
+84 0 m
+84 106 l
+250 106 l
+250 956 l
+74 956 l
+74 1063 l
+434 1063 l
+434 874 l
+468 946 512 1000 566 1037 c
+621 1074 684 1092 756 1092 c
+873 1092 960 1058 1015 991 c
+1070 924 1098 819 1098 676 c
+1098 106 l
+1262 106 l
+1262 0 l
+754 0 l
+754 106 l
+913 106 l
+913 618 l
+913 748 897 837 865 885 c
+833 934 777 958 696 958 c
+611 958 546 927 501 864 c
+456 802 434 711 434 592 c
+434 106 l
+594 106 l
+594 0 l
+84 0 l
+
+ce} _d
+/o{1233 0 102 -29 1130 1092 sc
+616 70 m
+715 70 789 109 839 187 c
+890 265 915 380 915 532 c
+915 684 890 799 839 876 c
+789 954 715 993 616 993 c
+517 993 443 954 392 876 c
+342 799 317 684 317 532 c
+317 380 342 265 393 187 c
+444 109 518 70 616 70 c
+
+616 -29 m
+461 -29 337 22 243 124 c
+149 227 102 363 102 532 c
+102 701 149 837 242 939 c
+336 1041 461 1092 616 1092 c
+771 1092 896 1041 989 939 c
+1083 837 1130 701 1130 532 c
+1130 363 1083 227 989 124 c
+896 22 771 -29 616 -29 c
+
+ce} _d
+/p{1311 0 59 -426 1208 1092 sc
+420 584 m
+420 479 l
+420 351 444 253 493 186 c
+542 119 614 86 707 86 c
+801 86 872 124 920 199 c
+969 274 993 385 993 532 c
+993 679 969 790 920 865 c
+872 940 801 977 707 977 c
+614 977 542 943 493 876 c
+444 809 420 711 420 584 c
+
+236 956 m
+59 956 l
+59 1063 l
+420 1063 l
+420 897 l
+456 964 502 1013 557 1044 c
+613 1076 682 1092 764 1092 c
+895 1092 1001 1040 1084 937 c
+1167 834 1208 699 1208 532 c
+1208 365 1167 230 1084 126 c
+1001 23 895 -29 764 -29 c
+682 -29 613 -13 557 18 c
+502 50 456 99 420 166 c
+420 -319 l
+594 -319 l
+594 -426 l
+59 -426 l
+59 -319 l
+236 -319 l
+236 956 l
+
+ce} _d
+/r{979 0 74 0 979 1092 sc
+979 1065 m
+979 799 l
+873 799 l
+870 852 855 891 829 917 c
+803 943 765 956 715 956 c
+624 956 555 925 506 862 c
+458 799 434 709 434 592 c
+434 106 l
+647 106 l
+647 0 l
+84 0 l
+84 106 l
+250 106 l
+250 958 l
+74 958 l
+74 1063 l
+434 1063 l
+434 874 l
+470 948 516 1003 573 1038 c
+630 1074 699 1092 780 1092 c
+810 1092 841 1090 874 1085 c
+907 1080 942 1074 979 1065 c
+
+ce} _d
+/s{1051 0 115 -29 946 1092 sc
+115 59 m
+115 307 l
+221 307 l
+224 228 248 168 295 129 c
+342 90 412 70 504 70 c
+587 70 650 85 693 116 c
+736 147 758 193 758 252 c
+758 299 742 336 710 365 c
+679 394 612 424 510 457 c
+377 502 l
+286 531 219 568 178 612 c
+137 656 117 712 117 780 c
+117 877 153 954 224 1009 c
+295 1064 394 1092 520 1092 c
+576 1092 635 1085 697 1070 c
+759 1055 823 1034 889 1006 c
+889 774 l
+783 774 l
+780 843 756 896 711 935 c
+666 974 604 993 526 993 c
+449 993 390 979 350 952 c
+311 925 291 884 291 829 c
+291 784 306 748 336 721 c
+366 694 426 667 516 639 c
+662 594 l
+763 563 835 523 879 476 c
+924 429 946 369 946 295 c
+946 194 907 115 830 57 c
+753 -0 647 -29 512 -29 c
+443 -29 376 -22 311 -7 c
+246 8 180 30 115 59 c
+
+ce} _d
+/t{823 0 59 -29 807 1393 sc
+221 956 m
+59 956 l
+59 1063 l
+221 1063 l
+221 1393 l
+406 1393 l
+406 1063 l
+752 1063 l
+752 956 l
+406 956 l
+406 281 l
+406 191 415 133 432 108 c
+449 83 481 70 528 70 c
+576 70 611 84 633 112 c
+655 141 667 187 668 250 c
+807 250 l
+802 153 775 83 728 38 c
+681 -7 609 -29 512 -29 c
+406 -29 331 -6 287 41 c
+243 88 221 168 221 281 c
+221 956 l
+
+ce} _d
+/u{1319 0 55 -29 1243 1063 sc
+725 1063 m
+1069 1063 l
+1069 106 l
+1243 106 l
+1243 0 l
+885 0 l
+885 188 l
+851 117 807 63 753 26 c
+699 -11 636 -29 565 -29 c
+447 -29 360 4 304 71 c
+249 138 221 244 221 387 c
+221 956 l
+55 956 l
+55 1063 l
+406 1063 l
+406 444 l
+406 315 422 226 453 178 c
+485 130 542 106 623 106 c
+708 106 773 137 818 200 c
+863 263 885 354 885 473 c
+885 956 l
+725 956 l
+725 1063 l
+
+ce} _d
+/v{1157 0 -6 0 1151 1063 sc
+506 0 m
+115 956 l
+-6 956 l
+-6 1063 l
+483 1063 l
+483 956 l
+313 956 l
+612 225 l
+911 956 l
+752 956 l
+752 1063 l
+1151 1063 l
+1151 956 l
+1032 956 l
+641 0 l
+506 0 l
+
+ce} _d
+/w{1753 0 33 0 1726 1063 sc
+983 1063 m
+1255 233 l
+1495 956 l
+1341 956 l
+1341 1063 l
+1726 1063 l
+1726 956 l
+1608 956 l
+1292 0 l
+1139 0 l
+877 795 l
+614 0 l
+467 0 l
+152 956 l
+33 956 l
+33 1063 l
+514 1063 l
+514 956 l
+342 956 l
+580 233 l
+854 1063 l
+983 1063 l
+
+ce} _d
+/y{1157 0 -6 -455 1151 1063 sc
+442 -195 m
+512 -18 l
+115 956 l
+-6 956 l
+-6 1063 l
+483 1063 l
+483 956 l
+313 956 l
+612 225 l
+911 956 l
+752 956 l
+752 1063 l
+1151 1063 l
+1151 956 l
+1032 956 l
+545 -240 l
+512 -323 475 -379 434 -409 c
+393 -440 336 -455 262 -455 c
+231 -455 198 -452 165 -447 c
+132 -442 99 -434 66 -424 c
+66 -221 l
+160 -221 l
+164 -266 175 -299 194 -318 c
+213 -338 243 -348 283 -348 c
+320 -348 349 -338 371 -317 c
+394 -297 417 -256 442 -195 c
+
+ce} _d
+/bar{690 0 264 -483 426 1565 sc
+426 1565 m
+426 -483 l
+264 -483 l
+264 1565 l
+426 1565 l
+
+ce} _d
+/asciitilde{1716 0 217 477 1499 807 sc
+1499 807 m
+1499 659 l
+1432 600 1369 557 1309 529 c
+1249 501 1188 487 1126 487 c
+1062 487 972 509 856 553 c
+846 557 l
+839 560 828 564 813 570 c
+715 608 634 627 571 627 c
+510 627 450 615 392 590 c
+335 566 276 528 217 477 c
+217 629 l
+284 687 347 729 406 756 c
+466 783 527 797 590 797 c
+654 797 744 775 860 731 c
+870 727 l
+877 724 888 720 901 715 c
+998 676 1078 657 1143 657 c
+1204 657 1264 669 1323 694 c
+1382 719 1440 756 1499 807 c
+
+ce} _d
+end readonly def
+
+/BuildGlyph {
+ exch begin
+ CharStrings exch
+ 2 copy known not {pop /.notdef} if
+ true 3 1 roll get exec
+ end
+} _d
+
+/BuildChar {
+ 1 index /Encoding get exch get
+ 1 index /BuildGlyph get exec
+} _d
+
+FontName currentdict end definefont pop
+%!PS-Adobe-3.0 Resource-Font
+%%Creator: Converted from TrueType to Type 3 by Matplotlib.
+10 dict begin
+/FontName /Cmsy10 def
+/PaintType 0 def
+/FontMatrix [0.00048828125 0 0 0.00048828125 0 0] def
+/FontBBox [-59 -1966 2300 1595] def
+/FontType 3 def
+/Encoding [/arrowright] def
+/CharStrings 2 dict dup begin
+/.notdef 0 def
+/arrowright{2048 0 115 -23 1931 1047 sc
+154 471 m
+143 471 133 475 126 484 c
+119 493 115 502 115 512 c
+115 522 119 531 126 540 c
+133 549 143 553 154 553 c
+1708 553 l
+1656 590 1610 633 1570 682 c
+1530 731 1497 784 1470 840 c
+1443 897 1424 957 1413 1020 c
+1413 1038 1420 1047 1434 1047 c
+1475 1047 l
+1480 1047 1484 1045 1487 1041 c
+1491 1037 1494 1033 1495 1028 c
+1506 969 1524 915 1548 864 c
+1573 814 1603 767 1640 724 c
+1677 681 1718 643 1763 612 c
+1808 581 1860 555 1917 535 c
+1926 529 1931 521 1931 512 c
+1931 501 1926 495 1917 492 c
+1846 467 1780 430 1721 381 c
+1662 332 1613 275 1574 208 c
+1535 142 1509 71 1495 -4 c
+1494 -9 1491 -13 1487 -17 c
+1483 -21 1479 -23 1475 -23 c
+1434 -23 l
+1420 -23 1413 -14 1413 4 c
+1430 97 1465 185 1517 267 c
+1569 350 1633 418 1708 471 c
+154 471 l
+
+ce} _d
+end readonly def
+
+/BuildGlyph {
+ exch begin
+ CharStrings exch
+ 2 copy known not {pop /.notdef} if
+ true 3 1 roll get exec
+ end
+} _d
+
+/BuildChar {
+ 1 index /Encoding get exch get
+ 1 index /BuildGlyph get exec
+} _d
+
+FontName currentdict end definefont pop
+end
+%%EndProlog
+mpldict begin
+80.835 218.008 translate
+450.33 355.985 0 0 clipbox
+gsave
+0 0 m
+450.33 0 l
+450.33 355.985 l
+0 355.985 l
+cl
+1.000 setgray
+fill
+grestore
+gsave
+33.66 195.8675 m
+235.515 195.8675 l
+235.515 341.496875 l
+33.66 341.496875 l
+cl
+1.000 setgray
+fill
+grestore
+0.600 setlinewidth
+1 setlinejoin
+2 setlinecap
+[] 0 setdash
+0.600 setgray
+gsave
+201.855 145.629 33.66 195.867 clipbox
+33.66 202.487017 m
+235.515 202.487017 l
+stroke
+grestore
+0.400 setlinewidth
+0.850 setgray
+gsave
+201.855 145.629 33.66 195.867 clipbox
+42.835227 195.8675 m
+42.835227 341.496875 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 3.5 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+42.8352 195.867 o
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 33.66 195.867 clipbox
+83.984988 195.8675 m
+83.984988 341.496875 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 3.5 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+83.985 195.867 o
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 33.66 195.867 clipbox
+138.382014 195.8675 m
+138.382014 341.496875 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 3.5 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+138.382 195.867 o
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 33.66 195.867 clipbox
+179.531775 195.8675 m
+179.531775 341.496875 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 3.5 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+179.532 195.867 o
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 33.66 195.867 clipbox
+226.339773 195.8675 m
+226.339773 341.496875 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 3.5 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+226.34 195.867 o
+grestore
+0.600 setlinewidth
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+36.5803 195.867 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+108.056 195.867 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+125.135 195.867 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+149.206 195.867 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+158.357 195.867 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+166.285 195.867 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+173.277 195.867 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+220.682 195.867 o
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 33.66 195.867 clipbox
+33.66 202.487017 m
+235.515 202.487017 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+33.66 202.487 o
+grestore
+/DejaVuSerif 9.000 selectfont
+gsave
+
+15.8319 199.065 translate
+0 rotate
+0 0 m /zero glyphshow
+5.72607 0 m /period glyphshow
+8.58691 0 m /zero glyphshow
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 33.66 195.867 clipbox
+33.66 221.863717 m
+235.515 221.863717 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+33.66 221.864 o
+grestore
+/DejaVuSerif 9.000 selectfont
+gsave
+
+15.8319 218.442 translate
+0 rotate
+0 0 m /zero glyphshow
+5.72607 0 m /period glyphshow
+8.58691 0 m /one glyphshow
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 33.66 195.867 clipbox
+33.66 241.240417 m
+235.515 241.240417 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+33.66 241.24 o
+grestore
+/DejaVuSerif 9.000 selectfont
+gsave
+
+15.8319 237.819 translate
+0 rotate
+0 0 m /zero glyphshow
+5.72607 0 m /period glyphshow
+8.58691 0 m /two glyphshow
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 33.66 195.867 clipbox
+33.66 260.617117 m
+235.515 260.617117 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+33.66 260.617 o
+grestore
+/DejaVuSerif 9.000 selectfont
+gsave
+
+15.8319 257.195 translate
+0 rotate
+0 0 m /zero glyphshow
+5.72607 0 m /period glyphshow
+8.58691 0 m /three glyphshow
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 33.66 195.867 clipbox
+33.66 279.993816 m
+235.515 279.993816 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+33.66 279.994 o
+grestore
+/DejaVuSerif 9.000 selectfont
+gsave
+
+15.8319 276.572 translate
+0 rotate
+0 0 m /zero glyphshow
+5.72607 0 m /period glyphshow
+8.58691 0 m /four glyphshow
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 33.66 195.867 clipbox
+33.66 299.370516 m
+235.515 299.370516 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+33.66 299.371 o
+grestore
+/DejaVuSerif 9.000 selectfont
+gsave
+
+15.8319 295.949 translate
+0 rotate
+0 0 m /zero glyphshow
+5.72607 0 m /period glyphshow
+8.58691 0 m /five glyphshow
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 33.66 195.867 clipbox
+33.66 318.747216 m
+235.515 318.747216 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+33.66 318.747 o
+grestore
+/DejaVuSerif 9.000 selectfont
+gsave
+
+15.8319 315.325 translate
+0 rotate
+0 0 m /zero glyphshow
+5.72607 0 m /period glyphshow
+8.58691 0 m /six glyphshow
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 33.66 195.867 clipbox
+33.66 338.123916 m
+235.515 338.123916 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+33.66 338.124 o
+grestore
+/DejaVuSerif 9.000 selectfont
+gsave
+
+15.8319 334.702 translate
+0 rotate
+0 0 m /zero glyphshow
+5.72607 0 m /period glyphshow
+8.58691 0 m /seven glyphshow
+grestore
+/DejaVuSerif 10.000 selectfont
+gsave
+
+9.75375 244.448 translate
+90 rotate
+0 0 m /P glyphshow
+6.22852 0 m /e glyphshow
+12.1465 0 m /a glyphshow
+18.1084 0 m /r glyphshow
+22.8887 0 m /s glyphshow
+28.0205 0 m /o glyphshow
+34.041 0 m /n glyphshow
+40.4814 0 m /space glyphshow
+43.6602 0 m /r glyphshow
+grestore
+1.200 setlinewidth
+2 setlinecap
+0.122 0.467 0.706 setrgbcolor
+gsave
+201.855 145.629 33.66 195.867 clipbox
+42.835227 240.197615 m
+83.984988 247.865534 l
+138.382014 258.621883 l
+179.531775 264.300071 l
+226.339773 267.305226 l
+stroke
+grestore
+1.000 setlinewidth
+0 setlinecap
+gsave
+201.855 145.629 33.66 195.867 clipbox
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 -2 m
+0.530406 -2 1.03916 -1.789267 1.414214 -1.414214 c
+1.789267 -1.03916 2 -0.530406 2 0 c
+2 0.530406 1.789267 1.03916 1.414214 1.414214 c
+1.03916 1.789267 0.530406 2 0 2 c
+-0.530406 2 -1.03916 1.789267 -1.414214 1.414214 c
+-1.789267 1.03916 -2 0.530406 -2 0 c
+-2 -0.530406 -1.789267 -1.03916 -1.414214 -1.414214 c
+-1.03916 -1.789267 -0.530406 -2 0 -2 c
+cl
+
+gsave
+0.122 0.467 0.706 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+42.8352 240.198 o
+83.985 247.866 o
+138.382 258.622 o
+179.532 264.3 o
+226.34 267.305 o
+grestore
+1.200 setlinewidth
+[4.44 1.92] 0 setdash
+gsave
+201.855 145.629 33.66 195.867 clipbox
+42.835227 240.787472 m
+83.984988 248.47723 l
+138.382014 259.71587 l
+179.531775 265.809479 l
+226.339773 268.773309 l
+stroke
+grestore
+1.000 setlinewidth
+[] 0 setdash
+gsave
+201.855 145.629 33.66 195.867 clipbox
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 -2 m
+0.530406 -2 1.03916 -1.789267 1.414214 -1.414214 c
+1.789267 -1.03916 2 -0.530406 2 0 c
+2 0.530406 1.789267 1.03916 1.414214 1.414214 c
+1.03916 1.789267 0.530406 2 0 2 c
+-0.530406 2 -1.03916 1.789267 -1.414214 1.414214 c
+-1.789267 1.03916 -2 0.530406 -2 0 c
+-2 -0.530406 -1.789267 -1.03916 -1.414214 -1.414214 c
+-1.03916 -1.789267 -0.530406 -2 0 -2 c
+cl
+
+gsave
+0.122 0.467 0.706 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+42.8352 240.787 o
+83.985 248.477 o
+138.382 259.716 o
+179.532 265.809 o
+226.34 268.773 o
+grestore
+1.200 setlinewidth
+2 setlinecap
+0.839 0.153 0.157 setrgbcolor
+gsave
+201.855 145.629 33.66 195.867 clipbox
+42.835227 243.3069 m
+83.984988 249.084688 l
+138.382014 258.372397 l
+179.531775 266.762104 l
+226.339773 275.126322 l
+stroke
+grestore
+1.000 setlinewidth
+0 setlinejoin
+0 setlinecap
+gsave
+201.855 145.629 33.66 195.867 clipbox
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+0 setlinejoin
+
+0 setlinecap
+
+-2 -2 m
+2 -2 l
+2 2 l
+-2 2 l
+cl
+
+gsave
+0.839 0.153 0.157 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+42.8352 243.307 o
+83.985 249.085 o
+138.382 258.372 o
+179.532 266.762 o
+226.34 275.126 o
+grestore
+1.200 setlinewidth
+1 setlinejoin
+[4.44 1.92] 0 setdash
+gsave
+201.855 145.629 33.66 195.867 clipbox
+42.835227 244.47597 m
+83.984988 250.751759 l
+138.382014 260.59172 l
+179.531775 269.423016 l
+226.339773 278.377348 l
+stroke
+grestore
+1.000 setlinewidth
+0 setlinejoin
+[] 0 setdash
+gsave
+201.855 145.629 33.66 195.867 clipbox
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+0 setlinejoin
+
+0 setlinecap
+
+-2 -2 m
+2 -2 l
+2 2 l
+-2 2 l
+cl
+
+gsave
+0.839 0.153 0.157 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+42.8352 244.476 o
+83.985 250.752 o
+138.382 260.592 o
+179.532 269.423 o
+226.34 278.377 o
+grestore
+1.200 setlinewidth
+1 setlinejoin
+2 setlinecap
+0.173 0.627 0.173 setrgbcolor
+gsave
+201.855 145.629 33.66 195.867 clipbox
+42.835227 262.855875 m
+83.984988 277.736428 l
+138.382014 292.450599 l
+179.531775 300.892006 l
+226.339773 307.081846 l
+stroke
+grestore
+1.000 setlinewidth
+0 setlinejoin
+0 setlinecap
+gsave
+201.855 145.629 33.66 195.867 clipbox
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+0 setlinejoin
+
+0 setlinecap
+
+0 2 m
+-2 -2 l
+2 -2 l
+cl
+
+gsave
+0.173 0.627 0.173 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+42.8352 262.856 o
+83.985 277.736 o
+138.382 292.451 o
+179.532 300.892 o
+226.34 307.082 o
+grestore
+1.200 setlinewidth
+1 setlinejoin
+[4.44 1.92] 0 setdash
+gsave
+201.855 145.629 33.66 195.867 clipbox
+42.835227 263.050818 m
+83.984988 278.202613 l
+138.382014 293.414419 l
+179.531775 301.974979 l
+226.339773 308.621788 l
+stroke
+grestore
+1.000 setlinewidth
+0 setlinejoin
+[] 0 setdash
+gsave
+201.855 145.629 33.66 195.867 clipbox
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+0 setlinejoin
+
+0 setlinecap
+
+0 2 m
+-2 -2 l
+2 -2 l
+cl
+
+gsave
+0.173 0.627 0.173 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+42.8352 263.051 o
+83.985 278.203 o
+138.382 293.414 o
+179.532 301.975 o
+226.34 308.622 o
+grestore
+0.800 setlinewidth
+2 setlinecap
+0.000 setgray
+gsave
+33.66 195.8675 m
+33.66 341.496875 l
+stroke
+grestore
+gsave
+235.515 195.8675 m
+235.515 341.496875 l
+stroke
+grestore
+gsave
+33.66 195.8675 m
+235.515 195.8675 l
+stroke
+grestore
+gsave
+33.66 341.496875 m
+235.515 341.496875 l
+stroke
+grestore
+gsave
+74.5875 347.497 translate
+0 rotate
+/DejaVuSerif 8.0 selectfont
+0 0.921875 moveto
+/V glyphshow
+5.77734 0.921875 moveto
+/i glyphshow
+8.33594 0.921875 moveto
+/b glyphshow
+13.457 0.921875 moveto
+/r glyphshow
+17.2812 0.921875 moveto
+/a glyphshow
+22.0508 0.921875 moveto
+/t glyphshow
+25.2656 0.921875 moveto
+/i glyphshow
+27.8242 0.921875 moveto
+/o glyphshow
+32.6406 0.921875 moveto
+/n glyphshow
+37.793 0.921875 moveto
+/space glyphshow
+/Cmsy10 8.0 selectfont
+41.7406 0.921875 moveto
+/arrowright glyphshow
+/DejaVuSerif 8.0 selectfont
+51.1453 0.921875 moveto
+/space glyphshow
+53.6883 0.921875 moveto
+/R glyphshow
+59.7117 0.921875 moveto
+/o glyphshow
+64.5281 0.921875 moveto
+/t glyphshow
+67.743 0.921875 moveto
+/a glyphshow
+72.5125 0.921875 moveto
+/t glyphshow
+75.7273 0.921875 moveto
+/i glyphshow
+78.2859 0.921875 moveto
+/o glyphshow
+83.1023 0.921875 moveto
+/n glyphshow
+88.2547 0.921875 moveto
+/a glyphshow
+93.0242 0.921875 moveto
+/l glyphshow
+95.5828 0.921875 moveto
+/space glyphshow
+98.1258 0.921875 moveto
+/e glyphshow
+102.86 0.921875 moveto
+/r glyphshow
+106.684 0.921875 moveto
+/r glyphshow
+110.509 0.921875 moveto
+/o glyphshow
+115.325 0.921875 moveto
+/r glyphshow
+grestore
+1.000 setlinewidth
+0 setlinecap
+0.800 setgray
+gsave
+141.4275 198.8675 m
+231.315 198.8675 l
+232.115 198.8675 232.515 199.2675 232.515 200.0675 c
+232.515 252.983125 l
+232.515 253.783125 232.115 254.183125 231.315 254.183125 c
+141.4275 254.183125 l
+140.6275 254.183125 140.2275 253.783125 140.2275 252.983125 c
+140.2275 200.0675 l
+140.2275 199.2675 140.6275 198.8675 141.4275 198.8675 c
+cl
+gsave
+1.000 setgray
+fill
+grestore
+stroke
+grestore
+1.200 setlinewidth
+1 setlinejoin
+2 setlinecap
+0.122 0.467 0.706 setrgbcolor
+gsave
+142.6275 249.320625 m
+148.6275 249.320625 l
+154.6275 249.320625 l
+stroke
+grestore
+1.000 setlinewidth
+0 setlinecap
+gsave
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 -2 m
+0.530406 -2 1.03916 -1.789267 1.414214 -1.414214 c
+1.789267 -1.03916 2 -0.530406 2 0 c
+2 0.530406 1.789267 1.03916 1.414214 1.414214 c
+1.03916 1.789267 0.530406 2 0 2 c
+-0.530406 2 -1.03916 1.789267 -1.414214 1.414214 c
+-1.789267 1.03916 -2 0.530406 -2 0 c
+-2 -0.530406 -1.789267 -1.03916 -1.414214 -1.414214 c
+-1.03916 -1.789267 -0.530406 -2 0 -2 c
+cl
+
+gsave
+0.122 0.467 0.706 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+148.627 249.321 o
+grestore
+0.000 setgray
+/DejaVuSerif 6.000 selectfont
+gsave
+
+159.428 247.221 translate
+0 rotate
+0 0 m /D glyphshow
+4.81055 0 m /i glyphshow
+6.72949 0 m /f glyphshow
+8.9502 0 m /f glyphshow
+11.1709 0 m /e glyphshow
+14.7217 0 m /r glyphshow
+17.5898 0 m /e glyphshow
+21.1406 0 m /n glyphshow
+25.0049 0 m /t glyphshow
+27.416 0 m /i glyphshow
+29.335 0 m /a glyphshow
+32.9121 0 m /l glyphshow
+grestore
+1.200 setlinewidth
+[4.44 1.92] 0 setdash
+0.122 0.467 0.706 setrgbcolor
+gsave
+142.6275 240.4925 m
+148.6275 240.4925 l
+154.6275 240.4925 l
+stroke
+grestore
+1.000 setlinewidth
+[] 0 setdash
+gsave
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 -2 m
+0.530406 -2 1.03916 -1.789267 1.414214 -1.414214 c
+1.789267 -1.03916 2 -0.530406 2 0 c
+2 0.530406 1.789267 1.03916 1.414214 1.414214 c
+1.03916 1.789267 0.530406 2 0 2 c
+-0.530406 2 -1.03916 1.789267 -1.414214 1.414214 c
+-1.789267 1.03916 -2 0.530406 -2 0 c
+-2 -0.530406 -1.789267 -1.03916 -1.414214 -1.414214 c
+-1.03916 -1.789267 -0.530406 -2 0 -2 c
+cl
+
+gsave
+0.122 0.467 0.706 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+148.627 240.492 o
+grestore
+0.000 setgray
+/DejaVuSerif 6.000 selectfont
+gsave
+
+159.428 238.392 translate
+0 rotate
+0 0 m /D glyphshow
+4.81055 0 m /i glyphshow
+6.72949 0 m /f glyphshow
+8.9502 0 m /f glyphshow
+11.1709 0 m /e glyphshow
+14.7217 0 m /r glyphshow
+17.5898 0 m /e glyphshow
+21.1406 0 m /n glyphshow
+25.0049 0 m /t glyphshow
+27.416 0 m /i glyphshow
+29.335 0 m /a glyphshow
+32.9121 0 m /l glyphshow
+34.8311 0 m /space glyphshow
+36.7383 0 m /bar glyphshow
+38.7598 0 m /space glyphshow
+40.667 0 m /v glyphshow
+44.0566 0 m /e glyphshow
+47.6074 0 m /l glyphshow
+49.5264 0 m /o glyphshow
+53.1387 0 m /c glyphshow
+56.499 0 m /i glyphshow
+58.418 0 m /t glyphshow
+60.8291 0 m /y glyphshow
+grestore
+1.200 setlinewidth
+2 setlinecap
+0.839 0.153 0.157 setrgbcolor
+gsave
+142.6275 231.508125 m
+148.6275 231.508125 l
+154.6275 231.508125 l
+stroke
+grestore
+1.000 setlinewidth
+0 setlinejoin
+0 setlinecap
+gsave
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+0 setlinejoin
+
+0 setlinecap
+
+-2 -2 m
+2 -2 l
+2 2 l
+-2 2 l
+cl
+
+gsave
+0.839 0.153 0.157 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+148.627 231.508 o
+grestore
+0.000 setgray
+/DejaVuSerif 6.000 selectfont
+gsave
+
+159.428 229.408 translate
+0 rotate
+0 0 m /T glyphshow
+4.00195 0 m /r glyphshow
+6.87012 0 m /a glyphshow
+10.4473 0 m /c glyphshow
+13.8076 0 m /k glyphshow
+17.4434 0 m /e glyphshow
+20.9941 0 m /d glyphshow
+grestore
+1.200 setlinewidth
+1 setlinejoin
+[4.44 1.92] 0 setdash
+0.839 0.153 0.157 setrgbcolor
+gsave
+142.6275 222.68 m
+148.6275 222.68 l
+154.6275 222.68 l
+stroke
+grestore
+1.000 setlinewidth
+0 setlinejoin
+[] 0 setdash
+gsave
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+0 setlinejoin
+
+0 setlinecap
+
+-2 -2 m
+2 -2 l
+2 2 l
+-2 2 l
+cl
+
+gsave
+0.839 0.153 0.157 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+148.627 222.68 o
+grestore
+0.000 setgray
+/DejaVuSerif 6.000 selectfont
+gsave
+
+159.428 220.58 translate
+0 rotate
+0 0 m /T glyphshow
+4.00195 0 m /r glyphshow
+6.87012 0 m /a glyphshow
+10.4473 0 m /c glyphshow
+13.8076 0 m /k glyphshow
+17.4434 0 m /e glyphshow
+20.9941 0 m /d glyphshow
+24.835 0 m /space glyphshow
+26.7422 0 m /bar glyphshow
+28.7637 0 m /space glyphshow
+30.6709 0 m /v glyphshow
+34.0605 0 m /e glyphshow
+37.6113 0 m /l glyphshow
+39.5303 0 m /o glyphshow
+43.1426 0 m /c glyphshow
+46.5029 0 m /i glyphshow
+48.4219 0 m /t glyphshow
+50.833 0 m /y glyphshow
+grestore
+1.200 setlinewidth
+1 setlinejoin
+2 setlinecap
+0.173 0.627 0.173 setrgbcolor
+gsave
+142.6275 213.695625 m
+148.6275 213.695625 l
+154.6275 213.695625 l
+stroke
+grestore
+1.000 setlinewidth
+0 setlinejoin
+0 setlinecap
+gsave
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+0 setlinejoin
+
+0 setlinecap
+
+0 2 m
+-2 -2 l
+2 -2 l
+cl
+
+gsave
+0.173 0.627 0.173 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+148.627 213.696 o
+grestore
+0.000 setgray
+/DejaVuSerif 6.000 selectfont
+gsave
+
+159.428 211.596 translate
+0 rotate
+0 0 m /R glyphshow
+4.51758 0 m /o glyphshow
+8.12988 0 m /c glyphshow
+11.4902 0 m /k glyphshow
+15.126 0 m /e glyphshow
+18.6768 0 m /r glyphshow
+21.5449 0 m /endash glyphshow
+24.5449 0 m /b glyphshow
+28.3857 0 m /o glyphshow
+31.998 0 m /g glyphshow
+35.8389 0 m /i glyphshow
+37.7578 0 m /e glyphshow
+grestore
+1.200 setlinewidth
+1 setlinejoin
+[4.44 1.92] 0 setdash
+0.173 0.627 0.173 setrgbcolor
+gsave
+142.6275 204.789375 m
+148.6275 204.789375 l
+154.6275 204.789375 l
+stroke
+grestore
+1.000 setlinewidth
+0 setlinejoin
+[] 0 setdash
+gsave
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+0 setlinejoin
+
+0 setlinecap
+
+0 2 m
+-2 -2 l
+2 -2 l
+cl
+
+gsave
+0.173 0.627 0.173 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+148.627 204.789 o
+grestore
+0.000 setgray
+/DejaVuSerif 6.000 selectfont
+gsave
+
+159.428 202.689 translate
+0 rotate
+0 0 m /R glyphshow
+4.51758 0 m /o glyphshow
+8.12988 0 m /c glyphshow
+11.4902 0 m /k glyphshow
+15.126 0 m /e glyphshow
+18.6768 0 m /r glyphshow
+21.5449 0 m /endash glyphshow
+24.5449 0 m /b glyphshow
+28.3857 0 m /o glyphshow
+31.998 0 m /g glyphshow
+35.8389 0 m /i glyphshow
+37.7578 0 m /e glyphshow
+41.3086 0 m /space glyphshow
+43.2158 0 m /bar glyphshow
+45.2373 0 m /space glyphshow
+47.1445 0 m /v glyphshow
+50.5342 0 m /e glyphshow
+54.085 0 m /l glyphshow
+56.0039 0 m /o glyphshow
+59.6162 0 m /c glyphshow
+62.9766 0 m /i glyphshow
+64.8955 0 m /t glyphshow
+67.3066 0 m /y glyphshow
+grestore
+gsave
+246.315 195.8675 m
+448.17 195.8675 l
+448.17 341.496875 l
+246.315 341.496875 l
+cl
+1.000 setgray
+fill
+grestore
+0.600 setlinewidth
+1 setlinejoin
+2 setlinecap
+0.600 setgray
+gsave
+201.855 145.629 246.315 195.867 clipbox
+246.315 202.487017 m
+448.17 202.487017 l
+stroke
+grestore
+0.400 setlinewidth
+0.850 setgray
+gsave
+201.855 145.629 246.315 195.867 clipbox
+255.490227 195.8675 m
+255.490227 341.496875 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 3.5 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+255.49 195.867 o
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 246.315 195.867 clipbox
+296.639988 195.8675 m
+296.639988 341.496875 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 3.5 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+296.64 195.867 o
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 246.315 195.867 clipbox
+351.037014 195.8675 m
+351.037014 341.496875 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 3.5 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+351.037 195.867 o
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 246.315 195.867 clipbox
+392.186775 195.8675 m
+392.186775 341.496875 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 3.5 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+392.187 195.867 o
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 246.315 195.867 clipbox
+438.994773 195.8675 m
+438.994773 341.496875 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 3.5 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+438.995 195.867 o
+grestore
+0.600 setlinewidth
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+249.235 195.867 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+320.711 195.867 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+337.79 195.867 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+361.861 195.867 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+371.012 195.867 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+378.94 195.867 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+385.932 195.867 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+433.337 195.867 o
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 246.315 195.867 clipbox
+246.315 202.487017 m
+448.17 202.487017 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+246.315 202.487 o
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 246.315 195.867 clipbox
+246.315 221.863717 m
+448.17 221.863717 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+246.315 221.864 o
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 246.315 195.867 clipbox
+246.315 241.240417 m
+448.17 241.240417 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+246.315 241.24 o
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 246.315 195.867 clipbox
+246.315 260.617117 m
+448.17 260.617117 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+246.315 260.617 o
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 246.315 195.867 clipbox
+246.315 279.993816 m
+448.17 279.993816 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+246.315 279.994 o
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 246.315 195.867 clipbox
+246.315 299.370516 m
+448.17 299.370516 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+246.315 299.371 o
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 246.315 195.867 clipbox
+246.315 318.747216 m
+448.17 318.747216 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+246.315 318.747 o
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 246.315 195.867 clipbox
+246.315 338.123916 m
+448.17 338.123916 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+246.315 338.124 o
+grestore
+1.200 setlinewidth
+2 setlinecap
+0.122 0.467 0.706 setrgbcolor
+gsave
+201.855 145.629 246.315 195.867 clipbox
+255.490227 236.020921 m
+296.639988 243.989547 l
+351.037014 255.668866 l
+392.186775 261.41698 l
+438.994773 263.992402 l
+stroke
+grestore
+1.000 setlinewidth
+0 setlinecap
+gsave
+201.855 145.629 246.315 195.867 clipbox
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 -2 m
+0.530406 -2 1.03916 -1.789267 1.414214 -1.414214 c
+1.789267 -1.03916 2 -0.530406 2 0 c
+2 0.530406 1.789267 1.03916 1.414214 1.414214 c
+1.03916 1.789267 0.530406 2 0 2 c
+-0.530406 2 -1.03916 1.789267 -1.414214 1.414214 c
+-1.789267 1.03916 -2 0.530406 -2 0 c
+-2 -0.530406 -1.789267 -1.03916 -1.414214 -1.414214 c
+-1.03916 -1.789267 -0.530406 -2 0 -2 c
+cl
+
+gsave
+0.122 0.467 0.706 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+255.49 236.021 o
+296.64 243.99 o
+351.037 255.669 o
+392.187 261.417 o
+438.995 263.992 o
+grestore
+1.200 setlinewidth
+[4.44 1.92] 0 setdash
+gsave
+201.855 145.629 246.315 195.867 clipbox
+255.490227 237.794083 m
+296.639988 245.880212 l
+351.037014 258.711052 l
+392.186775 265.770327 l
+438.994773 268.898221 l
+stroke
+grestore
+1.000 setlinewidth
+[] 0 setdash
+gsave
+201.855 145.629 246.315 195.867 clipbox
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 -2 m
+0.530406 -2 1.03916 -1.789267 1.414214 -1.414214 c
+1.789267 -1.03916 2 -0.530406 2 0 c
+2 0.530406 1.789267 1.03916 1.414214 1.414214 c
+1.03916 1.789267 0.530406 2 0 2 c
+-0.530406 2 -1.03916 1.789267 -1.414214 1.414214 c
+-1.789267 1.03916 -2 0.530406 -2 0 c
+-2 -0.530406 -1.789267 -1.03916 -1.414214 -1.414214 c
+-1.03916 -1.789267 -0.530406 -2 0 -2 c
+cl
+
+gsave
+0.122 0.467 0.706 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+255.49 237.794 o
+296.64 245.88 o
+351.037 258.711 o
+392.187 265.77 o
+438.995 268.898 o
+grestore
+1.200 setlinewidth
+2 setlinecap
+0.839 0.153 0.157 setrgbcolor
+gsave
+201.855 145.629 246.315 195.867 clipbox
+255.490227 241.540862 m
+296.639988 247.678548 l
+351.037014 256.207383 l
+392.186775 263.567588 l
+438.994773 270.89417 l
+stroke
+grestore
+1.000 setlinewidth
+0 setlinejoin
+0 setlinecap
+gsave
+201.855 145.629 246.315 195.867 clipbox
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+0 setlinejoin
+
+0 setlinecap
+
+-2 -2 m
+2 -2 l
+2 2 l
+-2 2 l
+cl
+
+gsave
+0.839 0.153 0.157 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+255.49 241.541 o
+296.64 247.679 o
+351.037 256.207 o
+392.187 263.568 o
+438.995 270.894 o
+grestore
+1.200 setlinewidth
+1 setlinejoin
+[4.44 1.92] 0 setdash
+gsave
+201.855 145.629 246.315 195.867 clipbox
+255.490227 243.51045 m
+296.639988 250.488814 l
+351.037014 260.05018 l
+392.186775 268.505198 l
+438.994773 277.297301 l
+stroke
+grestore
+1.000 setlinewidth
+0 setlinejoin
+[] 0 setdash
+gsave
+201.855 145.629 246.315 195.867 clipbox
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+0 setlinejoin
+
+0 setlinecap
+
+-2 -2 m
+2 -2 l
+2 2 l
+-2 2 l
+cl
+
+gsave
+0.839 0.153 0.157 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+255.49 243.51 o
+296.64 250.489 o
+351.037 260.05 o
+392.187 268.505 o
+438.995 277.297 o
+grestore
+1.200 setlinewidth
+1 setlinejoin
+2 setlinecap
+0.173 0.627 0.173 setrgbcolor
+gsave
+201.855 145.629 246.315 195.867 clipbox
+255.490227 262.159583 m
+296.639988 278.513845 l
+351.037014 294.426256 l
+392.186775 303.379228 l
+438.994773 305.037801 l
+stroke
+grestore
+1.000 setlinewidth
+0 setlinejoin
+0 setlinecap
+gsave
+201.855 145.629 246.315 195.867 clipbox
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+0 setlinejoin
+
+0 setlinecap
+
+0 2 m
+-2 -2 l
+2 -2 l
+cl
+
+gsave
+0.173 0.627 0.173 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+255.49 262.16 o
+296.64 278.514 o
+351.037 294.426 o
+392.187 303.379 o
+438.995 305.038 o
+grestore
+1.200 setlinewidth
+1 setlinejoin
+[4.44 1.92] 0 setdash
+gsave
+201.855 145.629 246.315 195.867 clipbox
+255.490227 262.093098 m
+296.639988 278.452423 l
+351.037014 294.252891 l
+392.186775 303.036716 l
+438.994773 304.415871 l
+stroke
+grestore
+1.000 setlinewidth
+0 setlinejoin
+[] 0 setdash
+gsave
+201.855 145.629 246.315 195.867 clipbox
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+0 setlinejoin
+
+0 setlinecap
+
+0 2 m
+-2 -2 l
+2 -2 l
+cl
+
+gsave
+0.173 0.627 0.173 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+255.49 262.093 o
+296.64 278.452 o
+351.037 294.253 o
+392.187 303.037 o
+438.995 304.416 o
+grestore
+0.800 setlinewidth
+2 setlinecap
+0.000 setgray
+gsave
+246.315 195.8675 m
+246.315 341.496875 l
+stroke
+grestore
+gsave
+448.17 195.8675 m
+448.17 341.496875 l
+stroke
+grestore
+gsave
+246.315 195.8675 m
+448.17 195.8675 l
+stroke
+grestore
+gsave
+246.315 341.496875 m
+448.17 341.496875 l
+stroke
+grestore
+gsave
+281.743 347.497 translate
+0 rotate
+/DejaVuSerif 8.0 selectfont
+0 0.921875 moveto
+/V glyphshow
+5.77734 0.921875 moveto
+/i glyphshow
+8.33594 0.921875 moveto
+/b glyphshow
+13.457 0.921875 moveto
+/r glyphshow
+17.2812 0.921875 moveto
+/a glyphshow
+22.0508 0.921875 moveto
+/t glyphshow
+25.2656 0.921875 moveto
+/i glyphshow
+27.8242 0.921875 moveto
+/o glyphshow
+32.6406 0.921875 moveto
+/n glyphshow
+37.793 0.921875 moveto
+/space glyphshow
+/Cmsy10 8.0 selectfont
+41.7406 0.921875 moveto
+/arrowright glyphshow
+/DejaVuSerif 8.0 selectfont
+51.1453 0.921875 moveto
+/space glyphshow
+53.6883 0.921875 moveto
+/T glyphshow
+59.0242 0.921875 moveto
+/r glyphshow
+62.8484 0.921875 moveto
+/a glyphshow
+67.618 0.921875 moveto
+/n glyphshow
+72.7703 0.921875 moveto
+/s glyphshow
+76.8758 0.921875 moveto
+/l glyphshow
+79.4344 0.921875 moveto
+/a glyphshow
+84.2039 0.921875 moveto
+/t glyphshow
+87.4188 0.921875 moveto
+/i glyphshow
+89.9773 0.921875 moveto
+/o glyphshow
+94.7938 0.921875 moveto
+/n glyphshow
+99.9461 0.921875 moveto
+/a glyphshow
+104.716 0.921875 moveto
+/l glyphshow
+107.274 0.921875 moveto
+/space glyphshow
+109.817 0.921875 moveto
+/e glyphshow
+114.552 0.921875 moveto
+/r glyphshow
+118.376 0.921875 moveto
+/r glyphshow
+122.2 0.921875 moveto
+/o glyphshow
+127.016 0.921875 moveto
+/r glyphshow
+grestore
+gsave
+33.66 26.238125 m
+235.515 26.238125 l
+235.515 171.8675 l
+33.66 171.8675 l
+cl
+1.000 setgray
+fill
+grestore
+0.600 setlinewidth
+1 setlinejoin
+0.600 setgray
+gsave
+201.855 145.629 33.66 26.238 clipbox
+33.66 32.857642 m
+235.515 32.857642 l
+stroke
+grestore
+0.400 setlinewidth
+0.850 setgray
+gsave
+201.855 145.629 33.66 26.238 clipbox
+42.835227 26.238125 m
+42.835227 171.8675 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 3.5 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+42.8352 26.2381 o
+grestore
+/DejaVuSerif 7.000 selectfont
+gsave
+
+40.6087 17.4256 translate
+0 rotate
+0 0 m /one glyphshow
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 33.66 26.238 clipbox
+83.984988 26.238125 m
+83.984988 171.8675 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 3.5 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+83.985 26.2381 o
+grestore
+/DejaVuSerif 7.000 selectfont
+gsave
+
+81.7584 17.4256 translate
+0 rotate
+0 0 m /two glyphshow
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 33.66 26.238 clipbox
+138.382014 26.238125 m
+138.382014 171.8675 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 3.5 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+138.382 26.2381 o
+grestore
+/DejaVuSerif 7.000 selectfont
+gsave
+
+136.155 17.4256 translate
+0 rotate
+0 0 m /five glyphshow
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 33.66 26.238 clipbox
+179.531775 26.238125 m
+179.531775 171.8675 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 3.5 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+179.532 26.2381 o
+grestore
+/DejaVuSerif 7.000 selectfont
+gsave
+
+175.079 17.4256 translate
+0 rotate
+0 0 m /one glyphshow
+4.45361 0 m /zero glyphshow
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 33.66 26.238 clipbox
+226.339773 26.238125 m
+226.339773 171.8675 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 3.5 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+226.34 26.2381 o
+grestore
+/DejaVuSerif 7.000 selectfont
+gsave
+
+221.887 17.4256 translate
+0 rotate
+0 0 m /two glyphshow
+4.45361 0 m /two glyphshow
+grestore
+0.600 setlinewidth
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+36.5803 26.2381 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+108.056 26.2381 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+125.135 26.2381 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+149.206 26.2381 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+158.357 26.2381 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+166.285 26.2381 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+173.277 26.2381 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+220.682 26.2381 o
+grestore
+/DejaVuSerif 10.000 selectfont
+gsave
+
+39.2906 4.37875 translate
+0 rotate
+0 0 m /W glyphshow
+10.1533 0 m /i glyphshow
+13.3516 0 m /n glyphshow
+19.792 0 m /d glyphshow
+26.1934 0 m /o glyphshow
+32.2139 0 m /w glyphshow
+40.7734 0 m /space glyphshow
+43.9521 0 m /l glyphshow
+47.1504 0 m /e glyphshow
+53.0684 0 m /n glyphshow
+59.5088 0 m /g glyphshow
+65.9102 0 m /t glyphshow
+69.9287 0 m /h glyphshow
+76.3691 0 m /space glyphshow
+79.5479 0 m /parenleft glyphshow
+83.4492 0 m /s glyphshow
+88.5811 0 m /w glyphshow
+97.1406 0 m /e glyphshow
+103.059 0 m /e glyphshow
+108.977 0 m /p glyphshow
+115.378 0 m /s glyphshow
+120.51 0 m /comma glyphshow
+123.688 0 m /space glyphshow
+126.867 0 m /asciitilde glyphshow
+135.246 0 m /zero glyphshow
+141.608 0 m /period glyphshow
+144.787 0 m /one glyphshow
+151.149 0 m /space glyphshow
+154.328 0 m /s glyphshow
+159.46 0 m /space glyphshow
+162.639 0 m /e glyphshow
+168.557 0 m /a glyphshow
+174.519 0 m /c glyphshow
+180.119 0 m /h glyphshow
+186.56 0 m /parenright glyphshow
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 33.66 26.238 clipbox
+33.66 32.857642 m
+235.515 32.857642 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+33.66 32.8576 o
+grestore
+/DejaVuSerif 9.000 selectfont
+gsave
+
+15.8319 29.4358 translate
+0 rotate
+0 0 m /zero glyphshow
+5.72607 0 m /period glyphshow
+8.58691 0 m /zero glyphshow
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 33.66 26.238 clipbox
+33.66 52.234342 m
+235.515 52.234342 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+33.66 52.2343 o
+grestore
+/DejaVuSerif 9.000 selectfont
+gsave
+
+15.8319 48.8125 translate
+0 rotate
+0 0 m /zero glyphshow
+5.72607 0 m /period glyphshow
+8.58691 0 m /one glyphshow
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 33.66 26.238 clipbox
+33.66 71.611042 m
+235.515 71.611042 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+33.66 71.611 o
+grestore
+/DejaVuSerif 9.000 selectfont
+gsave
+
+15.8319 68.1892 translate
+0 rotate
+0 0 m /zero glyphshow
+5.72607 0 m /period glyphshow
+8.58691 0 m /two glyphshow
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 33.66 26.238 clipbox
+33.66 90.987742 m
+235.515 90.987742 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+33.66 90.9877 o
+grestore
+/DejaVuSerif 9.000 selectfont
+gsave
+
+15.8319 87.5659 translate
+0 rotate
+0 0 m /zero glyphshow
+5.72607 0 m /period glyphshow
+8.58691 0 m /three glyphshow
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 33.66 26.238 clipbox
+33.66 110.364441 m
+235.515 110.364441 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+33.66 110.364 o
+grestore
+/DejaVuSerif 9.000 selectfont
+gsave
+
+15.8319 106.943 translate
+0 rotate
+0 0 m /zero glyphshow
+5.72607 0 m /period glyphshow
+8.58691 0 m /four glyphshow
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 33.66 26.238 clipbox
+33.66 129.741141 m
+235.515 129.741141 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+33.66 129.741 o
+grestore
+/DejaVuSerif 9.000 selectfont
+gsave
+
+15.8319 126.319 translate
+0 rotate
+0 0 m /zero glyphshow
+5.72607 0 m /period glyphshow
+8.58691 0 m /five glyphshow
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 33.66 26.238 clipbox
+33.66 149.117841 m
+235.515 149.117841 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+33.66 149.118 o
+grestore
+/DejaVuSerif 9.000 selectfont
+gsave
+
+15.8319 145.696 translate
+0 rotate
+0 0 m /zero glyphshow
+5.72607 0 m /period glyphshow
+8.58691 0 m /six glyphshow
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 33.66 26.238 clipbox
+33.66 168.494541 m
+235.515 168.494541 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+33.66 168.495 o
+grestore
+/DejaVuSerif 9.000 selectfont
+gsave
+
+15.8319 165.073 translate
+0 rotate
+0 0 m /zero glyphshow
+5.72607 0 m /period glyphshow
+8.58691 0 m /seven glyphshow
+grestore
+/DejaVuSerif 10.000 selectfont
+gsave
+
+9.75375 74.8184 translate
+90 rotate
+0 0 m /P glyphshow
+6.22852 0 m /e glyphshow
+12.1465 0 m /a glyphshow
+18.1084 0 m /r glyphshow
+22.8887 0 m /s glyphshow
+28.0205 0 m /o glyphshow
+34.041 0 m /n glyphshow
+40.4814 0 m /space glyphshow
+43.6602 0 m /r glyphshow
+grestore
+1.200 setlinewidth
+2 setlinecap
+0.122 0.467 0.706 setrgbcolor
+gsave
+201.855 145.629 33.66 26.238 clipbox
+42.835227 120.500831 m
+83.984988 128.698805 l
+138.382014 136.065474 l
+179.531775 146.744229 l
+226.339773 154.116653 l
+stroke
+grestore
+1.000 setlinewidth
+0 setlinecap
+gsave
+201.855 145.629 33.66 26.238 clipbox
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 -2 m
+0.530406 -2 1.03916 -1.789267 1.414214 -1.414214 c
+1.789267 -1.03916 2 -0.530406 2 0 c
+2 0.530406 1.789267 1.03916 1.414214 1.414214 c
+1.03916 1.789267 0.530406 2 0 2 c
+-0.530406 2 -1.03916 1.789267 -1.414214 1.414214 c
+-1.789267 1.03916 -2 0.530406 -2 0 c
+-2 -0.530406 -1.789267 -1.03916 -1.414214 -1.414214 c
+-1.03916 -1.789267 -0.530406 -2 0 -2 c
+cl
+
+gsave
+0.122 0.467 0.706 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+42.8352 120.501 o
+83.985 128.699 o
+138.382 136.065 o
+179.532 146.744 o
+226.34 154.117 o
+grestore
+1.200 setlinewidth
+[4.44 1.92] 0 setdash
+gsave
+201.855 145.629 33.66 26.238 clipbox
+42.835227 120.45791 m
+83.984988 128.632773 l
+138.382014 135.972495 l
+179.531775 146.684308 l
+226.339773 154.276374 l
+stroke
+grestore
+1.000 setlinewidth
+[] 0 setdash
+gsave
+201.855 145.629 33.66 26.238 clipbox
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 -2 m
+0.530406 -2 1.03916 -1.789267 1.414214 -1.414214 c
+1.789267 -1.03916 2 -0.530406 2 0 c
+2 0.530406 1.789267 1.03916 1.414214 1.414214 c
+1.03916 1.789267 0.530406 2 0 2 c
+-0.530406 2 -1.03916 1.789267 -1.414214 1.414214 c
+-1.789267 1.03916 -2 0.530406 -2 0 c
+-2 -0.530406 -1.789267 -1.03916 -1.414214 -1.414214 c
+-1.03916 -1.789267 -0.530406 -2 0 -2 c
+cl
+
+gsave
+0.122 0.467 0.706 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+42.8352 120.458 o
+83.985 128.633 o
+138.382 135.972 o
+179.532 146.684 o
+226.34 154.276 o
+grestore
+1.200 setlinewidth
+2 setlinecap
+0.839 0.153 0.157 setrgbcolor
+gsave
+201.855 145.629 33.66 26.238 clipbox
+42.835227 114.32804 m
+83.984988 118.7298 l
+138.382014 125.094741 l
+179.531775 131.520217 l
+226.339773 137.66357 l
+stroke
+grestore
+1.000 setlinewidth
+0 setlinejoin
+0 setlinecap
+gsave
+201.855 145.629 33.66 26.238 clipbox
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+0 setlinejoin
+
+0 setlinecap
+
+-2 -2 m
+2 -2 l
+2 2 l
+-2 2 l
+cl
+
+gsave
+0.839 0.153 0.157 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+42.8352 114.328 o
+83.985 118.73 o
+138.382 125.095 o
+179.532 131.52 o
+226.34 137.664 o
+grestore
+1.200 setlinewidth
+1 setlinejoin
+[4.44 1.92] 0 setdash
+gsave
+201.855 145.629 33.66 26.238 clipbox
+42.835227 112.450694 m
+83.984988 116.57919 l
+138.382014 123.152678 l
+179.531775 130.182942 l
+226.339773 137.555206 l
+stroke
+grestore
+1.000 setlinewidth
+0 setlinejoin
+[] 0 setdash
+gsave
+201.855 145.629 33.66 26.238 clipbox
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+0 setlinejoin
+
+0 setlinecap
+
+-2 -2 m
+2 -2 l
+2 2 l
+-2 2 l
+cl
+
+gsave
+0.839 0.153 0.157 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+42.8352 112.451 o
+83.985 116.579 o
+138.382 123.153 o
+179.532 130.183 o
+226.34 137.555 o
+grestore
+1.200 setlinewidth
+1 setlinejoin
+2 setlinecap
+0.173 0.627 0.173 setrgbcolor
+gsave
+201.855 145.629 33.66 26.238 clipbox
+42.835227 141.07062 m
+83.984988 148.221796 l
+138.382014 155.16795 l
+179.531775 162.93167 l
+226.339773 165.218521 l
+stroke
+grestore
+1.000 setlinewidth
+0 setlinejoin
+0 setlinecap
+gsave
+201.855 145.629 33.66 26.238 clipbox
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+0 setlinejoin
+
+0 setlinecap
+
+0 2 m
+-2 -2 l
+2 -2 l
+cl
+
+gsave
+0.173 0.627 0.173 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+42.8352 141.071 o
+83.985 148.222 o
+138.382 155.168 o
+179.532 162.932 o
+226.34 165.219 o
+grestore
+1.200 setlinewidth
+1 setlinejoin
+[4.44 1.92] 0 setdash
+gsave
+201.855 145.629 33.66 26.238 clipbox
+42.835227 141.543231 m
+83.984988 148.724539 l
+138.382014 155.959945 l
+179.531775 163.228596 l
+226.339773 165.247983 l
+stroke
+grestore
+1.000 setlinewidth
+0 setlinejoin
+[] 0 setdash
+gsave
+201.855 145.629 33.66 26.238 clipbox
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+0 setlinejoin
+
+0 setlinecap
+
+0 2 m
+-2 -2 l
+2 -2 l
+cl
+
+gsave
+0.173 0.627 0.173 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+42.8352 141.543 o
+83.985 148.725 o
+138.382 155.96 o
+179.532 163.229 o
+226.34 165.248 o
+grestore
+0.800 setlinewidth
+2 setlinecap
+0.000 setgray
+gsave
+33.66 26.238125 m
+33.66 171.8675 l
+stroke
+grestore
+gsave
+235.515 26.238125 m
+235.515 171.8675 l
+stroke
+grestore
+gsave
+33.66 26.238125 m
+235.515 26.238125 l
+stroke
+grestore
+gsave
+33.66 171.8675 m
+235.515 171.8675 l
+stroke
+grestore
+gsave
+57.5875 177.867 translate
+0 rotate
+/DejaVuSerif 8.0 selectfont
+0 0.921875 moveto
+/A glyphshow
+5.77734 0.921875 moveto
+/t glyphshow
+8.99219 0.921875 moveto
+/t glyphshow
+12.207 0.921875 moveto
+/i glyphshow
+14.7656 0.921875 moveto
+/t glyphshow
+17.9805 0.921875 moveto
+/u glyphshow
+23.1328 0.921875 moveto
+/d glyphshow
+28.2539 0.921875 moveto
+/e glyphshow
+32.9883 0.921875 moveto
+/space glyphshow
+35.5312 0.921875 moveto
+/a glyphshow
+40.3008 0.921875 moveto
+/g glyphshow
+45.4219 0.921875 moveto
+/i glyphshow
+47.9805 0.921875 moveto
+/t glyphshow
+51.1953 0.921875 moveto
+/a glyphshow
+55.9648 0.921875 moveto
+/t glyphshow
+59.1797 0.921875 moveto
+/i glyphshow
+61.7383 0.921875 moveto
+/o glyphshow
+66.5547 0.921875 moveto
+/n glyphshow
+71.707 0.921875 moveto
+/space glyphshow
+/Cmsy10 8.0 selectfont
+75.6547 0.921875 moveto
+/arrowright glyphshow
+/DejaVuSerif 8.0 selectfont
+85.0594 0.921875 moveto
+/space glyphshow
+87.6023 0.921875 moveto
+/R glyphshow
+93.6258 0.921875 moveto
+/o glyphshow
+98.4422 0.921875 moveto
+/t glyphshow
+101.657 0.921875 moveto
+/a glyphshow
+106.427 0.921875 moveto
+/t glyphshow
+109.641 0.921875 moveto
+/i glyphshow
+112.2 0.921875 moveto
+/o glyphshow
+117.016 0.921875 moveto
+/n glyphshow
+122.169 0.921875 moveto
+/a glyphshow
+126.938 0.921875 moveto
+/l glyphshow
+129.497 0.921875 moveto
+/space glyphshow
+132.04 0.921875 moveto
+/e glyphshow
+136.774 0.921875 moveto
+/r glyphshow
+140.598 0.921875 moveto
+/r glyphshow
+144.423 0.921875 moveto
+/o glyphshow
+149.239 0.921875 moveto
+/r glyphshow
+grestore
+gsave
+246.315 26.238125 m
+448.17 26.238125 l
+448.17 171.8675 l
+246.315 171.8675 l
+cl
+1.000 setgray
+fill
+grestore
+0.600 setlinewidth
+1 setlinejoin
+0.600 setgray
+gsave
+201.855 145.629 246.315 26.238 clipbox
+246.315 32.857642 m
+448.17 32.857642 l
+stroke
+grestore
+0.400 setlinewidth
+0.850 setgray
+gsave
+201.855 145.629 246.315 26.238 clipbox
+255.490227 26.238125 m
+255.490227 171.8675 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 3.5 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+255.49 26.2381 o
+grestore
+/DejaVuSerif 7.000 selectfont
+gsave
+
+253.264 17.4256 translate
+0 rotate
+0 0 m /one glyphshow
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 246.315 26.238 clipbox
+296.639988 26.238125 m
+296.639988 171.8675 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 3.5 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+296.64 26.2381 o
+grestore
+/DejaVuSerif 7.000 selectfont
+gsave
+
+294.413 17.4256 translate
+0 rotate
+0 0 m /two glyphshow
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 246.315 26.238 clipbox
+351.037014 26.238125 m
+351.037014 171.8675 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 3.5 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+351.037 26.2381 o
+grestore
+/DejaVuSerif 7.000 selectfont
+gsave
+
+348.81 17.4256 translate
+0 rotate
+0 0 m /five glyphshow
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 246.315 26.238 clipbox
+392.186775 26.238125 m
+392.186775 171.8675 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 3.5 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+392.187 26.2381 o
+grestore
+/DejaVuSerif 7.000 selectfont
+gsave
+
+387.734 17.4256 translate
+0 rotate
+0 0 m /one glyphshow
+4.45361 0 m /zero glyphshow
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 246.315 26.238 clipbox
+438.994773 26.238125 m
+438.994773 171.8675 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 3.5 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+438.995 26.2381 o
+grestore
+/DejaVuSerif 7.000 selectfont
+gsave
+
+434.542 17.4256 translate
+0 rotate
+0 0 m /two glyphshow
+4.45361 0 m /two glyphshow
+grestore
+0.600 setlinewidth
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+249.235 26.2381 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+320.711 26.2381 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+337.79 26.2381 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+361.861 26.2381 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+371.012 26.2381 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+378.94 26.2381 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+385.932 26.2381 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+0 2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+433.337 26.2381 o
+grestore
+/DejaVuSerif 10.000 selectfont
+gsave
+
+251.946 4.37875 translate
+0 rotate
+0 0 m /W glyphshow
+10.1533 0 m /i glyphshow
+13.3516 0 m /n glyphshow
+19.792 0 m /d glyphshow
+26.1934 0 m /o glyphshow
+32.2139 0 m /w glyphshow
+40.7734 0 m /space glyphshow
+43.9521 0 m /l glyphshow
+47.1504 0 m /e glyphshow
+53.0684 0 m /n glyphshow
+59.5088 0 m /g glyphshow
+65.9102 0 m /t glyphshow
+69.9287 0 m /h glyphshow
+76.3691 0 m /space glyphshow
+79.5479 0 m /parenleft glyphshow
+83.4492 0 m /s glyphshow
+88.5811 0 m /w glyphshow
+97.1406 0 m /e glyphshow
+103.059 0 m /e glyphshow
+108.977 0 m /p glyphshow
+115.378 0 m /s glyphshow
+120.51 0 m /comma glyphshow
+123.688 0 m /space glyphshow
+126.867 0 m /asciitilde glyphshow
+135.246 0 m /zero glyphshow
+141.608 0 m /period glyphshow
+144.787 0 m /one glyphshow
+151.149 0 m /space glyphshow
+154.328 0 m /s glyphshow
+159.46 0 m /space glyphshow
+162.639 0 m /e glyphshow
+168.557 0 m /a glyphshow
+174.519 0 m /c glyphshow
+180.119 0 m /h glyphshow
+186.56 0 m /parenright glyphshow
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 246.315 26.238 clipbox
+246.315 32.857642 m
+448.17 32.857642 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+246.315 32.8576 o
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 246.315 26.238 clipbox
+246.315 52.234342 m
+448.17 52.234342 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+246.315 52.2343 o
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 246.315 26.238 clipbox
+246.315 71.611042 m
+448.17 71.611042 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+246.315 71.611 o
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 246.315 26.238 clipbox
+246.315 90.987742 m
+448.17 90.987742 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+246.315 90.9877 o
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 246.315 26.238 clipbox
+246.315 110.364441 m
+448.17 110.364441 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+246.315 110.364 o
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 246.315 26.238 clipbox
+246.315 129.741141 m
+448.17 129.741141 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+246.315 129.741 o
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 246.315 26.238 clipbox
+246.315 149.117841 m
+448.17 149.117841 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+246.315 149.118 o
+grestore
+0.400 setlinewidth
+2 setlinecap
+0.850 setgray
+gsave
+201.855 145.629 246.315 26.238 clipbox
+246.315 168.494541 m
+448.17 168.494541 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinecap
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 0 m
+3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+246.315 168.495 o
+grestore
+1.200 setlinewidth
+2 setlinecap
+0.122 0.467 0.706 setrgbcolor
+gsave
+201.855 145.629 246.315 26.238 clipbox
+255.490227 114.689568 m
+296.639988 122.701768 l
+351.037014 132.329568 l
+392.186775 143.170974 l
+438.994773 150.419001 l
+stroke
+grestore
+1.000 setlinewidth
+0 setlinecap
+gsave
+201.855 145.629 246.315 26.238 clipbox
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 -2 m
+0.530406 -2 1.03916 -1.789267 1.414214 -1.414214 c
+1.789267 -1.03916 2 -0.530406 2 0 c
+2 0.530406 1.789267 1.03916 1.414214 1.414214 c
+1.03916 1.789267 0.530406 2 0 2 c
+-0.530406 2 -1.03916 1.789267 -1.414214 1.414214 c
+-1.789267 1.03916 -2 0.530406 -2 0 c
+-2 -0.530406 -1.789267 -1.03916 -1.414214 -1.414214 c
+-1.03916 -1.789267 -0.530406 -2 0 -2 c
+cl
+
+gsave
+0.122 0.467 0.706 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+255.49 114.69 o
+296.64 122.702 o
+351.037 132.33 o
+392.187 143.171 o
+438.995 150.419 o
+grestore
+1.200 setlinewidth
+[4.44 1.92] 0 setdash
+gsave
+201.855 145.629 246.315 26.238 clipbox
+255.490227 114.096815 m
+296.639988 122.167744 l
+351.037014 132.220525 l
+392.186775 143.353808 l
+438.994773 151.881867 l
+stroke
+grestore
+1.000 setlinewidth
+[] 0 setdash
+gsave
+201.855 145.629 246.315 26.238 clipbox
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+1 setlinejoin
+
+0 setlinecap
+
+0 -2 m
+0.530406 -2 1.03916 -1.789267 1.414214 -1.414214 c
+1.789267 -1.03916 2 -0.530406 2 0 c
+2 0.530406 1.789267 1.03916 1.414214 1.414214 c
+1.03916 1.789267 0.530406 2 0 2 c
+-0.530406 2 -1.03916 1.789267 -1.414214 1.414214 c
+-1.789267 1.03916 -2 0.530406 -2 0 c
+-2 -0.530406 -1.789267 -1.03916 -1.414214 -1.414214 c
+-1.03916 -1.789267 -0.530406 -2 0 -2 c
+cl
+
+gsave
+0.122 0.467 0.706 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+255.49 114.097 o
+296.64 122.168 o
+351.037 132.221 o
+392.187 143.354 o
+438.995 151.882 o
+grestore
+1.200 setlinewidth
+2 setlinecap
+0.839 0.153 0.157 setrgbcolor
+gsave
+201.855 145.629 246.315 26.238 clipbox
+255.490227 119.070116 m
+296.639988 123.91319 l
+351.037014 128.061092 l
+392.186775 132.491674 l
+438.994773 138.687643 l
+stroke
+grestore
+1.000 setlinewidth
+0 setlinejoin
+0 setlinecap
+gsave
+201.855 145.629 246.315 26.238 clipbox
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+0 setlinejoin
+
+0 setlinecap
+
+-2 -2 m
+2 -2 l
+2 2 l
+-2 2 l
+cl
+
+gsave
+0.839 0.153 0.157 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+255.49 119.07 o
+296.64 123.913 o
+351.037 128.061 o
+392.187 132.492 o
+438.995 138.688 o
+grestore
+1.200 setlinewidth
+1 setlinejoin
+[4.44 1.92] 0 setdash
+gsave
+201.855 145.629 246.315 26.238 clipbox
+255.490227 116.020388 m
+296.639988 120.545993 l
+351.037014 125.130158 l
+392.186775 130.833991 l
+438.994773 139.887275 l
+stroke
+grestore
+1.000 setlinewidth
+0 setlinejoin
+[] 0 setdash
+gsave
+201.855 145.629 246.315 26.238 clipbox
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+0 setlinejoin
+
+0 setlinecap
+
+-2 -2 m
+2 -2 l
+2 2 l
+-2 2 l
+cl
+
+gsave
+0.839 0.153 0.157 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+255.49 116.02 o
+296.64 120.546 o
+351.037 125.13 o
+392.187 130.834 o
+438.995 139.887 o
+grestore
+1.200 setlinewidth
+1 setlinejoin
+2 setlinecap
+0.173 0.627 0.173 setrgbcolor
+gsave
+201.855 145.629 246.315 26.238 clipbox
+255.490227 136.05493 m
+296.639988 146.211829 l
+351.037014 154.691785 l
+392.186775 162.508518 l
+438.994773 164.238863 l
+stroke
+grestore
+1.000 setlinewidth
+0 setlinejoin
+0 setlinecap
+gsave
+201.855 145.629 246.315 26.238 clipbox
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+0 setlinejoin
+
+0 setlinecap
+
+0 2 m
+-2 -2 l
+2 -2 l
+cl
+
+gsave
+0.173 0.627 0.173 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+255.49 136.055 o
+296.64 146.212 o
+351.037 154.692 o
+392.187 162.509 o
+438.995 164.239 o
+grestore
+1.200 setlinewidth
+1 setlinejoin
+[4.44 1.92] 0 setdash
+gsave
+201.855 145.629 246.315 26.238 clipbox
+255.490227 135.967602 m
+296.639988 146.117378 l
+351.037014 154.681031 l
+392.186775 162.491955 l
+438.994773 165.114833 l
+stroke
+grestore
+1.000 setlinewidth
+0 setlinejoin
+[] 0 setdash
+gsave
+201.855 145.629 246.315 26.238 clipbox
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+0 setlinejoin
+
+0 setlinecap
+
+0 2 m
+-2 -2 l
+2 -2 l
+cl
+
+gsave
+0.173 0.627 0.173 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+255.49 135.968 o
+296.64 146.117 o
+351.037 154.681 o
+392.187 162.492 o
+438.995 165.115 o
+grestore
+0.800 setlinewidth
+2 setlinecap
+0.000 setgray
+gsave
+246.315 26.238125 m
+246.315 171.8675 l
+stroke
+grestore
+gsave
+448.17 26.238125 m
+448.17 171.8675 l
+stroke
+grestore
+gsave
+246.315 26.238125 m
+448.17 26.238125 l
+stroke
+grestore
+gsave
+246.315 171.8675 m
+448.17 171.8675 l
+stroke
+grestore
+gsave
+264.743 177.867 translate
+0 rotate
+/DejaVuSerif 8.0 selectfont
+0 0.921875 moveto
+/A glyphshow
+5.77734 0.921875 moveto
+/t glyphshow
+8.99219 0.921875 moveto
+/t glyphshow
+12.207 0.921875 moveto
+/i glyphshow
+14.7656 0.921875 moveto
+/t glyphshow
+17.9805 0.921875 moveto
+/u glyphshow
+23.1328 0.921875 moveto
+/d glyphshow
+28.2539 0.921875 moveto
+/e glyphshow
+32.9883 0.921875 moveto
+/space glyphshow
+35.5312 0.921875 moveto
+/a glyphshow
+40.3008 0.921875 moveto
+/g glyphshow
+45.4219 0.921875 moveto
+/i glyphshow
+47.9805 0.921875 moveto
+/t glyphshow
+51.1953 0.921875 moveto
+/a glyphshow
+55.9648 0.921875 moveto
+/t glyphshow
+59.1797 0.921875 moveto
+/i glyphshow
+61.7383 0.921875 moveto
+/o glyphshow
+66.5547 0.921875 moveto
+/n glyphshow
+71.707 0.921875 moveto
+/space glyphshow
+/Cmsy10 8.0 selectfont
+75.6547 0.921875 moveto
+/arrowright glyphshow
+/DejaVuSerif 8.0 selectfont
+85.0594 0.921875 moveto
+/space glyphshow
+87.6023 0.921875 moveto
+/T glyphshow
+92.9383 0.921875 moveto
+/r glyphshow
+96.7625 0.921875 moveto
+/a glyphshow
+101.532 0.921875 moveto
+/n glyphshow
+106.684 0.921875 moveto
+/s glyphshow
+110.79 0.921875 moveto
+/l glyphshow
+113.348 0.921875 moveto
+/a glyphshow
+118.118 0.921875 moveto
+/t glyphshow
+121.333 0.921875 moveto
+/i glyphshow
+123.891 0.921875 moveto
+/o glyphshow
+128.708 0.921875 moveto
+/n glyphshow
+133.86 0.921875 moveto
+/a glyphshow
+138.63 0.921875 moveto
+/l glyphshow
+141.188 0.921875 moveto
+/space glyphshow
+143.731 0.921875 moveto
+/e glyphshow
+148.466 0.921875 moveto
+/r glyphshow
+152.29 0.921875 moveto
+/r glyphshow
+156.114 0.921875 moveto
+/o glyphshow
+160.93 0.921875 moveto
+/r glyphshow
+grestore
+
+end
+showpage

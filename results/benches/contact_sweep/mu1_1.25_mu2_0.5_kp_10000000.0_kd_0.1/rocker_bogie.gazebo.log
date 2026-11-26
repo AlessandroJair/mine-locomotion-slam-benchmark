@@ -1,0 +1,129 @@
+xacro: in-order processing became default in ROS Melodic. You can drop the option.
+[INFO] [1795502032.525902, 0.000000]: imu_ahrs: complementary filter tau=1.00 s, gate |a|/g +-15%, bias from 200 still samples
+[INFO] [1795502032.406878, 0.000000]: Loading model XML from ros parameter rocker_bogie/robot_description
+[INFO] [1795502032.411535, 0.000000]: Waiting for service /gazebo/spawn_urdf_model
+[INFO] [1795502033.917449, 0.000000]: Calling service /gazebo/spawn_urdf_model
+[INFO] [1795502036.852504, 0.000500]: Spawn status: SpawnModel: Successfully spawned entity
+Loaded 'joint_state_controller'
+Loaded 'side_controller_left'
+Loaded 'side_controller_right'
+Loaded 'steer_controller_fl'
+Loaded 'steer_controller_fr'
+Loaded 'steer_controller_rl'
+Loaded 'steer_controller_rr'
+Started ['joint_state_controller'] successfully
+Started ['side_controller_left'] successfully
+Started ['side_controller_right'] successfully
+Started ['steer_controller_fl'] successfully
+Started ['steer_controller_fr'] successfully
+Started ['steer_controller_rl'] successfully
+Started ['steer_controller_rr'] successfully
+[INFO] [1795502043.545104, 2.161000]: imu_ahrs: gyro bias [-0.00625 +0.00150 +0.00913] rad/s from 200 samples; initial attitude roll=-2.33 pitch=-3.18 deg
+[INFO] [1795502132.586971, 46.634500]: imu_ahrs: 4663 samples, 31 without usable gravity (0.7%), bias=[-0.00625 +0.00150 +0.00913] rad/s
+[INFO] [1795502032.505228, 0.000000]: twist_to_wheels (Rocker-Bogie, 4-wheel counter-steer)
+[INFO] [1795502032.505785, 0.000000]:   wheelbase 0.7354  front track 0.2370  rear track 0.3664  max steer 1.100 rad
+[INFO] [1795502032.506281, 0.000000]:   wheel_radius = 0.1480 m
+[31mWARNING: disk usage in log directory [/home/alessandro/.ros/log] is over 1GB.
+It's recommended that you use the 'rosclean' command.[0m
+[31m[gazebo-2] escalating to SIGTERM[0m
+... logging to /home/alessandro/.ros/log/035a6086-e7d1-11f1-91fe-892d81a5197e/roslaunch-LAPTOP-EU6F9FQD-85807.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+]2;/home/alessandro/journal_comparison/src/rocker_bogie/launch/lcmine_rocker_bogie_world.launch
+[1mstarted roslaunch server http://LAPTOP-EU6F9FQD:43077/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /gazebo/enable_ros_network: True
+ * /imu_ahrs/accel_gate: 0.15
+ * /imu_ahrs/angular_velocity_stddev: 0.009
+ * /imu_ahrs/bias_samples: 200
+ * /imu_ahrs/linear_acceleration_stddev: 0.021
+ * /imu_ahrs/orientation_stddev: 0.02
+ * /imu_ahrs/tau: 1.0
+ * /rocker_bogie/gazebo_ros_control/pid_gains/rev_5/d: 5.0
+ * /rocker_bogie/gazebo_ros_control/pid_gains/rev_5/i: 0.0
+ * /rocker_bogie/gazebo_ros_control/pid_gains/rev_5/p: 500.0
+ * /rocker_bogie/gazebo_ros_control/pid_gains/rev_6/d: 5.0
+ * /rocker_bogie/gazebo_ros_control/pid_gains/rev_6/i: 0.0
+ * /rocker_bogie/gazebo_ros_control/pid_gains/rev_6/p: 500.0
+ * /rocker_bogie/gazebo_ros_control/pid_gains/rev_7/d: 5.0
+ * /rocker_bogie/gazebo_ros_control/pid_gains/rev_7/i: 0.0
+ * /rocker_bogie/gazebo_ros_control/pid_gains/rev_7/p: 500.0
+ * /rocker_bogie/gazebo_ros_control/pid_gains/rev_8/d: 5.0
+ * /rocker_bogie/gazebo_ros_control/pid_gains/rev_8/i: 0.0
+ * /rocker_bogie/gazebo_ros_control/pid_gains/rev_8/p: 500.0
+ * /rocker_bogie/joint_state_controller/publish_rate: 50
+ * /rocker_bogie/joint_state_controller/type: joint_state_contr...
+ * /rocker_bogie/robot_description: <?xml version="1....
+ * /rocker_bogie/robot_state_publisher/tf_prefix: rocker_bogie
+ * /rocker_bogie/side_controller_left/joints: ['rev_11', 'rev_1...
+ * /rocker_bogie/side_controller_left/pid/d: 0.0
+ * /rocker_bogie/side_controller_left/pid/i: 9.831
+ * /rocker_bogie/side_controller_left/pid/i_clamp: 20.0
+ * /rocker_bogie/side_controller_left/pid/p: 10.225
+ * /rocker_bogie/side_controller_left/type: side_drive_contro...
+ * /rocker_bogie/side_controller_right/joints: ['rev_12', 'rev_1...
+ * /rocker_bogie/side_controller_right/pid/d: 0.0
+ * /rocker_bogie/side_controller_right/pid/i: 9.831
+ * /rocker_bogie/side_controller_right/pid/i_clamp: 20.0
+ * /rocker_bogie/side_controller_right/pid/p: 10.225
+ * /rocker_bogie/side_controller_right/type: side_drive_contro...
+ * /rocker_bogie/steer_controller_fl/joint: rev_5
+ * /rocker_bogie/steer_controller_fl/type: position_controll...
+ * /rocker_bogie/steer_controller_fr/joint: rev_7
+ * /rocker_bogie/steer_controller_fr/type: position_controll...
+ * /rocker_bogie/steer_controller_rl/joint: rev_6
+ * /rocker_bogie/steer_controller_rl/type: position_controll...
+ * /rocker_bogie/steer_controller_rr/joint: rev_8
+ * /rocker_bogie/steer_controller_rr/type: position_controll...
+ * /rocker_bogie/twist_to_wheels/front_track: 0.237
+ * /rocker_bogie/twist_to_wheels/max_steer_angle: 1.1
+ * /rocker_bogie/twist_to_wheels/min_angular: 0.0
+ * /rocker_bogie/twist_to_wheels/rear_track: 0.3664
+ * /rocker_bogie/twist_to_wheels/steering: True
+ * /rocker_bogie/twist_to_wheels/track_width: 0.5325
+ * /rocker_bogie/twist_to_wheels/wheel_radius: 0.148
+ * /rocker_bogie/twist_to_wheels/wheelbase: 0.7354
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+ * /use_sim_time: True
+
+NODES
+  /
+    gazebo (gazebo_ros/gzserver)
+    imu_ahrs (robot_metrics/imu_ahrs.py)
+    spawn_rocker_bogie (gazebo_ros/spawn_model)
+  /rocker_bogie/
+    controller_starter (controller_manager/controller_manager)
+    robot_state_publisher (robot_state_publisher/robot_state_publisher)
+    twist_to_wheels (rocker_bogie/twist_to_wheels.py)
+
+auto-starting new master
+[1mprocess[master]: started with pid [85866][0m
+[1mROS_MASTER_URI=http://localhost:11311[0m
+]2;/home/alessandro/journal_comparison/src/rocker_bogie/launch/lcmine_rocker_bogie_world.launch http://localhost:11311
+[1msetting /run_id to 035a6086-e7d1-11f1-91fe-892d81a5197e[0m
+[1mprocess[rosout-1]: started with pid [85893][0m
+started core service [/rosout]
+[1mprocess[gazebo-2]: started with pid [85901][0m
+[1mprocess[spawn_rocker_bogie-3]: started with pid [85905][0m
+[1mprocess[rocker_bogie/controller_starter-4]: started with pid [85907][0m
+[1mprocess[rocker_bogie/twist_to_wheels-5]: started with pid [85908][0m
+[1mprocess[rocker_bogie/robot_state_publisher-6]: started with pid [85909][0m
+[1mprocess[imu_ahrs-7]: started with pid [85910][0m
+[1m[spawn_rocker_bogie-3] process has finished cleanly
+log file: /home/alessandro/.ros/log/035a6086-e7d1-11f1-91fe-892d81a5197e/spawn_rocker_bogie-3*.log[0m
+[1m[rocker_bogie/controller_starter-4] process has finished cleanly
+log file: /home/alessandro/.ros/log/035a6086-e7d1-11f1-91fe-892d81a5197e/rocker_bogie-controller_starter-4*.log[0m
+[imu_ahrs-7] killing on exit
+[rocker_bogie/robot_state_publisher-6] killing on exit
+[rocker_bogie/twist_to_wheels-5] killing on exit
+[gazebo-2] killing on exit
+[rosout-1] killing on exit
+[master] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

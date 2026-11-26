@@ -1,0 +1,360 @@
+================================================================================================
+CHASSIS STABILITY vs INSTANTANEOUS SLAM ERROR
+================================================================================================
+Pearson r between windowed chassis agitation and windowed
+SLAM error, with a 95% percentile-bootstrap CI (2000 resamples,
+moving blocks of 5 s: consecutive windows are not independent).
+
+Predictors, per sweep:
+  pitch_std / roll_std / agitation  std of attitude [rad]
+  vibration_rms                     RMS |gt_a| [m/s^2], la proper acceleration
+                                    ground truth, NOT the IMU: ver metrics_io
+
+Responses, over the same window:
+  ate_mean    mean instantaneous ATE [m].  ACCUMULATED error, so
+              it carries the whole run up to that window; it
+              correlates with WHERE on the route the window is
+              as much as with what happened during it.
+  ate_growth  ATE gained across the window [m].  This is the one
+              that asks whether agitation DURING this window cost
+              accuracy, and the one to quote.
+  sweep_rot / sweep_trans   error of the relative motion between
+              two consecutive odometry estimates, i.e. of THIS
+              sweep, against ground truth delayed by the estimated
+              latency [deg, m].  Same interval as the predictor.
+
+A CI that spans 0 means this run cannot distinguish the effect
+from none.  Read the sign only when it does not.
+
+r|vel is the PARTIAL correlation with the windowed speed
+discounted from both sides, r(predictor, response | speed).
+It exists because agitation and per-metre error share an
+obvious common cause: driving faster shakes the chassis AND
+leaves fewer sweeps per metre, so a raw r can be the speed
+looking at itself.  r|vel close to r means speed was not the
+explanation; r|vel collapsing towards 0 means it was.
+
+Robot                 run    predictor     response           r              95% CI    r|vel    wins
+----------------------------------------------------------------------------------------------------
+Differential          run01  pitch_std     ate_mean      -0.066    [-0.127, -0.005]   -0.044    6262
+                             pitch_std     ate_growth     0.071      [0.007, 0.118]    0.072        
+                             pitch_std     sweep_rot      0.569      [0.467, 0.634]    0.571        
+                             pitch_std     sweep_trans    0.506      [0.391, 0.601]    0.510        
+                             roll_std      ate_mean      -0.062     [-0.124, 0.005]   -0.048        
+                             roll_std      ate_growth     0.017     [-0.060, 0.073]    0.018        
+                             roll_std      sweep_rot      0.476      [0.331, 0.556]    0.477        
+                             roll_std      sweep_trans    0.374      [0.278, 0.440]    0.376        
+                             agitation     ate_mean      -0.073    [-0.138, -0.006]   -0.051        
+                             agitation     ate_growth     0.060     [-0.010, 0.108]    0.061        
+                             agitation     sweep_rot      0.609      [0.485, 0.678]    0.612        
+                             agitation     sweep_trans    0.525      [0.403, 0.623]    0.529        
+                             yaw_agit      ate_mean       0.155      [0.022, 0.271]   -0.003        
+                             yaw_agit      ate_growth     0.003     [-0.045, 0.053]   -0.006        
+                             yaw_agit      sweep_rot      0.154      [0.070, 0.222]    0.170        
+                             yaw_agit      sweep_trans    0.206      [0.092, 0.295]    0.220        
+                             vibration_rms ate_mean      -0.061    [-0.115, -0.013]   -0.079        
+                             vibration_rms ate_growth    -0.046    [-0.084, -0.002]   -0.046        
+                             vibration_rms sweep_rot      0.535      [0.360, 0.610]    0.535        
+                             vibration_rms sweep_trans    0.406      [0.305, 0.487]    0.405        
+
+                             pitch_std     ate_mean      -0.069     [-0.151, 0.021]   -0.059        
+                             pitch_std     ate_growth     0.028     [-0.024, 0.087]    0.024        
+                             pitch_std     sweep_rot      0.578      [0.463, 0.652]    0.581        
+                             pitch_std     sweep_trans    0.517      [0.375, 0.612]    0.522        
+                             roll_std      ate_mean      -0.030     [-0.109, 0.064]   -0.026        
+                             roll_std      ate_growth    -0.060     [-0.117, 0.007]   -0.061        
+                             roll_std      sweep_rot      0.497      [0.334, 0.582]    0.498        
+                             roll_std      sweep_trans    0.369      [0.255, 0.448]    0.370        
+                             agitation     ate_mean      -0.065     [-0.151, 0.035]   -0.057        
+                             agitation     ate_growth     0.016     [-0.035, 0.071]    0.012        
+                             agitation     sweep_rot      0.617      [0.483, 0.690]    0.620        
+                             agitation     sweep_trans    0.528      [0.384, 0.617]    0.532        
+                             yaw_agit      ate_mean       0.035     [-0.068, 0.141]   -0.045        
+                             yaw_agit      ate_growth    -0.007     [-0.030, 0.020]    0.025        
+                             yaw_agit      sweep_rot      0.173      [0.091, 0.242]    0.183        
+                             yaw_agit      sweep_trans    0.203      [0.109, 0.286]    0.207        
+                             vibration_rms ate_mean      -0.037     [-0.099, 0.031]   -0.058        
+                             vibration_rms ate_growth     0.054     [-0.046, 0.141]    0.062        
+                             vibration_rms sweep_rot      0.497      [0.331, 0.603]    0.497        
+                             vibration_rms sweep_trans    0.376      [0.278, 0.439]    0.374        
+
+                             pitch_std     ate_mean       0.082     [-0.013, 0.164]    0.080        
+                             pitch_std     ate_growth     0.035     [-0.027, 0.098]    0.029        
+                             pitch_std     sweep_rot      0.567      [0.458, 0.647]    0.568        
+                             pitch_std     sweep_trans    0.536      [0.409, 0.625]    0.539        
+                             roll_std      ate_mean       0.048     [-0.037, 0.124]    0.046        
+                             roll_std      ate_growth    -0.038     [-0.096, 0.049]   -0.042        
+                             roll_std      sweep_rot      0.454      [0.313, 0.525]    0.454        
+                             roll_std      sweep_trans    0.326      [0.257, 0.374]    0.327        
+                             agitation     ate_mean       0.081     [-0.017, 0.166]    0.079        
+                             agitation     ate_growth     0.032     [-0.026, 0.095]    0.027        
+                             agitation     sweep_rot      0.603      [0.476, 0.678]    0.604        
+                             agitation     sweep_trans    0.535      [0.419, 0.614]    0.537        
+                             yaw_agit      ate_mean      -0.001     [-0.088, 0.088]    0.016        
+                             yaw_agit      ate_growth    -0.037     [-0.075, 0.005]    0.001        
+                             yaw_agit      sweep_rot      0.154      [0.065, 0.223]    0.183        
+                             yaw_agit      sweep_trans    0.180      [0.085, 0.255]    0.201        
+                             vibration_rms ate_mean       0.042     [-0.018, 0.097]    0.044        
+                             vibration_rms ate_growth     0.059     [-0.031, 0.105]    0.064        
+                             vibration_rms sweep_rot      0.498      [0.322, 0.575]    0.499        
+                             vibration_rms sweep_trans    0.367      [0.307, 0.410]    0.367        
+
+                             pitch_std     ate_mean       0.012     [-0.067, 0.104]    0.010        
+                             pitch_std     ate_growth     0.046     [-0.025, 0.104]    0.042        
+                             pitch_std     sweep_rot      0.571      [0.465, 0.643]    0.573        
+                             pitch_std     sweep_trans    0.494      [0.387, 0.578]    0.498        
+                             roll_std      ate_mean      -0.012     [-0.082, 0.070]   -0.013        
+                             roll_std      ate_growth    -0.047     [-0.100, 0.027]   -0.050        
+                             roll_std      sweep_rot      0.448      [0.309, 0.517]    0.449        
+                             roll_std      sweep_trans    0.308      [0.240, 0.374]    0.310        
+                             agitation     ate_mean       0.004     [-0.080, 0.100]    0.001        
+                             agitation     ate_growth     0.033     [-0.032, 0.084]    0.028        
+                             agitation     sweep_rot      0.599      [0.478, 0.668]    0.602        
+                             agitation     sweep_trans    0.488      [0.399, 0.564]    0.492        
+                             yaw_agit      ate_mean      -0.036     [-0.104, 0.039]   -0.011        
+                             yaw_agit      ate_growth    -0.016     [-0.048, 0.015]    0.036        
+                             yaw_agit      sweep_rot      0.161      [0.069, 0.229]    0.171        
+                             yaw_agit      sweep_trans    0.172      [0.087, 0.248]    0.167        
+                             vibration_rms ate_mean       0.003     [-0.053, 0.063]    0.007        
+                             vibration_rms ate_growth     0.039     [-0.044, 0.081]    0.048        
+                             vibration_rms sweep_rot      0.463      [0.323, 0.542]    0.463        
+                             vibration_rms sweep_trans    0.330      [0.279, 0.382]    0.327        
+
+                             pitch_std     ate_mean      -0.060     [-0.129, 0.013]   -0.059        
+                             pitch_std     ate_growth     0.026     [-0.033, 0.100]    0.024        
+                             pitch_std     sweep_rot      0.598      [0.448, 0.682]    0.600        
+                             pitch_std     sweep_trans    0.533      [0.361, 0.633]    0.536        
+                             roll_std      ate_mean      -0.052     [-0.119, 0.027]   -0.051        
+                             roll_std      ate_growth     0.003     [-0.050, 0.059]    0.001        
+                             roll_std      sweep_rot      0.456      [0.301, 0.525]    0.457        
+                             roll_std      sweep_trans    0.408      [0.259, 0.490]    0.410        
+                             agitation     ate_mean      -0.068     [-0.138, 0.013]   -0.066        
+                             agitation     ate_growth     0.026     [-0.027, 0.095]    0.024        
+                             agitation     sweep_rot      0.631      [0.466, 0.713]    0.634        
+                             agitation     sweep_trans    0.567      [0.378, 0.671]    0.570        
+                             yaw_agit      ate_mean      -0.030     [-0.134, 0.066]   -0.051        
+                             yaw_agit      ate_growth     0.009     [-0.031, 0.052]    0.035        
+                             yaw_agit      sweep_rot      0.150      [0.090, 0.200]    0.160        
+                             yaw_agit      sweep_trans    0.205      [0.124, 0.278]    0.214        
+                             vibration_rms ate_mean      -0.031     [-0.081, 0.016]   -0.033        
+                             vibration_rms ate_growth     0.135      [0.005, 0.209]    0.139        
+                             vibration_rms sweep_rot      0.486      [0.328, 0.536]    0.486        
+                             vibration_rms sweep_trans    0.445      [0.287, 0.518]    0.444        
+
+Differential          mean   agitation     ate_growth     0.033     +/- 0.016 (n=5)
+
+Tracked               run01  pitch_std     ate_mean      -0.013     [-0.090, 0.069]    0.003    5691
+                             pitch_std     ate_growth    -0.003     [-0.059, 0.037]   -0.006        
+                             pitch_std     sweep_rot      0.635      [0.570, 0.708]    0.635        
+                             pitch_std     sweep_trans    0.596      [0.539, 0.657]    0.597        
+                             roll_std      ate_mean      -0.031     [-0.111, 0.055]   -0.024        
+                             roll_std      ate_growth     0.015     [-0.065, 0.092]    0.013        
+                             roll_std      sweep_rot      0.604      [0.567, 0.647]    0.602        
+                             roll_std      sweep_trans    0.536      [0.490, 0.586]    0.534        
+                             agitation     ate_mean      -0.020     [-0.103, 0.066]   -0.006        
+                             agitation     ate_growth     0.001     [-0.061, 0.047]   -0.002        
+                             agitation     sweep_rot      0.678      [0.618, 0.737]    0.678        
+                             agitation     sweep_trans    0.625      [0.576, 0.677]    0.626        
+                             yaw_agit      ate_mean       0.060     [-0.055, 0.164]    0.005        
+                             yaw_agit      ate_growth    -0.020     [-0.061, 0.014]   -0.011        
+                             yaw_agit      sweep_rot      0.123      [0.073, 0.194]    0.206        
+                             yaw_agit      sweep_trans    0.141      [0.085, 0.198]    0.220        
+                             vibration_rms ate_mean       0.007     [-0.061, 0.082]   -0.002        
+                             vibration_rms ate_growth     0.012     [-0.038, 0.058]    0.014        
+                             vibration_rms sweep_rot      0.355      [0.287, 0.425]    0.364        
+                             vibration_rms sweep_trans    0.299      [0.238, 0.361]    0.307        
+
+                             pitch_std     ate_mean       0.002     [-0.083, 0.082]   -0.010        
+                             pitch_std     ate_growth     0.040     [-0.018, 0.104]    0.030        
+                             pitch_std     sweep_rot      0.611      [0.535, 0.678]    0.608        
+                             pitch_std     sweep_trans    0.528      [0.480, 0.584]    0.532        
+                             roll_std      ate_mean      -0.029     [-0.102, 0.040]   -0.036        
+                             roll_std      ate_growth     0.011     [-0.045, 0.074]    0.005        
+                             roll_std      sweep_rot      0.574      [0.531, 0.619]    0.570        
+                             roll_std      sweep_trans    0.452      [0.389, 0.520]    0.452        
+                             agitation     ate_mean      -0.009     [-0.096, 0.071]   -0.021        
+                             agitation     ate_growth     0.037     [-0.022, 0.101]    0.027        
+                             agitation     sweep_rot      0.653      [0.587, 0.709]    0.651        
+                             agitation     sweep_trans    0.554      [0.515, 0.600]    0.558        
+                             yaw_agit      ate_mean      -0.022     [-0.079, 0.051]    0.004        
+                             yaw_agit      ate_growth    -0.015     [-0.055, 0.039]    0.009        
+                             yaw_agit      sweep_rot      0.166      [0.083, 0.239]    0.231        
+                             yaw_agit      sweep_trans    0.256      [0.110, 0.361]    0.305        
+                             vibration_rms ate_mean      -0.013     [-0.092, 0.055]   -0.013        
+                             vibration_rms ate_growth     0.010     [-0.035, 0.063]    0.010        
+                             vibration_rms sweep_rot      0.336      [0.208, 0.454]    0.337        
+                             vibration_rms sweep_trans    0.243      [0.145, 0.348]    0.243        
+
+                             pitch_std     ate_mean       0.105      [0.006, 0.187]    0.094        
+                             pitch_std     ate_growth     0.062     [-0.015, 0.140]    0.047        
+                             pitch_std     sweep_rot      0.614      [0.543, 0.679]    0.605        
+                             pitch_std     sweep_trans    0.564      [0.510, 0.617]    0.559        
+                             roll_std      ate_mean       0.009     [-0.076, 0.079]    0.002        
+                             roll_std      ate_growth    -0.010     [-0.072, 0.054]   -0.019        
+                             roll_std      sweep_rot      0.592      [0.558, 0.624]    0.586        
+                             roll_std      sweep_trans    0.496      [0.435, 0.557]    0.491        
+                             agitation     ate_mean       0.087     [-0.020, 0.174]    0.076        
+                             agitation     ate_growth     0.050     [-0.028, 0.127]    0.035        
+                             agitation     sweep_rot      0.659      [0.597, 0.717]    0.652        
+                             agitation     sweep_trans    0.593      [0.547, 0.638]    0.589        
+                             yaw_agit      ate_mean      -0.024     [-0.096, 0.051]    0.008        
+                             yaw_agit      ate_growth    -0.023     [-0.069, 0.029]    0.016        
+                             yaw_agit      sweep_rot      0.139      [0.054, 0.202]    0.227        
+                             yaw_agit      sweep_trans    0.217      [0.105, 0.294]    0.298        
+                             vibration_rms ate_mean       0.033     [-0.050, 0.096]    0.033        
+                             vibration_rms ate_growth    -0.015     [-0.056, 0.027]   -0.015        
+                             vibration_rms sweep_rot      0.296      [0.216, 0.361]    0.298        
+                             vibration_rms sweep_trans    0.253      [0.184, 0.314]    0.253        
+
+                             pitch_std     ate_mean       0.005     [-0.036, 0.064]   -0.003        
+                             pitch_std     ate_growth    -0.046     [-0.115, 0.029]   -0.053        
+                             pitch_std     sweep_rot      0.671      [0.607, 0.746]    0.669        
+                             pitch_std     sweep_trans    0.642      [0.577, 0.701]    0.641        
+                             roll_std      ate_mean       0.034     [-0.025, 0.111]    0.030        
+                             roll_std      ate_growth     0.032     [-0.039, 0.090]    0.030        
+                             roll_std      sweep_rot      0.580      [0.537, 0.632]    0.577        
+                             roll_std      sweep_trans    0.509      [0.425, 0.580]    0.506        
+                             agitation     ate_mean       0.015     [-0.031, 0.083]    0.008        
+                             agitation     ate_growth    -0.033     [-0.106, 0.039]   -0.040        
+                             agitation     sweep_rot      0.701      [0.650, 0.765]    0.699        
+                             agitation     sweep_trans    0.659      [0.611, 0.704]    0.659        
+                             yaw_agit      ate_mean      -0.045     [-0.135, 0.059]   -0.025        
+                             yaw_agit      ate_growth    -0.021     [-0.070, 0.027]   -0.002        
+                             yaw_agit      sweep_rot      0.119      [0.075, 0.171]    0.216        
+                             yaw_agit      sweep_trans    0.149      [0.094, 0.198]    0.237        
+                             vibration_rms ate_mean      -0.004     [-0.077, 0.068]    0.001        
+                             vibration_rms ate_growth     0.018     [-0.040, 0.069]    0.021        
+                             vibration_rms sweep_rot      0.340      [0.275, 0.425]    0.354        
+                             vibration_rms sweep_trans    0.290      [0.227, 0.353]    0.300        
+
+                             pitch_std     ate_mean       0.032     [-0.042, 0.097]    0.016        
+                             pitch_std     ate_growth    -0.010     [-0.059, 0.051]   -0.011        
+                             pitch_std     sweep_rot      0.667      [0.577, 0.744]    0.664        
+                             pitch_std     sweep_trans    0.643      [0.578, 0.703]    0.642        
+                             roll_std      ate_mean      -0.039     [-0.117, 0.037]   -0.048        
+                             roll_std      ate_growth     0.047     [-0.010, 0.099]    0.047        
+                             roll_std      sweep_rot      0.587      [0.546, 0.639]    0.583        
+                             roll_std      sweep_trans    0.516      [0.441, 0.597]    0.512        
+                             agitation     ate_mean       0.012     [-0.071, 0.084]   -0.004        
+                             agitation     ate_growth    -0.002     [-0.049, 0.057]   -0.003        
+                             agitation     sweep_rot      0.701      [0.625, 0.764]    0.698        
+                             agitation     sweep_trans    0.661      [0.611, 0.706]    0.661        
+                             yaw_agit      ate_mean      -0.045     [-0.141, 0.061]    0.011        
+                             yaw_agit      ate_growth     0.007     [-0.025, 0.051]    0.014        
+                             yaw_agit      sweep_rot      0.112      [0.073, 0.160]    0.213        
+                             yaw_agit      sweep_trans    0.138      [0.080, 0.186]    0.225        
+                             vibration_rms ate_mean      -0.024     [-0.092, 0.047]   -0.016        
+                             vibration_rms ate_growth     0.009     [-0.045, 0.070]    0.010        
+                             vibration_rms sweep_rot      0.344      [0.270, 0.419]    0.356        
+                             vibration_rms sweep_trans    0.307      [0.242, 0.368]    0.315        
+
+Tracked               mean   agitation     ate_growth     0.010     +/- 0.033 (n=5)
+
+Rocker–bogie          run01  pitch_std     ate_mean      -0.096    [-0.156, -0.023]   -0.096    5506
+                             pitch_std     ate_growth     0.022     [-0.050, 0.104]    0.017        
+                             pitch_std     sweep_rot      0.594      [0.497, 0.674]    0.593        
+                             pitch_std     sweep_trans    0.598      [0.479, 0.697]    0.597        
+                             roll_std      ate_mean      -0.072     [-0.154, 0.033]   -0.072        
+                             roll_std      ate_growth     0.024     [-0.051, 0.100]    0.022        
+                             roll_std      sweep_rot      0.415      [0.308, 0.483]    0.415        
+                             roll_std      sweep_trans    0.343      [0.267, 0.399]    0.342        
+                             agitation     ate_mean      -0.101    [-0.167, -0.015]   -0.101        
+                             agitation     ate_growth     0.024     [-0.053, 0.110]    0.020        
+                             agitation     sweep_rot      0.612      [0.508, 0.688]    0.611        
+                             agitation     sweep_trans    0.599      [0.486, 0.688]    0.598        
+                             yaw_agit      ate_mean       0.029     [-0.175, 0.219]    0.032        
+                             yaw_agit      ate_growth    -0.038     [-0.121, 0.038]    0.016        
+                             yaw_agit      sweep_rot      0.069      [0.001, 0.129]    0.140        
+                             yaw_agit      sweep_trans    0.029     [-0.048, 0.113]    0.108        
+                             vibration_rms ate_mean      -0.093    [-0.175, -0.028]   -0.093        
+                             vibration_rms ate_growth     0.000     [-0.064, 0.062]   -0.003        
+                             vibration_rms sweep_rot      0.535      [0.412, 0.610]    0.534        
+                             vibration_rms sweep_trans    0.451      [0.351, 0.519]    0.450        
+
+                             pitch_std     ate_mean      -0.080     [-0.164, 0.012]   -0.081        
+                             pitch_std     ate_growth     0.073      [0.019, 0.140]    0.069        
+                             pitch_std     sweep_rot      0.599      [0.487, 0.691]    0.598        
+                             pitch_std     sweep_trans    0.595      [0.454, 0.701]    0.595        
+                             roll_std      ate_mean      -0.034     [-0.131, 0.072]   -0.035        
+                             roll_std      ate_growth     0.061     [-0.021, 0.126]    0.057        
+                             roll_std      sweep_rot      0.488      [0.353, 0.572]    0.486        
+                             roll_std      sweep_trans    0.396      [0.274, 0.472]    0.393        
+                             agitation     ate_mean      -0.075     [-0.166, 0.027]   -0.076        
+                             agitation     ate_growth     0.074      [0.021, 0.139]    0.071        
+                             agitation     sweep_rot      0.624      [0.504, 0.714]    0.623        
+                             agitation     sweep_trans    0.604      [0.460, 0.702]    0.604        
+                             yaw_agit      ate_mean       0.012     [-0.161, 0.179]    0.024        
+                             yaw_agit      ate_growth     0.011     [-0.067, 0.110]    0.057        
+                             yaw_agit      sweep_rot      0.045     [-0.018, 0.115]    0.091        
+                             yaw_agit      sweep_trans    0.013     [-0.080, 0.116]    0.105        
+                             vibration_rms ate_mean      -0.062     [-0.139, 0.012]   -0.063        
+                             vibration_rms ate_growth     0.046     [-0.006, 0.086]    0.045        
+                             vibration_rms sweep_rot      0.546      [0.447, 0.610]    0.546        
+                             vibration_rms sweep_trans    0.432      [0.341, 0.488]    0.434        
+
+                             pitch_std     ate_mean       0.023     [-0.066, 0.103]    0.024        
+                             pitch_std     ate_growth     0.035     [-0.015, 0.102]    0.033        
+                             pitch_std     sweep_rot      0.600      [0.482, 0.706]    0.599        
+                             pitch_std     sweep_trans    0.583      [0.449, 0.693]    0.583        
+                             roll_std      ate_mean       0.023     [-0.082, 0.115]    0.025        
+                             roll_std      ate_growth     0.058     [-0.005, 0.114]    0.056        
+                             roll_std      sweep_rot      0.462      [0.329, 0.550]    0.460        
+                             roll_std      sweep_trans    0.386      [0.271, 0.463]    0.384        
+                             agitation     ate_mean       0.025     [-0.071, 0.113]    0.027        
+                             agitation     ate_growth     0.042     [-0.003, 0.105]    0.040        
+                             agitation     sweep_rot      0.620      [0.497, 0.722]    0.618        
+                             agitation     sweep_trans    0.591      [0.456, 0.695]    0.591        
+                             yaw_agit      ate_mean       0.014     [-0.157, 0.184]   -0.004        
+                             yaw_agit      ate_growth     0.000     [-0.061, 0.054]    0.029        
+                             yaw_agit      sweep_rot      0.047     [-0.018, 0.121]    0.098        
+                             yaw_agit      sweep_trans    0.007     [-0.079, 0.109]    0.102        
+                             vibration_rms ate_mean       0.009     [-0.068, 0.075]    0.009        
+                             vibration_rms ate_growth    -0.005     [-0.055, 0.038]   -0.006        
+                             vibration_rms sweep_rot      0.503      [0.411, 0.570]    0.504        
+                             vibration_rms sweep_trans    0.406      [0.318, 0.465]    0.410        
+
+                             pitch_std     ate_mean      -0.006     [-0.075, 0.081]   -0.008        
+                             pitch_std     ate_growth     0.053      [0.004, 0.106]    0.050        
+                             pitch_std     sweep_rot      0.574      [0.490, 0.659]    0.573        
+                             pitch_std     sweep_trans    0.618      [0.490, 0.707]    0.618        
+                             roll_std      ate_mean      -0.018     [-0.090, 0.085]   -0.020        
+                             roll_std      ate_growth     0.064     [-0.028, 0.133]    0.059        
+                             roll_std      sweep_rot      0.517      [0.358, 0.635]    0.515        
+                             roll_std      sweep_trans    0.404      [0.287, 0.476]    0.400        
+                             agitation     ate_mean      -0.013     [-0.085, 0.084]   -0.015        
+                             agitation     ate_growth     0.059      [0.004, 0.108]    0.055        
+                             agitation     sweep_rot      0.613      [0.511, 0.710]    0.611        
+                             agitation     sweep_trans    0.629      [0.493, 0.714]    0.629        
+                             yaw_agit      ate_mean      -0.047     [-0.192, 0.115]   -0.031        
+                             yaw_agit      ate_growth    -0.022     [-0.093, 0.064]    0.018        
+                             yaw_agit      sweep_rot      0.031     [-0.031, 0.093]    0.092        
+                             yaw_agit      sweep_trans    0.022     [-0.076, 0.112]    0.115        
+                             vibration_rms ate_mean       0.012     [-0.057, 0.077]    0.010        
+                             vibration_rms ate_growth     0.074      [0.001, 0.128]    0.071        
+                             vibration_rms sweep_rot      0.571      [0.473, 0.631]    0.570        
+                             vibration_rms sweep_trans    0.427      [0.349, 0.474]    0.426        
+
+                             pitch_std     ate_mean      -0.010     [-0.085, 0.070]   -0.015        
+                             pitch_std     ate_growth     0.074      [0.008, 0.149]    0.072        
+                             pitch_std     sweep_rot      0.583      [0.489, 0.662]    0.581        
+                             pitch_std     sweep_trans    0.582      [0.466, 0.673]    0.581        
+                             roll_std      ate_mean      -0.041     [-0.141, 0.072]   -0.044        
+                             roll_std      ate_growth     0.047     [-0.018, 0.100]    0.046        
+                             roll_std      sweep_rot      0.434      [0.311, 0.508]    0.434        
+                             roll_std      sweep_trans    0.365      [0.268, 0.436]    0.365        
+                             agitation     ate_mean      -0.019     [-0.105, 0.077]   -0.025        
+                             agitation     ate_growth     0.071      [0.007, 0.145]    0.069        
+                             agitation     sweep_rot      0.606      [0.502, 0.683]    0.605        
+                             agitation     sweep_trans    0.591      [0.476, 0.680]    0.591        
+                             yaw_agit      ate_mean      -0.064     [-0.203, 0.083]   -0.014        
+                             yaw_agit      ate_growth    -0.003     [-0.097, 0.110]    0.020        
+                             yaw_agit      sweep_rot      0.068     [-0.000, 0.128]    0.138        
+                             yaw_agit      sweep_trans    0.023     [-0.059, 0.104]    0.112        
+                             vibration_rms ate_mean      -0.024     [-0.091, 0.028]   -0.029        
+                             vibration_rms ate_growth     0.063     [-0.001, 0.123]    0.061        
+                             vibration_rms sweep_rot      0.546      [0.408, 0.620]    0.545        
+                             vibration_rms sweep_trans    0.438      [0.320, 0.513]    0.436        
+
+Rocker–bogie          mean   agitation     ate_growth     0.054     +/- 0.021 (n=5)
+
+================================================================================================

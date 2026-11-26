@@ -1,0 +1,45 @@
+robot: tracked
+run_id: 1
+gazebo_model: two_track_robot
+samples: 28709
+duration_s: 574.133
+gt_distance_m: 265.873
+log_rate_hz: 50.0
+ground_truth:
+  topic: /gazebo/model_states
+  type: nav_msgs/Odometry (gazebo_ros_p3d, updateRate 0)
+  filtering: none
+  added_noise: none
+  frame: gazebo world frame, model canonical link
+  timestamping: 'header.stamp = sim time of the physics step (acquisition); odometry:
+    header.stamp of its input cloud'
+gt_highrate:
+  enabled: true
+  file: gt_highrate.csv
+  requested_hz: 800.0
+  nominal_hz: 1000.0
+  measured_hz: 999.4091
+  physics_hz: 2000.0
+  decimation: 2
+  samples: 574229
+  messages_seen: 1148458
+  messages_expected: 1149135
+  rows_dropped_queue_full: 0
+  span_s: 574.5675
+  note: 'decimated by RECEIVED message count, so an interval is `decimation` physics
+    steps only while nothing is lost. Compare messages_seen against messages_expected:
+    a shortfall means ModelStates was dropped before the callback, and measured_hz
+    falls below nominal_hz.'
+slam:
+  loop_closures: 0
+  proximity_detections: 450
+  tracking_losses: 0
+  relocalizations: 0
+wheel_links: []
+suspension_joints: []
+suspension_topic: null
+suspension_messages: 0
+velocity_joints: []
+effort_joints: []
+ros_time_is_sim_time: true
+git_commit: 8818f01

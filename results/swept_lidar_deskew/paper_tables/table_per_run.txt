@@ -1,0 +1,108 @@
+====================================================================================================
+PER-RUN RESULTS (each repetition reported separately)
+====================================================================================================
+
+Differential  (5 runs)
+----------------------------------------------------------------------------------------------
+Metric [unit]                            run01       run02       run03       run04       run05
+----------------------------------------------------------------------------------------------
+ATE translational RMSE [m]              3.0876      3.0558      2.2790      1.9979      2.6060
+ATE translational max [m]               6.8551      5.1903      6.1031      5.3801      5.2869
+ATE rotational RMSE [deg]                9.451       4.546       7.241       5.973       5.326
+ATE rotational max [deg]                15.113       8.819      14.199      12.299       9.557
+ATE trans. RMSE (aligned) [m]           1.7797      1.4872      1.0816      1.3070      1.3705
+ATE optimised graph RMSE [m]            0.1539      0.1485      0.1617      0.1407      0.1443
+ATE optimised graph mean [m]            0.1473      0.1427      0.1548      0.1329      0.1381
+ATE optimised graph max [m]             0.2466      0.2400      0.2477      0.2727      0.2334
+Optimised graph poses [count]              611         608         598         615         614
+RPE translational RMSE [m/m]            0.0519      0.0514      0.0517      0.0510      0.0522
+RPE rotational RMSE [deg/m]             0.9485      0.9619      0.9636      0.9360      0.9523
+Final drift [m]                         6.7756      5.1839      6.1015      5.3606      4.9899
+Drift / distance [%]                     2.535       1.933       2.277       2.001       1.866
+Distance travelled (GT) [m]             267.24      268.22      267.97      267.95      267.44
+Run duration [s]                         625.2       627.7       626.3       626.5       624.4
+Tracking losses [count]                      0           0           0           0           0
+Relocalizations [count]                      0           0           0           0           0
+Loop closures reported [count]               0           0           0           0           0
+Loop closures true pos. [count]              0           0           0           0           0
+Loop closures false pos. [count]             0           0           0           0           0
+Proximity detections [count]               500         516         514         530         507
+Proximity true pos. [count]                484         485         487         514         486
+Proximity false pos. [count]                 0           0           0           0           0
+Pitch std [deg]                          8.897       8.856       8.844       8.901       8.787
+Roll std [deg]                           6.367       6.367       6.347       6.298       6.355
+Pitch max abs [deg]                     22.447      22.482      22.522      22.467      22.430
+Vibration RMS [m/s^2]                   1.5467      1.5591      1.5060      1.4889      1.5265
+GT yaw offset removed [deg]                0.5         0.4         0.5         0.5         0.5
+Peak |a_z - g| [m/s^2]                310.4155    292.3915    234.6911    308.6669    298.3209
+----------------------------------------------------------------------------------------------
+
+Tracked  (5 runs)
+----------------------------------------------------------------------------------------------
+Metric [unit]                            run01       run02       run03       run04       run05
+----------------------------------------------------------------------------------------------
+ATE translational RMSE [m]              2.4728      2.3959      2.7803      2.8537      2.5851
+ATE translational max [m]               5.1306      4.7292      5.7979      6.1789      5.6561
+ATE rotational RMSE [deg]                9.341      11.053      12.119      11.788      10.828
+ATE rotational max [deg]                15.522      20.648      20.720      20.872      18.831
+ATE trans. RMSE (aligned) [m]           1.0208      1.1562      1.2730      1.3019      1.1680
+ATE optimised graph RMSE [m]            0.1465      0.1337      0.1474      0.1385      0.1454
+ATE optimised graph mean [m]            0.1422      0.1285      0.1422      0.1319      0.1378
+ATE optimised graph max [m]             0.2622      0.2277      0.2259      0.2534      0.2541
+Optimised graph poses [count]              550         568         570         566         565
+RPE translational RMSE [m/m]            0.0449      0.0451      0.0452      0.0447      0.0447
+RPE rotational RMSE [deg/m]             0.8018      0.7858      0.7932      0.8246      0.8203
+Final drift [m]                         2.0024      0.8008      5.7979      6.1494      5.1467
+Drift / distance [%]                     0.750       0.299       2.166       2.297       1.924
+Distance travelled (GT) [m]             266.81      267.68      267.63      267.69      267.54
+Run duration [s]                         569.1       573.3       573.0       569.8       569.1
+Tracking losses [count]                      0           0           0           0           0
+Relocalizations [count]                      0           0           0           0           0
+Loop closures reported [count]               0           0           0           0           0
+Loop closures true pos. [count]              0           0           0           0           0
+Loop closures false pos. [count]             0           0           0           0           0
+Proximity detections [count]               427         460         470         463         438
+Proximity true pos. [count]                382         430         448         446         406
+Proximity false pos. [count]                 0           0           0           0           0
+Pitch std [deg]                          8.830       8.832       8.818       8.839       8.742
+Roll std [deg]                           6.136       6.139       6.142       6.116       6.160
+Pitch max abs [deg]                     22.723      22.463      22.492      22.543      22.886
+Vibration RMS [m/s^2]                   4.3870      2.9096      2.9172      4.4533      4.4323
+GT yaw offset removed [deg]                0.2         0.0         0.0         0.1         0.1
+Peak |a_z - g| [m/s^2]                164.7272    349.2157    408.1423    434.8448    416.0909
+----------------------------------------------------------------------------------------------
+
+Rocker–bogie  (5 runs)
+----------------------------------------------------------------------------------------------
+Metric [unit]                            run01       run02       run03       run04       run05
+----------------------------------------------------------------------------------------------
+ATE translational RMSE [m]              2.8599      3.9549      2.9961      2.4863      4.6080
+ATE translational max [m]               6.9915      6.5007      5.3401      6.8068      8.9036
+ATE rotational RMSE [deg]                6.530       3.863       4.084       5.072       4.961
+ATE rotational max [deg]                11.356       9.292       7.489       9.935       9.762
+ATE trans. RMSE (aligned) [m]           1.4798      1.7933      1.6169      1.6962      1.9830
+ATE optimised graph RMSE [m]            0.1617      0.1505      0.1597      0.1403      0.1608
+ATE optimised graph mean [m]            0.1523      0.1404      0.1498      0.1322      0.1486
+ATE optimised graph max [m]             0.2743      0.2635      0.2834      0.2275      0.2912
+Optimised graph poses [count]              543         545         545         545         543
+RPE translational RMSE [m/m]            0.0460      0.0461      0.0463      0.0461      0.0464
+RPE rotational RMSE [deg/m]             0.8950      0.8927      0.8977      0.9065      0.9143
+Final drift [m]                         6.4494      4.6347      3.8778      6.8068      8.5516
+Drift / distance [%]                     2.426       1.738       1.454       2.552       3.209
+Distance travelled (GT) [m]             265.81      266.74      266.76      266.72      266.51
+Run duration [s]                         550.7       551.9       552.1       551.9       551.7
+Tracking losses [count]                      0           0           0           0           0
+Relocalizations [count]                      0           0           0           0           0
+Loop closures reported [count]               0           0           0           0           0
+Loop closures true pos. [count]              0           0           0           0           0
+Loop closures false pos. [count]             0           0           0           0           0
+Proximity detections [count]               417         414         432         433         419
+Proximity true pos. [count]                368         384         408         408         380
+Proximity false pos. [count]                 0           0           0           0           0
+Pitch std [deg]                          8.484       8.438       8.428       8.483       8.381
+Roll std [deg]                           6.137       6.148       6.146       6.114       6.151
+Pitch max abs [deg]                     21.641      21.642      21.640      21.640      21.641
+Vibration RMS [m/s^2]                   0.8219      0.8217      0.8233      0.8200      0.8128
+GT yaw offset removed [deg]               -0.0        -0.0        -0.0        -0.0        -0.0
+Peak |a_z - g| [m/s^2]                 48.9721     50.9211     50.4762     50.8931     50.9581
+----------------------------------------------------------------------------------------------

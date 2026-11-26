@@ -1,0 +1,53 @@
+robot: differential
+run_id: 3
+gazebo_model: differential
+samples: 31654
+duration_s: 633.024
+gt_distance_m: 267.268
+log_rate_hz: 50.0
+ground_truth:
+  topic: /gazebo/model_states
+  type: nav_msgs/Odometry (gazebo_ros_p3d, updateRate 0)
+  filtering: none
+  added_noise: none
+  frame: gazebo world frame, model canonical link
+  timestamping: 'header.stamp = sim time of the physics step (acquisition); odometry:
+    header.stamp of its input cloud'
+gt_highrate:
+  enabled: true
+  file: gt_highrate.csv
+  requested_hz: 800.0
+  nominal_hz: 1000.0
+  measured_hz: 999.2228
+  physics_hz: 2000.0
+  decimation: 2
+  samples: 633160
+  messages_seen: 1266321
+  messages_expected: 1267303
+  rows_dropped_queue_full: 0
+  span_s: 633.6515
+  note: 'decimated by RECEIVED message count, so an interval is `decimation` physics
+    steps only while nothing is lost. Compare messages_seen against messages_expected:
+    a shortfall means ModelStates was dropped before the callback, and measured_hz
+    falls below nominal_hz.'
+slam:
+  loop_closures: 0
+  proximity_detections: 533
+  tracking_losses: 0
+  relocalizations: 0
+wheel_links: []
+suspension_joints: []
+suspension_topic: null
+suspension_messages: 31682
+velocity_joints:
+- front_left_joint
+- front_right_joint
+- back_left_joint
+- back_right_joint
+effort_joints:
+- front_left_joint
+- front_right_joint
+- back_left_joint
+- back_right_joint
+ros_time_is_sim_time: true
+git_commit: 8818f01

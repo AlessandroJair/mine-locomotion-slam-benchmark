@@ -1,0 +1,283 @@
+
+experiment:
+  name: "mine_exploration_comparison"
+  world: "lcmine.world"
+  runs_per_robot: 3
+  warmup_s: 5.0
+
+reproducibility:
+  seed_base: 0
+  seed_rule: "gazebo_seed = seed_base + run_id"
+  seeded_generators: ["ignition::math::Rand (Gazebo <noise> models)"]
+  unseeded_generators: ["C rand() in libgazebo_ros_velodyne_gpu_laser.so - now
+                         unused, its gaussianNoise is 0.0"]
+
+lidar:
+  max_range_m: 100.0
+  min_range_m: 0.9
+  ray_min_m: 0.3
+  model: "Velodyne VLP-16"
+
+sensor_mounting:
+  lidar_height_above_contact_m: 0.6700
+  camera_height_above_contact_m: 0.5307
+  height_tolerance_m: 0.001
+
+  imu_at_centre_of_mass: true
+  imu_lever_arm_tolerance_m: 0.002
+
+  contact_plane_below_axle_m:
+    differential: 0.148
+    rocker_bogie: 0.148
+    tracked: 0.148
+
+sensor_rates:
+  joint_states_hz: 50
+
+imu_orientation:
+  source: "complementary filter (imu_ahrs.py)"
+  tau_s: 1.0
+  accel_gate_fraction_of_g: 0.15
+  gyro_bias_estimated_at_rest: true
+
+sensor_noise:
+  lidar_range_stddev_m: 0.011314
+  imu_angular_velocity_stddev_rad_s: 0.009
+  imu_linear_acceleration_stddev_m_s2: 0.021
+  camera_stddev: 0.007
+
+physics:
+  engine: "ode"
+  max_step_size_s: 0.0005
+  real_time_update_rate_hz: 1000
+  real_time_factor: 0.5
+  solver:
+    type: "quick"
+    iters: 100
+    sor: 1.3
+    use_dynamic_moi_rescaling: true
+  constraints:
+    cfm: 0.0
+    erp: 0.2
+    contact_max_correcting_vel: 10.0
+    contact_surface_layer_m: 0.001
+  gravity_mps2: [0.0, 0.0, -9.81]
+
+terrain:
+  lc_mine:      { mu1: 1.0, mu2: 1.0, note: "mine gallery mesh, drivable surface" }
+  grass_plane:  { mu1: 1.0, mu2: 1.0, note: "ground plane outside the gallery" }
+  ramp:         { mu1: 1.5, mu2: 1.5, note: "7.5 m long, 1.95 m high (14.6 deg), 10 m wide" }
+  step:         { mu1: 1.5, mu2: 1.5, note: "the step obstacle, see below" }
+
+robot_contact:
+  anchor: tracked
+  mu1: 1.0
+  mu2: 0.75
+  note: "mu1 = longitudinal 1.0, mu2 = lateral 0.75 on the three; ODE takes min() against the terrain. A collision that turns with its joint (wheels, track arcs) carries fdir1 round with it, so there fdir1 is the axle (0 0 1 in the collision frame) and the file's mu1/mu2 are swapped: <mu1> 0.75 lateral, <mu2> 1.0 longitudinal. `spinning` lists those links."
+
+  contact_stiffness:
+    kp: 1000000.0
+    kd: 1.0
+    min_depth: 0.003
+    max_vel: 1.0
+  surfaces:
+    differential:
+      declared_in: "differential/model/differential/model.sdf"
+      kind: sdf_collision
+      links: [back_left_wheel, back_right_wheel,
+              front_left_wheel, front_right_wheel]
+      spinning: [back_left_wheel, back_right_wheel,
+                 front_left_wheel, front_right_wheel]
+    rocker_bogie:
+      declared_in: "rocker_bogie/urdf/rocker_bogie.gazebo"
+      kind: gazebo_reference
+      links: [Rueda_1_1, Rueda_2_1, Rueda_3_1,
+              Rueda_4_1, Rueda_5_1, Rueda_6_1]
+      spinning: [Rueda_1_1, Rueda_2_1, Rueda_3_1,
+                 Rueda_4_1, Rueda_5_1, Rueda_6_1]
+    tracked:
+      declared_in: "tracked/gazebo_continuous_track_example/model/two_track_robot/model.sdf"
+      kind: sdf_collision
+      links: [left_track_straight_segment_link0,
+              left_track_straight_segment_link1,
+              left_track_arc_segment_link0,
+              left_track_arc_segment_link1,
+              right_track_straight_segment_link0,
+              right_track_straight_segment_link1,
+              right_track_arc_segment_link0,
+              right_track_arc_segment_link1]
+      spinning: [left_track_arc_segment_link0, left_track_arc_segment_link1,
+                 right_track_arc_segment_link0, right_track_arc_segment_link1]
+
+step_obstacle:
+  model_name: "bump"
+  pose_xyzrpy: [54.0, -27.8, 5.30, 0.0, 0.0, 1.57]
+  size_m: [3.5, 10.0, 0.1]
+  height_m: 0.1
+
+mass_matching:
+  target_kg: 45.0
+  tolerance_kg: 0.05
+
+actuation:
+  traction_force_budget_N: 810.811
+
+  friction_force_ceiling_N: 662.2
+  ramp_force_demand_N: 111.1
+
+  platforms:
+    differential:
+      n_driven: 4
+      wheel_radius_m: 0.148
+      tau_max_N_m: 30.000
+      declared_in: "differential/urdf_xacro/husky.urdf.xacro"
+      declared_tag: "limit effort"
+    tracked:
+      n_driven: 2
+      wheel_radius_m: 0.138
+      tau_max_N_m: 55.946
+      declared_in: "tracked/gazebo_continuous_track_example/urdf_xacro/two_track_robot.urdf.xacro"
+      declared_tag: "limit effort"
+    rocker_bogie:
+      n_driven: 6
+      wheel_radius_m: 0.148
+      tau_max_N_m: 20.000
+      declared_in: "rocker_bogie/urdf/rocker_bogie.xacro"
+      declared_tag: "limit effort"
+
+  drive_joint_damping_N_m_s: 0.0
+  drive_joint_friction_N_m: 0.0
+
+  max_joint_rate_rad_s: 5.0
+
+  velocity_loop:
+    K_F_N_per_m_s: 2800.78
+    K_I_N_per_m_s_per_s: 2692.80
+    gains:
+      rocker_bogie: { p: 10.225, i: 9.831, d: 0.0, i_clamp: 20.000 }
+      tracked:      { p: 26.669, i: 25.641, d: 0.0, i_clamp: 55.946 }
+      differential: { p: 15.337, i: 14.746, d: 0.0, i_clamp: 30.000 }
+
+  i_clamp_policy: "i_clamp = tau_max_N_m of that platform"
+
+  command:
+    min_angular_rad_s: 0.0
+    wheel_acceleration_limit: null
+
+  trajectory_follower:
+    k_xte: 2.5
+    xte_curv_max: 0.5
+    lookahead_min_m: 0.30
+    lookahead_max_m: 1.0
+    lookahead_k_s: 0.8
+    align_threshold_rad: 0.8
+    curve_slowdown: 0.6
+    w_v_floor_m_s: 0.10
+    min_aim_dist_m: 0.25
+
+  planner:
+    acc_lim_x: 5.0
+    acc_lim_y: 0.0
+    acc_lim_theta: 10.0
+
+    inflation_radius: 0.10
+
+    min_vel_trans_note: "0.0 / -0.15 on all three. The Rocker-Bogie's 0.1 floor
+                         was a consequence of a 0.5 rad steering lock, not of
+                         its kinematics; the lock is 1.1 rad now and it pivots
+                         like the others."
+
+    planner_stall_note: "DWA rejects every trajectory because the footprint sits
+                         on a costmap obstacle; whether that obstacle is the
+                         gallery or a segmentation artefact is STILL OPEN"
+    stall_cause: "the floor was published as obstacle (Grid/ClusterRadius 0.1 m
+                  < the 0.669 m LiDAR ground-ring gap), so the footprint sat on
+                  speckle and DWA rejected every trajectory. Corridor is really
+                  2.30 m, not 1.35 m. Fixed by ClusterRadius 0.8 on all three."
+
+    wheel_load_asymmetry_note: "NO asymmetry - it was force.z read from a frame
+                               that is not world. By magnitude the split is
+                               1.26:1 and the total is 451 N against a 441.5 N
+                               weight. The 5.4 deg floor bank is real. The
+                               figure's force panel was 10x too high; fixed."
+
+    rocker_pivot_zero_note: "pivots are DRIVEN to whatever stop exists, not
+                             short of travel: widening +-0.6 to +-1.0 rad moved
+                             the resting angle from 34 to 56 deg and the pitch
+                             from -27 to -55 deg. Reverted. Cause not yet
+                             found; run the differential ablation WHILE DRIVING.
+                             The pre-revision roll/pitch tables were measured in
+                             this state."
+
+spawn:
+  common: { x: 33.5, y: 0.2 }
+  rocker_bogie:  { z: 1.1848, yaw_rad: 0.0,    base_yaw_offset_rad: 0.0,
+                   model_name: "rocker_bogie" }
+  differential:  { z: 1.15025, yaw_rad: 0.0,    base_yaw_offset_rad: 0.0,
+                   model_name: "differential" }
+  tracked:       { z: 0.91, yaw_rad: 0.0,    base_yaw_offset_rad: 0.0,
+                   model_name: "two_track_robot" }
+
+start_poses:
+  - { s_m: 0.0 }
+  - { s_m: 26.50, x: 55.170, y: -9.512, yaw_rad: -1.3573,
+      differential: { z: 3.4905, roll: -0.0117, pitch: -0.1302 },
+      tracked:      { z: 3.2343, roll: -0.0064, pitch: -0.1259 },
+      rocker_bogie: { z: 3.5242, roll: -0.0100, pitch: -0.1269 } }
+  - { s_m: 53.00, x: 52.128, y: -35.308, yaw_rad: -2.2683,
+      differential: { z: 6.8775, roll: -0.0452, pitch: -0.1922 },
+      tracked:      { z: 6.6235, roll: -0.0373, pitch: -0.1921 },
+      rocker_bogie: { z: 6.9044, roll: -0.0483, pitch: -0.1630 } }
+  - { s_m: 79.50, x: 27.006, y: -38.139, yaw_rad: 2.8660,
+      differential: { z: 8.6917, roll: 0.2349, pitch: -0.0169 },
+      tracked:      { z: 8.4415, roll: 0.2139, pitch: -0.0273 },
+      rocker_bogie: { z: 8.7195, roll: 0.2212, pitch: 0.0053 } }
+  - { s_m: 106.00, x: 18.336, y: -15.651, yaw_rad: 1.5629,
+      differential: { z: 3.8112, roll: 0.0304, pitch: 0.2751 },
+      tracked:      { z: 3.5524, roll: 0.0227, pitch: 0.2682 },
+      rocker_bogie: { z: 3.8462, roll: 0.0178, pitch: 0.2814 } }
+
+ground_truth:
+  source_topic: "/ground_truth/odom"
+  message_type: "nav_msgs/Odometry (gazebo_ros_p3d)"
+  filtering: "none"
+  added_noise: "none"
+  logged_as: "gt_traj_<robot>_run<N>.tum   (TUM format: t tx ty tz qx qy qz qw)"
+  sim_time: true
+  log_rate_hz: 50
+
+slam:
+  backend: "rtabmap"
+  odom_topic: "/rtabmap/odom"
+  info_topic: "/rtabmap/info"
+  odom_info_topic: "/rtabmap/odom_info"
+  cloud_map_topic: "/rtabmap/cloud_map"
+  tracking_loss_timeout_s: 1.0
+
+robots:
+  rocker_bogie:
+    display_name: "Rocker-bogie"
+    cmd_vel_topic: "/cmd_vel"
+    model_name: "rocker_bogie"
+    base_frame: "rocker_bogie/base_link"
+    wheel_links: ["Rueda_1_1", "Rueda_2_1", "Rueda_3_1",
+                  "Rueda_4_1", "Rueda_5_1", "Rueda_6_1"]
+    wheel_layout:
+      Rueda_5_1: "front_left"
+      Rueda_3_1: "middle_left"
+      Rueda_1_1: "rear_left"
+      Rueda_2_1: "front_right"
+      Rueda_4_1: "middle_right"
+      Rueda_6_1: "rear_right"
+  differential:
+    display_name: "Husky (differential)"
+    cmd_vel_topic: "/cmd_vel"
+    model_name: "differential"
+    base_frame: "husky/base_link"
+  tracked:
+    display_name: "Tracked"
+    cmd_vel_topic: "/cmd_vel"
+    model_name: "two_track_robot"
+    base_frame: "example_two_track/base_link"
+
+robot_order: ["differential", "tracked", "rocker_bogie"]

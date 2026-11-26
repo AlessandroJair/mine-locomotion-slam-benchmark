@@ -1,0 +1,586 @@
+LIDAR CONDITIONS ON IDENTICAL TRAJECTORIES (same seed and start pose per run index)
+mean +/- sd over runs; n per cell = 5
+
+ATE online, start-aligned [m]
+  Instantaneous         Differential     2.069 +/- 0.404          Tracked     3.805 +/- 1.417     Rocker–bogie     2.182 +/- 0.397   
+  Swept, no de-skew     Differential     4.693 +/- 0.943          Tracked     3.288 +/- 0.339     Rocker–bogie     4.427 +/- 0.743   
+  Swept, de-skewed      Differential     2.605 +/- 0.477          Tracked     2.618 +/- 0.196     Rocker–bogie     3.381 +/- 0.874   
+
+ATE online, Umeyama [m]
+  Instantaneous         Differential     1.199 +/- 0.213          Tracked     1.505 +/- 0.368     Rocker–bogie     1.245 +/- 0.190   
+  Swept, no de-skew     Differential     2.473 +/- 0.168          Tracked     2.010 +/- 0.541     Rocker–bogie     2.154 +/- 0.094   
+  Swept, de-skewed      Differential     1.405 +/- 0.256          Tracked     1.184 +/- 0.111     Rocker–bogie     1.714 +/- 0.189   
+
+ATE optimised graph [m]
+  Instantaneous         Differential     0.164 +/- 0.005          Tracked     0.154 +/- 0.008     Rocker–bogie     0.163 +/- 0.009   
+  Swept, no de-skew     Differential     0.150 +/- 0.007          Tracked     0.129 +/- 0.002     Rocker–bogie     0.155 +/- 0.009   
+  Swept, de-skewed      Differential     0.150 +/- 0.008          Tracked     0.142 +/- 0.006     Rocker–bogie     0.155 +/- 0.009   
+
+ATE rot. online, start-aligned [deg]
+  Instantaneous         Differential     7.587 +/- 0.747          Tracked    15.214 +/- 4.672     Rocker–bogie     4.383 +/- 0.764   
+  Swept, no de-skew     Differential     7.220 +/- 2.709          Tracked    12.074 +/- 1.811     Rocker–bogie     6.407 +/- 1.251   
+  Swept, de-skewed      Differential     6.507 +/- 1.919          Tracked    11.026 +/- 1.079     Rocker–bogie     4.902 +/- 1.053   
+
+RPE trans. [m/m]
+  Instantaneous         Differential    0.0578 +/- 0.0006         Tracked    0.0494 +/- 0.0009    Rocker–bogie    0.0507 +/- 0.0002  
+  Swept, no de-skew     Differential    0.0555 +/- 0.0008         Tracked    0.0477 +/- 0.0009    Rocker–bogie    0.0474 +/- 0.0003  
+  Swept, de-skewed      Differential    0.0516 +/- 0.0005         Tracked    0.0449 +/- 0.0002    Rocker–bogie    0.0462 +/- 0.0001  
+
+RPE rot. [deg/m]
+  Instantaneous         Differential     1.115 +/- 0.013          Tracked     0.940 +/- 0.024     Rocker–bogie     1.010 +/- 0.003   
+  Swept, no de-skew     Differential     1.093 +/- 0.014          Tracked     0.985 +/- 0.013     Rocker–bogie     0.982 +/- 0.009   
+  Swept, de-skewed      Differential     0.952 +/- 0.011          Tracked     0.805 +/- 0.017     Rocker–bogie     0.901 +/- 0.009   
+
+RPE trans., stall-free [m/m]
+  Instantaneous         Differential    0.0578 +/- 0.0006         Tracked    0.0494 +/- 0.0009    Rocker–bogie    0.0507 +/- 0.0002  
+  Swept, no de-skew     Differential    0.0555 +/- 0.0008         Tracked    0.0477 +/- 0.0009    Rocker–bogie    0.0474 +/- 0.0003  
+  Swept, de-skewed      Differential    0.0516 +/- 0.0005         Tracked    0.0449 +/- 0.0002    Rocker–bogie    0.0462 +/- 0.0001  
+
+RPE rot., stall-free [deg/m]
+  Instantaneous         Differential     1.115 +/- 0.013          Tracked     0.940 +/- 0.024     Rocker–bogie     1.010 +/- 0.003   
+  Swept, no de-skew     Differential     1.093 +/- 0.014          Tracked     0.985 +/- 0.013     Rocker–bogie     0.982 +/- 0.009   
+  Swept, de-skewed      Differential     0.952 +/- 0.011          Tracked     0.805 +/- 0.017     Rocker–bogie     0.901 +/- 0.009   
+
+Per-sweep rot. error RMS [deg]
+  Instantaneous         Differential     0.146 +/- 0.003          Tracked     0.155 +/- 0.003     Rocker–bogie     0.127 +/- 0.003   
+  Swept, no de-skew     Differential     0.211 +/- 0.002          Tracked     0.306 +/- 0.012     Rocker–bogie     0.144 +/- 0.003   
+  Swept, de-skewed      Differential     0.152 +/- 0.002          Tracked     0.195 +/- 0.011     Rocker–bogie     0.118 +/- 0.002   
+
+Per-sweep trans. error RMS [mm]
+  Instantaneous         Differential     7.742 +/- 0.082          Tracked     8.314 +/- 0.094     Rocker–bogie     6.614 +/- 0.097   
+  Swept, no de-skew     Differential    10.895 +/- 0.176          Tracked    14.227 +/- 0.435     Rocker–bogie     6.923 +/- 0.135   
+  Swept, de-skewed      Differential     9.029 +/- 0.167          Tracked    11.787 +/- 0.367     Rocker–bogie     6.706 +/- 0.149   
+
+r(agitation, sweep rot.)
+  Instantaneous         Differential     0.452 +/- 0.019          Tracked     0.420 +/- 0.023     Rocker–bogie     0.558 +/- 0.027   
+  Swept, no de-skew     Differential     0.612 +/- 0.013          Tracked     0.678 +/- 0.022     Rocker–bogie     0.615 +/- 0.007   
+  Swept, de-skewed      Differential     0.516 +/- 0.007          Tracked     0.591 +/- 0.022     Rocker–bogie     0.581 +/- 0.008   
+
+r(agitation, sweep trans.)
+  Instantaneous         Differential     0.422 +/- 0.007          Tracked     0.445 +/- 0.014     Rocker–bogie     0.533 +/- 0.022   
+  Swept, no de-skew     Differential     0.528 +/- 0.028          Tracked     0.619 +/- 0.046     Rocker–bogie     0.603 +/- 0.016   
+  Swept, de-skewed      Differential     0.497 +/- 0.026          Tracked     0.586 +/- 0.028     Rocker–bogie     0.532 +/- 0.016   
+
+r(vibration, sweep rot.)
+  Instantaneous         Differential     0.195 +/- 0.025          Tracked     0.211 +/- 0.018     Rocker–bogie     0.312 +/- 0.032   
+  Swept, no de-skew     Differential     0.496 +/- 0.026          Tracked     0.335 +/- 0.022     Rocker–bogie     0.540 +/- 0.025   
+  Swept, de-skewed      Differential     0.391 +/- 0.012          Tracked     0.368 +/- 0.050     Rocker–bogie     0.482 +/- 0.019   
+
+r(|XTE|, sweep rot.)
+  Instantaneous         Differential     0.012 +/- 0.013          Tracked    -0.051 +/- 0.045     Rocker–bogie     0.158 +/- 0.011   
+  Swept, no de-skew     Differential     0.033 +/- 0.004          Tracked     0.011 +/- 0.019     Rocker–bogie     0.133 +/- 0.014   
+  Swept, de-skewed      Differential     0.041 +/- 0.015          Tracked     0.032 +/- 0.023     Rocker–bogie     0.136 +/- 0.019   
+
+r(|XTE|, sweep trans.)
+  Instantaneous         Differential    -0.041 +/- 0.010          Tracked    -0.049 +/- 0.051     Rocker–bogie     0.149 +/- 0.004   
+  Swept, no de-skew     Differential     0.078 +/- 0.008          Tracked     0.034 +/- 0.019     Rocker–bogie     0.127 +/- 0.010   
+  Swept, de-skewed      Differential     0.020 +/- 0.008          Tracked    -0.031 +/- 0.026     Rocker–bogie     0.117 +/- 0.016   
+
+r(agitation, sweep rot. | XTE)
+  Instantaneous         Differential     0.452 +/- 0.019          Tracked     0.420 +/- 0.023     Rocker–bogie     0.542 +/- 0.029   
+  Swept, no de-skew     Differential     0.612 +/- 0.013          Tracked     0.679 +/- 0.022     Rocker–bogie     0.607 +/- 0.010   
+  Swept, de-skewed      Differential     0.515 +/- 0.007          Tracked     0.591 +/- 0.022     Rocker–bogie     0.571 +/- 0.009   
+
+Final drift [% dist.]
+  Instantaneous         Differential     1.243 +/- 0.682          Tracked     1.464 +/- 1.322     Rocker–bogie     1.596 +/- 0.453   
+  Swept, no de-skew     Differential     3.292 +/- 0.583          Tracked     2.107 +/- 0.919     Rocker–bogie     2.853 +/- 0.964   
+  Swept, de-skewed      Differential     2.122 +/- 0.279          Tracked     1.487 +/- 0.903     Rocker–bogie     2.276 +/- 0.696   
+
+Vibration RMS [m/s^2]
+  Instantaneous         Differential     1.520 +/- 0.020          Tracked     3.817 +/- 0.836     Rocker–bogie     0.819 +/- 0.005   
+  Swept, no de-skew     Differential     1.550 +/- 0.007          Tracked     3.812 +/- 0.841     Rocker–bogie     0.818 +/- 0.005   
+  Swept, de-skewed      Differential     1.525 +/- 0.029          Tracked     3.820 +/- 0.828     Rocker–bogie     0.820 +/- 0.004   
+
+Cross-track error mean [m]
+  Instantaneous         Differential     0.030 +/- 0.001          Tracked     0.018 +/- 0.005     Rocker–bogie     0.003 +/- 0.000   
+  Swept, no de-skew     Differential     0.030 +/- 0.001          Tracked     0.018 +/- 0.005     Rocker–bogie     0.003 +/- 0.000   
+  Swept, de-skewed      Differential     0.029 +/- 0.001          Tracked     0.018 +/- 0.004     Rocker–bogie     0.003 +/- 0.000   
+
+Cross-track error max [m]
+  Instantaneous         Differential     0.410 +/- 0.179          Tracked     0.371 +/- 0.199     Rocker–bogie     0.239 +/- 0.268   
+  Swept, no de-skew     Differential     0.411 +/- 0.171          Tracked     0.375 +/- 0.204     Rocker–bogie     0.238 +/- 0.269   
+  Swept, de-skewed      Differential     0.406 +/- 0.180          Tracked     0.367 +/- 0.198     Rocker–bogie     0.229 +/- 0.272   
+
+Stalls [count]
+  Instantaneous         Differential     0.000 +/- 0.000          Tracked     0.000 +/- 0.000     Rocker–bogie     0.000 +/- 0.000   
+  Swept, no de-skew     Differential     0.000 +/- 0.000          Tracked     0.000 +/- 0.000     Rocker–bogie     0.000 +/- 0.000   
+  Swept, de-skewed      Differential     0.000 +/- 0.000          Tracked     0.000 +/- 0.000     Rocker–bogie     0.000 +/- 0.000   
+
+RPE pairs kept, stall-free [%]
+  Instantaneous         Differential   100.000 +/- 0.000          Tracked   100.000 +/- 0.000     Rocker–bogie   100.000 +/- 0.000   
+  Swept, no de-skew     Differential   100.000 +/- 0.000          Tracked   100.000 +/- 0.000     Rocker–bogie   100.000 +/- 0.000   
+  Swept, de-skewed      Differential   100.000 +/- 0.000          Tracked   100.000 +/- 0.000     Rocker–bogie   100.000 +/- 0.000   
+
+Proximity detections [count]
+  Instantaneous         Differential   517.800 +/- 13.405         Tracked   457.400 +/- 14.170    Rocker–bogie   426.000 +/- 6.164   
+  Swept, no de-skew     Differential   514.000 +/- 12.826         Tracked   454.000 +/- 12.410    Rocker–bogie   419.400 +/- 10.945  
+  Swept, de-skewed      Differential   513.400 +/- 11.216         Tracked   451.600 +/- 18.229    Rocker–bogie   423.000 +/- 8.860   
+
+Distance travelled [m]
+  Instantaneous         Differential   267.829 +/- 0.461          Tracked   267.488 +/- 0.376     Rocker–bogie   266.530 +/- 0.401   
+  Swept, no de-skew     Differential   267.835 +/- 0.424          Tracked   267.485 +/- 0.378     Rocker–bogie   266.526 +/- 0.399   
+  Swept, de-skewed      Differential   267.761 +/- 0.407          Tracked   267.471 +/- 0.372     Rocker–bogie   266.504 +/- 0.403   
+
+====================================================================================================
+BETWEEN-PLATFORM EFFECTS within each condition: A - B, 95% CI (Welch t), Hedges g [95% CI], Welch p
+====================================================================================================
+ATE online, start-aligned [m]
+  Instantaneous         Differential - Tracked          -1.736 [   -3.469,    -0.003]*  g  -1.50 [ -2.91,  -0.10]  p 0.050
+  Instantaneous         Differential - Rocker–bogie     -0.114 [   -0.698,     0.471]   g  -0.26 [ -1.50,   0.99]  p 0.666
+  Instantaneous              Tracked - Rocker–bogie      1.622 [   -0.111,     3.356]   g   1.41 [  0.02,   2.79]  p 0.061
+  Swept, no de-skew     Differential - Tracked           1.404 [    0.254,     2.555]*  g   1.79 [  0.32,   3.26]  p 0.026
+  Swept, no de-skew     Differential - Rocker–bogie      0.266 [   -0.984,     1.515]   g   0.28 [ -0.96,   1.53]  p 0.635
+  Swept, no de-skew          Tracked - Rocker–bogie     -1.139 [   -2.048,    -0.230]*  g  -1.78 [ -3.25,  -0.32]  p 0.023
+  Swept, de-skewed      Differential - Tracked          -0.012 [   -0.595,     0.570]   g  -0.03 [ -1.27,   1.21]  p 0.959
+  Swept, de-skewed      Differential - Rocker–bogie     -0.776 [   -1.857,     0.306]   g  -1.00 [ -2.31,   0.32]  p 0.131
+  Swept, de-skewed           Tracked - Rocker–bogie     -0.763 [   -1.837,     0.310]   g  -1.09 [ -2.42,   0.24]  p 0.123
+
+ATE online, Umeyama [m]
+  Instantaneous         Differential - Tracked          -0.306 [   -0.764,     0.152]   g  -0.92 [ -2.22,   0.38]  p 0.155
+  Instantaneous         Differential - Rocker–bogie     -0.047 [   -0.341,     0.248]   g  -0.21 [ -1.45,   1.03]  p 0.724
+  Instantaneous              Tracked - Rocker–bogie      0.259 [   -0.194,     0.713]   g   0.80 [ -0.49,   2.09]  p 0.211
+  Swept, no de-skew     Differential - Tracked           0.463 [   -0.198,     1.125]   g   1.04 [ -0.28,   2.37]  p 0.130
+  Swept, no de-skew     Differential - Rocker–bogie      0.319 [    0.110,     0.527]*  g   2.11 [  0.56,   3.66]  p 0.009
+  Swept, no de-skew          Tracked - Rocker–bogie     -0.145 [   -0.812,     0.522]   g  -0.34 [ -1.59,   0.91]  p 0.586
+  Swept, de-skewed      Differential - Tracked           0.221 [   -0.092,     0.534]   g   1.01 [ -0.30,   2.33]  p 0.132
+  Swept, de-skewed      Differential - Rocker–bogie     -0.309 [   -0.642,     0.025]   g  -1.24 [ -2.59,   0.12]  p 0.065
+  Swept, de-skewed           Tracked - Rocker–bogie     -0.530 [   -0.766,    -0.294]*  g  -3.08 [ -4.92,  -1.25]  p 0.001
+
+ATE optimised graph [m]
+  Instantaneous         Differential - Tracked           0.010 [    0.000,     0.021]*  g   1.40 [  0.01,   2.78]  p 0.047
+  Instantaneous         Differential - Rocker–bogie      0.002 [   -0.009,     0.013]   g   0.20 [ -1.05,   1.44]  p 0.742
+  Instantaneous              Tracked - Rocker–bogie     -0.009 [   -0.021,     0.004]   g  -0.94 [ -2.24,   0.37]  p 0.140
+  Swept, no de-skew     Differential - Tracked           0.021 [    0.012,     0.030]*  g   3.52 [  1.54,   5.50]  p 0.002
+  Swept, no de-skew     Differential - Rocker–bogie     -0.005 [   -0.017,     0.008]   g  -0.49 [ -1.74,   0.77]  p 0.420
+  Swept, no de-skew          Tracked - Rocker–bogie     -0.026 [   -0.037,    -0.014]*  g  -3.44 [ -5.39,  -1.49]  p 0.003
+  Swept, de-skewed      Differential - Tracked           0.008 [   -0.003,     0.018]   g   0.94 [ -0.36,   2.25]  p 0.142
+  Swept, de-skewed      Differential - Rocker–bogie     -0.005 [   -0.018,     0.008]   g  -0.50 [ -1.76,   0.76]  p 0.410
+  Swept, de-skewed           Tracked - Rocker–bogie     -0.012 [   -0.024,    -0.001]*  g  -1.44 [ -2.83,  -0.05]  p 0.040
+
+ATE rot. online, start-aligned [deg]
+  Instantaneous         Differential - Tracked          -7.627 [  -13.392,    -1.863]*  g  -2.06 [ -3.59,  -0.53]  p 0.021
+  Instantaneous         Differential - Rocker–bogie      3.204 [    2.102,     4.306]*  g   3.83 [  1.74,   5.92]  p 0.000
+  Instantaneous              Tracked - Rocker–bogie     10.831 [    5.068,    16.594]*  g   2.92 [  1.14,   4.70]  p 0.006
+  Swept, no de-skew     Differential - Tracked          -4.854 [   -8.302,    -1.406]*  g  -1.90 [ -3.40,  -0.41]  p 0.013
+  Swept, no de-skew     Differential - Rocker–bogie      0.813 [   -2.505,     4.131]   g   0.35 [ -0.90,   1.60]  p 0.566
+  Swept, no de-skew          Tracked - Rocker–bogie      5.667 [    3.347,     7.987]*  g   3.29 [  1.39,   5.19]  p 0.001
+  Swept, de-skewed      Differential - Tracked          -4.518 [   -6.900,    -2.136]*  g  -2.62 [ -4.31,  -0.93]  p 0.003
+  Swept, de-skewed      Differential - Rocker–bogie      1.605 [   -0.771,     3.982]   g   0.94 [ -0.37,   2.24]  p 0.151
+  Swept, de-skewed           Tracked - Rocker–bogie      6.124 [    4.569,     7.678]*  g   5.19 [  2.60,   7.78]  p 0.000
+
+RPE trans. [m/m]
+  Instantaneous         Differential - Tracked          0.0083 [   0.0071,    0.0095]*  g   9.33 [  5.06,  13.60]  p 0.000
+  Instantaneous         Differential - Rocker–bogie     0.0071 [   0.0063,    0.0079]*  g  13.71 [  7.57,  19.84]  p 0.000
+  Instantaneous              Tracked - Rocker–bogie    -0.0013 [  -0.0024,   -0.0001]*  g  -1.67 [ -3.11,  -0.23]  p 0.040
+  Swept, no de-skew     Differential - Tracked          0.0078 [   0.0065,    0.0091]*  g   8.21 [  4.41,  12.02]  p 0.000
+  Swept, no de-skew     Differential - Rocker–bogie     0.0082 [   0.0072,    0.0091]*  g  12.46 [  6.86,  18.05]  p 0.000
+  Swept, no de-skew          Tracked - Rocker–bogie     0.0004 [  -0.0007,    0.0015]   g   0.50 [ -0.76,   1.76]  p 0.421
+  Swept, de-skewed      Differential - Tracked          0.0067 [   0.0062,    0.0073]*  g  16.86 [  9.37,  24.35]  p 0.000
+  Swept, de-skewed      Differential - Rocker–bogie     0.0055 [   0.0049,    0.0060]*  g  14.37 [  7.95,  20.78]  p 0.000
+  Swept, de-skewed           Tracked - Rocker–bogie    -0.0013 [  -0.0015,   -0.0010]*  g  -6.30 [ -9.32,  -3.27]  p 0.000
+
+RPE rot. [deg/m]
+  Instantaneous         Differential - Tracked           0.175 [    0.145,     0.204]*  g   8.22 [  4.41,  12.04]  p 0.000
+  Instantaneous         Differential - Rocker–bogie      0.105 [    0.089,     0.121]*  g  10.08 [  5.49,  14.67]  p 0.000
+  Instantaneous              Tracked - Rocker–bogie     -0.070 [   -0.100,    -0.041]*  g  -3.73 [ -5.78,  -1.68]  p 0.003
+  Swept, no de-skew     Differential - Tracked           0.108 [    0.088,     0.127]*  g   7.23 [  3.82,  10.63]  p 0.000
+  Swept, no de-skew     Differential - Rocker–bogie      0.111 [    0.093,     0.128]*  g   8.65 [  4.66,  12.63]  p 0.000
+  Swept, no de-skew          Tracked - Rocker–bogie      0.003 [   -0.014,     0.020]   g   0.23 [ -1.02,   1.47]  p 0.701
+  Swept, de-skewed      Differential - Tracked           0.147 [    0.126,     0.169]*  g   9.31 [  5.04,  13.57]  p 0.000
+  Swept, de-skewed      Differential - Rocker–bogie      0.051 [    0.036,     0.066]*  g   4.56 [  2.21,   6.91]  p 0.000
+  Swept, de-skewed           Tracked - Rocker–bogie     -0.096 [   -0.117,    -0.075]*  g  -6.43 [ -9.51,  -3.35]  p 0.000
+
+RPE trans., stall-free [m/m]
+  Instantaneous         Differential - Tracked          0.0083 [   0.0071,    0.0095]*  g   9.33 [  5.06,  13.60]  p 0.000
+  Instantaneous         Differential - Rocker–bogie     0.0071 [   0.0063,    0.0079]*  g  13.71 [  7.57,  19.84]  p 0.000
+  Instantaneous              Tracked - Rocker–bogie    -0.0013 [  -0.0024,   -0.0001]*  g  -1.67 [ -3.11,  -0.23]  p 0.040
+  Swept, no de-skew     Differential - Tracked          0.0078 [   0.0065,    0.0091]*  g   8.21 [  4.41,  12.02]  p 0.000
+  Swept, no de-skew     Differential - Rocker–bogie     0.0082 [   0.0072,    0.0091]*  g  12.46 [  6.86,  18.05]  p 0.000
+  Swept, no de-skew          Tracked - Rocker–bogie     0.0004 [  -0.0007,    0.0015]   g   0.50 [ -0.76,   1.76]  p 0.421
+  Swept, de-skewed      Differential - Tracked          0.0067 [   0.0062,    0.0073]*  g  16.86 [  9.37,  24.35]  p 0.000
+  Swept, de-skewed      Differential - Rocker–bogie     0.0055 [   0.0049,    0.0060]*  g  14.37 [  7.95,  20.78]  p 0.000
+  Swept, de-skewed           Tracked - Rocker–bogie    -0.0013 [  -0.0015,   -0.0010]*  g  -6.30 [ -9.32,  -3.27]  p 0.000
+
+RPE rot., stall-free [deg/m]
+  Instantaneous         Differential - Tracked           0.175 [    0.145,     0.204]*  g   8.22 [  4.41,  12.04]  p 0.000
+  Instantaneous         Differential - Rocker–bogie      0.105 [    0.089,     0.121]*  g  10.08 [  5.49,  14.67]  p 0.000
+  Instantaneous              Tracked - Rocker–bogie     -0.070 [   -0.100,    -0.041]*  g  -3.73 [ -5.78,  -1.68]  p 0.003
+  Swept, no de-skew     Differential - Tracked           0.108 [    0.088,     0.127]*  g   7.23 [  3.82,  10.63]  p 0.000
+  Swept, no de-skew     Differential - Rocker–bogie      0.111 [    0.093,     0.128]*  g   8.65 [  4.66,  12.63]  p 0.000
+  Swept, no de-skew          Tracked - Rocker–bogie      0.003 [   -0.014,     0.020]   g   0.23 [ -1.02,   1.47]  p 0.701
+  Swept, de-skewed      Differential - Tracked           0.147 [    0.126,     0.169]*  g   9.31 [  5.04,  13.57]  p 0.000
+  Swept, de-skewed      Differential - Rocker–bogie      0.051 [    0.036,     0.066]*  g   4.56 [  2.21,   6.91]  p 0.000
+  Swept, de-skewed           Tracked - Rocker–bogie     -0.096 [   -0.117,    -0.075]*  g  -6.43 [ -9.51,  -3.35]  p 0.000
+
+Per-sweep rot. error RMS [deg]
+  Instantaneous         Differential - Tracked          -0.009 [   -0.013,    -0.004]*  g  -2.47 [ -4.11,  -0.82]  p 0.003
+  Instantaneous         Differential - Rocker–bogie      0.019 [    0.014,     0.023]*  g   5.53 [  2.81,   8.25]  p 0.000
+  Instantaneous              Tracked - Rocker–bogie      0.027 [    0.023,     0.031]*  g   8.90 [  4.81,  12.99]  p 0.000
+  Swept, no de-skew     Differential - Tracked          -0.094 [   -0.109,    -0.080]*  g -10.19 [-14.82,  -5.55]  p 0.000
+  Swept, no de-skew     Differential - Rocker–bogie      0.067 [    0.063,     0.071]*  g  20.83 [ 11.62,  30.04]  p 0.000
+  Swept, no de-skew          Tracked - Rocker–bogie      0.161 [    0.147,     0.176]*  g  16.99 [  9.44,  24.54]  p 0.000
+  Swept, de-skewed      Differential - Tracked          -0.043 [   -0.056,    -0.029]*  g  -4.91 [ -7.40,  -2.43]  p 0.001
+  Swept, de-skewed      Differential - Rocker–bogie      0.034 [    0.031,     0.037]*  g  16.93 [  9.41,  24.45]  p 0.000
+  Swept, de-skewed           Tracked - Rocker–bogie      0.077 [    0.063,     0.090]*  g   8.93 [  4.82,  13.03]  p 0.000
+
+Per-sweep trans. error RMS [mm]
+  Instantaneous         Differential - Tracked          -0.572 [   -0.701,    -0.444]*  g  -5.87 [ -8.73,  -3.02]  p 0.000
+  Instantaneous         Differential - Rocker–bogie      1.127 [    0.996,     1.259]*  g  11.36 [  6.23,  16.49]  p 0.000
+  Instantaneous              Tracked - Rocker–bogie      1.700 [    1.561,     1.839]*  g  16.13 [  8.95,  23.31]  p 0.000
+  Swept, no de-skew     Differential - Tracked          -3.332 [   -3.863,    -2.801]*  g  -9.07 [-13.23,  -4.91]  p 0.000
+  Swept, no de-skew     Differential - Rocker–bogie      3.972 [    3.741,     4.204]*  g  22.89 [ 12.78,  33.00]  p 0.000
+  Swept, no de-skew          Tracked - Rocker–bogie      7.304 [    6.773,     7.836]*  g  20.49 [ 11.42,  29.55]  p 0.000
+  Swept, de-skewed      Differential - Tracked          -2.758 [   -3.207,    -2.309]*  g  -8.73 [-12.76,  -4.71]  p 0.000
+  Swept, de-skewed      Differential - Rocker–bogie      2.323 [    2.091,     2.554]*  g  13.24 [  7.31,  19.18]  p 0.000
+  Swept, de-skewed           Tracked - Rocker–bogie      5.080 [    4.632,     5.529]*  g  16.38 [  9.09,  23.66]  p 0.000
+
+r(agitation, sweep rot.)
+  Instantaneous         Differential - Tracked           0.032 [    0.001,     0.063]*  g   1.35 [ -0.02,   2.73]  p 0.046
+  Instantaneous         Differential - Rocker–bogie     -0.106 [   -0.141,    -0.071]*  g  -4.10 [ -6.28,  -1.92]  p 0.000
+  Instantaneous              Tracked - Rocker–bogie     -0.138 [   -0.175,    -0.101]*  g  -4.98 [ -7.49,  -2.47]  p 0.000
+  Swept, no de-skew     Differential - Tracked          -0.066 [   -0.094,    -0.038]*  g  -3.28 [ -5.17,  -1.38]  p 0.001
+  Swept, no de-skew     Differential - Rocker–bogie     -0.003 [   -0.018,     0.013]   g  -0.24 [ -1.48,   1.01]  p 0.692
+  Swept, no de-skew          Tracked - Rocker–bogie      0.063 [    0.036,     0.091]*  g   3.45 [  1.49,   5.40]  p 0.002
+  Swept, de-skewed      Differential - Tracked          -0.075 [   -0.101,    -0.048]*  g  -4.21 [ -6.44,  -1.99]  p 0.001
+  Swept, de-skewed      Differential - Rocker–bogie     -0.065 [   -0.076,    -0.054]*  g  -7.79 [-11.43,  -4.16]  p 0.000
+  Swept, de-skewed           Tracked - Rocker–bogie      0.010 [   -0.017,     0.036]   g   0.54 [ -0.72,   1.81]  p 0.384
+
+r(agitation, sweep trans.)
+  Instantaneous         Differential - Tracked          -0.023 [   -0.040,    -0.005]*  g  -1.82 [ -3.30,  -0.35]  p 0.019
+  Instantaneous         Differential - Rocker–bogie     -0.110 [   -0.138,    -0.083]*  g  -5.99 [ -8.90,  -3.09]  p 0.000
+  Instantaneous              Tracked - Rocker–bogie     -0.088 [   -0.116,    -0.059]*  g  -4.23 [ -6.46,  -2.00]  p 0.000
+  Swept, no de-skew     Differential - Tracked          -0.090 [   -0.148,    -0.033]*  g  -2.15 [ -3.70,  -0.59]  p 0.008
+  Swept, no de-skew     Differential - Rocker–bogie     -0.074 [   -0.109,    -0.039]*  g  -2.93 [ -4.72,  -1.15]  p 0.002
+  Swept, no de-skew          Tracked - Rocker–bogie      0.016 [   -0.040,     0.072]   g   0.42 [ -0.83,   1.67]  p 0.494
+  Swept, de-skewed      Differential - Tracked          -0.089 [   -0.128,    -0.050]*  g  -2.99 [ -4.79,  -1.19]  p 0.001
+  Swept, de-skewed      Differential - Rocker–bogie     -0.035 [   -0.068,    -0.003]*  g  -1.49 [ -2.89,  -0.09]  p 0.036
+  Swept, de-skewed           Tracked - Rocker–bogie      0.053 [    0.019,     0.088]*  g   2.12 [  0.57,   3.66]  p 0.009
+
+r(vibration, sweep rot.)
+  Instantaneous         Differential - Tracked          -0.016 [   -0.049,     0.017]   g  -0.66 [ -1.93,   0.61]  p 0.284
+  Instantaneous         Differential - Rocker–bogie     -0.117 [   -0.159,    -0.075]*  g  -3.68 [ -5.72,  -1.65]  p 0.000
+  Instantaneous              Tracked - Rocker–bogie     -0.101 [   -0.140,    -0.061]*  g  -3.53 [ -5.51,  -1.54]  p 0.001
+  Swept, no de-skew     Differential - Tracked           0.161 [    0.126,     0.197]*  g   5.98 [  3.08,   8.87]  p 0.000
+  Swept, no de-skew     Differential - Rocker–bogie     -0.044 [   -0.082,    -0.007]*  g  -1.58 [ -3.00,  -0.16]  p 0.025
+  Swept, no de-skew          Tracked - Rocker–bogie     -0.206 [   -0.240,    -0.171]*  g  -7.87 [-11.53,  -4.20]  p 0.000
+  Swept, de-skewed      Differential - Tracked           0.023 [   -0.039,     0.085]   g   0.57 [ -0.70,   1.83]  p 0.372
+  Swept, de-skewed      Differential - Rocker–bogie     -0.091 [   -0.115,    -0.066]*  g  -5.04 [ -7.57,  -2.51]  p 0.000
+  Swept, de-skewed           Tracked - Rocker–bogie     -0.114 [   -0.175,    -0.052]*  g  -2.69 [ -4.41,  -0.98]  p 0.005
+
+r(|XTE|, sweep rot.)
+  Instantaneous         Differential - Tracked           0.063 [    0.009,     0.118]*  g   1.74 [  0.28,   3.19]  p 0.032
+  Instantaneous         Differential - Rocker–bogie     -0.146 [   -0.164,    -0.129]*  g -10.91 [-15.85,  -5.97]  p 0.000
+  Instantaneous              Tracked - Rocker–bogie     -0.210 [   -0.264,    -0.155]*  g  -5.79 [ -8.61,  -2.96]  p 0.000
+  Swept, no de-skew     Differential - Tracked           0.022 [   -0.000,     0.045]   g   1.49 [  0.09,   2.90]  p 0.053
+  Swept, no de-skew     Differential - Rocker–bogie     -0.100 [   -0.117,    -0.083]*  g  -8.64 [-12.63,  -4.66]  p 0.000
+  Swept, no de-skew          Tracked - Rocker–bogie     -0.122 [   -0.147,    -0.098]*  g  -6.68 [ -9.85,  -3.50]  p 0.000
+  Swept, de-skewed      Differential - Tracked           0.009 [   -0.020,     0.038]   g   0.42 [ -0.83,   1.68]  p 0.484
+  Swept, de-skewed      Differential - Rocker–bogie     -0.095 [   -0.120,    -0.070]*  g  -5.06 [ -7.60,  -2.52]  p 0.000
+  Swept, de-skewed           Tracked - Rocker–bogie     -0.104 [   -0.135,    -0.074]*  g  -4.52 [ -6.86,  -2.19]  p 0.000
+
+r(|XTE|, sweep trans.)
+  Instantaneous         Differential - Tracked           0.008 [   -0.054,     0.071]   g   0.21 [ -1.04,   1.45]  p 0.734
+  Instantaneous         Differential - Rocker–bogie     -0.190 [   -0.202,    -0.178]*  g -22.63 [-32.63, -12.64]  p 0.000
+  Instantaneous              Tracked - Rocker–bogie     -0.198 [   -0.261,    -0.135]*  g  -4.98 [ -7.49,  -2.47]  p 0.001
+  Swept, no de-skew     Differential - Tracked           0.044 [    0.021,     0.067]*  g   2.76 [  1.03,   4.49]  p 0.004
+  Swept, no de-skew     Differential - Rocker–bogie     -0.049 [   -0.062,    -0.035]*  g  -4.77 [ -7.20,  -2.34]  p 0.000
+  Swept, no de-skew          Tracked - Rocker–bogie     -0.093 [   -0.116,    -0.070]*  g  -5.57 [ -8.31,  -2.83]  p 0.000
+  Swept, de-skewed      Differential - Tracked           0.051 [    0.020,     0.082]*  g   2.42 [  0.79,   4.06]  p 0.009
+  Swept, de-skewed      Differential - Rocker–bogie     -0.097 [   -0.116,    -0.077]*  g  -6.88 [-10.14,  -3.62]  p 0.000
+  Swept, de-skewed           Tracked - Rocker–bogie     -0.148 [   -0.180,    -0.116]*  g  -6.28 [ -9.30,  -3.26]  p 0.000
+
+r(agitation, sweep rot. | XTE)
+  Instantaneous         Differential - Tracked           0.033 [    0.001,     0.064]*  g   1.38 [  0.00,   2.76]  p 0.043
+  Instantaneous         Differential - Rocker–bogie     -0.090 [   -0.127,    -0.053]*  g  -3.30 [ -5.20,  -1.39]  p 0.001
+  Instantaneous              Tracked - Rocker–bogie     -0.123 [   -0.162,    -0.084]*  g  -4.20 [ -6.42,  -1.98]  p 0.000
+  Swept, no de-skew     Differential - Tracked          -0.067 [   -0.095,    -0.039]*  g  -3.33 [ -5.25,  -1.42]  p 0.001
+  Swept, no de-skew     Differential - Rocker–bogie      0.005 [   -0.012,     0.022]   g   0.38 [ -0.87,   1.63]  p 0.529
+  Swept, no de-skew          Tracked - Rocker–bogie      0.072 [    0.044,     0.099]*  g   3.75 [  1.69,   5.81]  p 0.001
+  Swept, de-skewed      Differential - Tracked          -0.076 [   -0.103,    -0.050]*  g  -4.30 [ -6.56,  -2.05]  p 0.001
+  Swept, de-skewed      Differential - Rocker–bogie     -0.055 [   -0.067,    -0.044]*  g  -6.29 [ -9.31,  -3.27]  p 0.000
+  Swept, de-skewed           Tracked - Rocker–bogie      0.021 [   -0.006,     0.047]   g   1.14 [ -0.20,   2.47]  p 0.100
+
+====================================================================================================
+SENSOR EFFECT within each platform, paired by run index: B - A, 95% CI (paired t), change %, p
+====================================================================================================
+ATE online, start-aligned [m]
+  swept - instant     Differential     2.624 [    1.582,     3.666]*    126.8%  p 0.002
+  swept - instant          Tracked    -0.516 [   -2.008,     0.976]     -13.6%  p 0.391
+  swept - instant     Rocker–bogie     2.245 [    1.230,     3.259]*    102.9%  p 0.004
+  deskew - swept      Differential    -2.088 [   -2.726,    -1.450]*    -44.5%  p 0.001
+  deskew - swept           Tracked    -0.671 [   -0.922,    -0.419]*    -20.4%  p 0.002
+  deskew - swept      Rocker–bogie    -1.046 [   -1.673,    -0.419]*    -23.6%  p 0.010
+  deskew - instant    Differential     0.537 [    0.095,     0.978]*     25.9%  p 0.028
+  deskew - instant         Tracked    -1.187 [   -2.824,     0.450]     -31.2%  p 0.114
+  deskew - instant    Rocker–bogie     1.199 [   -0.071,     2.469]      54.9%  p 0.059
+
+ATE online, Umeyama [m]
+  swept - instant     Differential     1.274 [    0.880,     1.669]*    106.3%  p 0.001
+  swept - instant          Tracked     0.505 [    0.069,     0.941]*     33.6%  p 0.033
+  swept - instant     Rocker–bogie     0.909 [    0.617,     1.202]*     73.0%  p 0.001
+  deskew - swept      Differential    -1.068 [   -1.498,    -0.637]*    -43.2%  p 0.002
+  deskew - swept           Tracked    -0.826 [   -1.491,    -0.161]*    -41.1%  p 0.026
+  deskew - swept      Rocker–bogie    -0.441 [   -0.618,    -0.263]*    -20.5%  p 0.002
+  deskew - instant    Differential     0.207 [   -0.185,     0.598]      17.2%  p 0.217
+  deskew - instant         Tracked    -0.321 [   -0.774,     0.132]     -21.3%  p 0.121
+  deskew - instant    Rocker–bogie     0.469 [    0.014,     0.923]*     37.6%  p 0.046
+
+ATE optimised graph [m]
+  swept - instant     Differential    -0.014 [   -0.025,    -0.003]*     -8.6%  p 0.025
+  swept - instant          Tracked    -0.025 [   -0.034,    -0.016]*    -16.2%  p 0.002
+  swept - instant     Rocker–bogie    -0.008 [   -0.016,    -0.000]*     -4.9%  p 0.046
+  deskew - swept      Differential    -0.000 [   -0.007,     0.006]      -0.2%  p 0.927
+  deskew - swept           Tracked     0.014 [    0.007,     0.020]*     10.5%  p 0.005
+  deskew - swept      Rocker–bogie     0.000 [   -0.004,     0.004]       0.0%  p 0.986
+  deskew - instant    Differential    -0.014 [   -0.026,    -0.002]*     -8.7%  p 0.029
+  deskew - instant         Tracked    -0.011 [   -0.016,    -0.007]*     -7.5%  p 0.002
+  deskew - instant    Rocker–bogie    -0.008 [   -0.015,    -0.001]*     -4.9%  p 0.039
+
+ATE rot. online, start-aligned [deg]
+  swept - instant     Differential    -0.366 [   -3.740,     3.008]      -4.8%  p 0.778
+  swept - instant          Tracked    -3.140 [   -8.941,     2.662]     -20.6%  p 0.207
+  swept - instant     Rocker–bogie     2.025 [    0.976,     3.073]*     46.2%  p 0.006
+  deskew - swept      Differential    -0.713 [   -2.965,     1.539]      -9.9%  p 0.429
+  deskew - swept           Tracked    -1.049 [   -2.777,     0.680]      -8.7%  p 0.167
+  deskew - swept      Rocker–bogie    -1.505 [   -2.543,    -0.468]*    -23.5%  p 0.016
+  deskew - instant    Differential    -1.079 [   -4.016,     1.857]     -14.2%  p 0.365
+  deskew - instant         Tracked    -4.188 [   -9.048,     0.672]     -27.5%  p 0.075
+  deskew - instant    Rocker–bogie     0.519 [    0.124,     0.914]*     11.8%  p 0.022
+
+RPE trans. [m/m]
+  swept - instant     Differential   -0.0022 [  -0.0039,   -0.0005]*     -3.9%  p 0.022
+  swept - instant          Tracked   -0.0017 [  -0.0030,   -0.0004]*     -3.4%  p 0.021
+  swept - instant     Rocker–bogie   -0.0033 [  -0.0037,   -0.0029]*     -6.6%  p 0.000
+  deskew - swept      Differential   -0.0039 [  -0.0051,   -0.0027]*     -7.0%  p 0.001
+  deskew - swept           Tracked   -0.0028 [  -0.0038,   -0.0018]*     -5.9%  p 0.001
+  deskew - swept      Rocker–bogie   -0.0012 [  -0.0014,   -0.0009]*     -2.5%  p 0.000
+  deskew - instant    Differential   -0.0061 [  -0.0070,   -0.0052]*    -10.6%  p 0.000
+  deskew - instant         Tracked   -0.0045 [  -0.0056,   -0.0034]*     -9.1%  p 0.000
+  deskew - instant    Rocker–bogie   -0.0045 [  -0.0048,   -0.0042]*     -8.9%  p 0.000
+
+RPE rot. [deg/m]
+  swept - instant     Differential    -0.022 [   -0.043,    -0.000]*     -1.9%  p 0.048
+  swept - instant          Tracked     0.045 [    0.024,     0.067]*      4.8%  p 0.004
+  swept - instant     Rocker–bogie    -0.027 [   -0.040,    -0.015]*     -2.7%  p 0.003
+  deskew - swept      Differential    -0.141 [   -0.167,    -0.114]*    -12.9%  p 0.000
+  deskew - swept           Tracked    -0.180 [   -0.209,    -0.151]*    -18.3%  p 0.000
+  deskew - swept      Rocker–bogie    -0.081 [   -0.093,    -0.069]*     -8.2%  p 0.000
+  deskew - instant    Differential    -0.162 [   -0.180,    -0.145]*    -14.5%  p 0.000
+  deskew - instant         Tracked    -0.135 [   -0.168,    -0.101]*    -14.3%  p 0.000
+  deskew - instant    Rocker–bogie    -0.108 [   -0.118,    -0.099]*    -10.7%  p 0.000
+
+RPE trans., stall-free [m/m]
+  swept - instant     Differential   -0.0022 [  -0.0039,   -0.0005]*     -3.9%  p 0.022
+  swept - instant          Tracked   -0.0017 [  -0.0030,   -0.0004]*     -3.4%  p 0.021
+  swept - instant     Rocker–bogie   -0.0033 [  -0.0037,   -0.0029]*     -6.6%  p 0.000
+  deskew - swept      Differential   -0.0039 [  -0.0051,   -0.0027]*     -7.0%  p 0.001
+  deskew - swept           Tracked   -0.0028 [  -0.0038,   -0.0018]*     -5.9%  p 0.001
+  deskew - swept      Rocker–bogie   -0.0012 [  -0.0014,   -0.0009]*     -2.5%  p 0.000
+  deskew - instant    Differential   -0.0061 [  -0.0070,   -0.0052]*    -10.6%  p 0.000
+  deskew - instant         Tracked   -0.0045 [  -0.0056,   -0.0034]*     -9.1%  p 0.000
+  deskew - instant    Rocker–bogie   -0.0045 [  -0.0048,   -0.0042]*     -8.9%  p 0.000
+
+RPE rot., stall-free [deg/m]
+  swept - instant     Differential    -0.022 [   -0.043,    -0.000]*     -1.9%  p 0.048
+  swept - instant          Tracked     0.045 [    0.024,     0.067]*      4.8%  p 0.004
+  swept - instant     Rocker–bogie    -0.027 [   -0.040,    -0.015]*     -2.7%  p 0.003
+  deskew - swept      Differential    -0.141 [   -0.167,    -0.114]*    -12.9%  p 0.000
+  deskew - swept           Tracked    -0.180 [   -0.209,    -0.151]*    -18.3%  p 0.000
+  deskew - swept      Rocker–bogie    -0.081 [   -0.093,    -0.069]*     -8.2%  p 0.000
+  deskew - instant    Differential    -0.162 [   -0.180,    -0.145]*    -14.5%  p 0.000
+  deskew - instant         Tracked    -0.135 [   -0.168,    -0.101]*    -14.3%  p 0.000
+  deskew - instant    Rocker–bogie    -0.108 [   -0.118,    -0.099]*    -10.7%  p 0.000
+
+Per-sweep rot. error RMS [deg]
+  swept - instant     Differential     0.065 [    0.059,     0.070]*     44.3%  p 0.000
+  swept - instant          Tracked     0.151 [    0.135,     0.166]*     97.4%  p 0.000
+  swept - instant     Rocker–bogie     0.017 [    0.011,     0.022]*     13.0%  p 0.001
+  deskew - swept      Differential    -0.059 [   -0.060,    -0.057]*    -27.8%  p 0.000
+  deskew - swept           Tracked    -0.111 [   -0.115,    -0.107]*    -36.2%  p 0.000
+  deskew - swept      Rocker–bogie    -0.026 [   -0.030,    -0.021]*    -17.9%  p 0.000
+  deskew - instant    Differential     0.006 [    0.001,     0.011]*      4.2%  p 0.022
+  deskew - instant         Tracked     0.040 [    0.025,     0.056]*     26.0%  p 0.002
+  deskew - instant    Rocker–bogie    -0.009 [   -0.013,    -0.006]*     -7.2%  p 0.002
+
+Per-sweep trans. error RMS [mm]
+  swept - instant     Differential     3.153 [    2.905,     3.402]*     40.7%  p 0.000
+  swept - instant          Tracked     5.913 [    5.301,     6.526]*     71.1%  p 0.000
+  swept - instant     Rocker–bogie     0.309 [    0.096,     0.521]*      4.7%  p 0.016
+  deskew - swept      Differential    -1.866 [   -2.266,    -1.466]*    -17.1%  p 0.000
+  deskew - swept           Tracked    -2.441 [   -2.676,    -2.205]*    -17.2%  p 0.000
+  deskew - swept      Rocker–bogie    -0.216 [   -0.351,    -0.082]*     -3.1%  p 0.011
+  deskew - instant    Differential     1.287 [    1.081,     1.493]*     16.6%  p 0.000
+  deskew - instant         Tracked     3.473 [    2.925,     4.020]*     41.8%  p 0.000
+  deskew - instant    Rocker–bogie     0.092 [   -0.140,     0.324]       1.4%  p 0.333
+
+r(agitation, sweep rot.)
+  swept - instant     Differential     0.160 [    0.128,     0.192]*     35.3%  p 0.000
+  swept - instant          Tracked     0.258 [    0.220,     0.295]*     61.3%  p 0.000
+  swept - instant     Rocker–bogie     0.056 [    0.020,     0.093]*     10.1%  p 0.013
+  deskew - swept      Differential    -0.096 [   -0.114,    -0.079]*    -15.7%  p 0.000
+  deskew - swept           Tracked    -0.088 [   -0.137,    -0.038]*    -12.9%  p 0.008
+  deskew - swept      Rocker–bogie    -0.034 [   -0.050,    -0.018]*     -5.5%  p 0.004
+  deskew - instant    Differential     0.063 [    0.034,     0.093]*     14.0%  p 0.004
+  deskew - instant         Tracked     0.170 [    0.135,     0.206]*     40.5%  p 0.000
+  deskew - instant    Rocker–bogie     0.022 [   -0.012,     0.057]       4.0%  p 0.146
+
+r(agitation, sweep trans.)
+  swept - instant     Differential     0.106 [    0.067,     0.145]*     25.1%  p 0.002
+  swept - instant          Tracked     0.174 [    0.128,     0.219]*     39.0%  p 0.000
+  swept - instant     Rocker–bogie     0.070 [    0.038,     0.102]*     13.2%  p 0.004
+  deskew - swept      Differential    -0.031 [   -0.080,     0.017]      -5.9%  p 0.149
+  deskew - swept           Tracked    -0.033 [   -0.104,     0.038]      -5.3%  p 0.270
+  deskew - swept      Rocker–bogie    -0.070 [   -0.087,    -0.054]*    -11.7%  p 0.000
+  deskew - instant    Differential     0.075 [    0.050,     0.099]*     17.7%  p 0.001
+  deskew - instant         Tracked     0.141 [    0.102,     0.180]*     31.7%  p 0.001
+  deskew - instant    Rocker–bogie    -0.000 [   -0.023,     0.023]      -0.0%  p 0.984
+
+r(vibration, sweep rot.)
+  swept - instant     Differential     0.301 [    0.286,     0.316]*    154.7%  p 0.000
+  swept - instant          Tracked     0.124 [    0.111,     0.137]*     58.8%  p 0.000
+  swept - instant     Rocker–bogie     0.229 [    0.184,     0.273]*     73.4%  p 0.000
+  deskew - swept      Differential    -0.105 [   -0.135,    -0.075]*    -21.1%  p 0.001
+  deskew - swept           Tracked     0.034 [   -0.006,     0.073]      10.0%  p 0.077
+  deskew - swept      Rocker–bogie    -0.058 [   -0.100,    -0.017]*    -10.8%  p 0.017
+  deskew - instant    Differential     0.196 [    0.170,     0.223]*    100.9%  p 0.000
+  deskew - instant         Tracked     0.157 [    0.117,     0.198]*     74.7%  p 0.000
+  deskew - instant    Rocker–bogie     0.170 [    0.107,     0.233]*     54.7%  p 0.002
+
+r(|XTE|, sweep rot.)
+  swept - instant     Differential     0.021 [    0.004,     0.039]*    178.7%  p 0.028
+  swept - instant          Tracked     0.062 [    0.024,     0.100]*   -121.4%  p 0.010
+  swept - instant     Rocker–bogie    -0.025 [   -0.045,    -0.005]*    -15.8%  p 0.026
+  deskew - swept      Differential     0.008 [   -0.014,     0.029]      22.5%  p 0.383
+  deskew - swept           Tracked     0.021 [    0.002,     0.040]*    191.0%  p 0.039
+  deskew - swept      Rocker–bogie     0.003 [   -0.026,     0.032]       2.2%  p 0.795
+  deskew - instant    Differential     0.029 [    0.005,     0.053]*    241.4%  p 0.027
+  deskew - instant         Tracked     0.083 [    0.044,     0.123]*   -162.3%  p 0.004
+  deskew - instant    Rocker–bogie    -0.022 [   -0.045,     0.001]     -13.9%  p 0.054
+
+r(|XTE|, sweep trans.)
+  swept - instant     Differential     0.119 [    0.108,     0.130]*   -292.2%  p 0.000
+  swept - instant          Tracked     0.083 [    0.030,     0.137]*   -169.0%  p 0.013
+  swept - instant     Rocker–bogie    -0.022 [   -0.035,    -0.009]*    -14.8%  p 0.009
+  deskew - swept      Differential    -0.058 [   -0.074,    -0.043]*    -74.6%  p 0.000
+  deskew - swept           Tracked    -0.065 [   -0.094,    -0.036]*   -192.1%  p 0.003
+  deskew - swept      Rocker–bogie    -0.010 [   -0.024,     0.004]      -8.2%  p 0.109
+  deskew - instant    Differential     0.061 [    0.042,     0.079]*   -148.7%  p 0.001
+  deskew - instant         Tracked     0.018 [   -0.020,     0.056]     -36.4%  p 0.259
+  deskew - instant    Rocker–bogie    -0.032 [   -0.054,    -0.011]*    -21.7%  p 0.014
+
+r(agitation, sweep rot. | XTE)
+  swept - instant     Differential     0.160 [    0.128,     0.191]*     35.3%  p 0.000
+  swept - instant          Tracked     0.259 [    0.223,     0.296]*     61.7%  p 0.000
+  swept - instant     Rocker–bogie     0.065 [    0.025,     0.105]*     11.9%  p 0.011
+  deskew - swept      Differential    -0.097 [   -0.114,    -0.079]*    -15.8%  p 0.000
+  deskew - swept           Tracked    -0.087 [   -0.137,    -0.037]*    -12.8%  p 0.008
+  deskew - swept      Rocker–bogie    -0.036 [   -0.057,    -0.016]*     -6.0%  p 0.008
+  deskew - instant    Differential     0.063 [    0.033,     0.093]*     13.9%  p 0.004
+  deskew - instant         Tracked     0.172 [    0.136,     0.208]*     41.0%  p 0.000
+  deskew - instant    Rocker–bogie     0.028 [   -0.007,     0.063]       5.2%  p 0.087
+
+====================================================================================================
+INTERACTION: does the sensor change the platform gap? (A-B)|cond2 - (A-B)|cond1, Welch on per-run changes
+====================================================================================================
+ATE online, start-aligned [m]
+  swept - instant    Differential vs Tracked           3.140 [    1.597,     4.683]*  p 0.002
+  swept - instant    Differential vs Rocker–bogie      0.379 [   -0.829,     1.587]   p 0.490
+  swept - instant         Tracked vs Rocker–bogie     -2.761 [   -4.295,    -1.227]*  p 0.004
+  deskew - swept     Differential vs Tracked          -1.417 [   -2.044,    -0.790]*  p 0.002
+  deskew - swept     Differential vs Rocker–bogie     -1.041 [   -1.785,    -0.298]*  p 0.012
+  deskew - swept          Tracked vs Rocker–bogie      0.375 [   -0.241,     0.992]   p 0.181
+  deskew - instant   Differential vs Tracked           1.723 [    0.109,     3.338]*  p 0.041
+  deskew - instant   Differential vs Rocker–bogie     -0.662 [   -1.910,     0.586]   p 0.230
+  deskew - instant        Tracked vs Rocker–bogie     -2.386 [   -4.125,    -0.646]*  p 0.014
+
+ATE online, Umeyama [m]
+  swept - instant    Differential vs Tracked           0.769 [    0.280,     1.259]*  p 0.007
+  swept - instant    Differential vs Rocker–bogie      0.365 [   -0.049,     0.779]   p 0.076
+  swept - instant         Tracked vs Rocker–bogie     -0.404 [   -0.852,     0.043]   p 0.070
+  deskew - swept     Differential vs Tracked          -0.242 [   -0.920,     0.435]   p 0.425
+  deskew - swept     Differential vs Rocker–bogie     -0.627 [   -1.051,    -0.204]*  p 0.012
+  deskew - swept          Tracked vs Rocker–bogie     -0.385 [   -1.041,     0.271]   p 0.186
+  deskew - instant   Differential vs Tracked           0.527 [    0.028,     1.027]*  p 0.041
+  deskew - instant   Differential vs Rocker–bogie     -0.262 [   -0.762,     0.238]   p 0.261
+  deskew - instant        Tracked vs Rocker–bogie     -0.789 [   -1.322,    -0.256]*  p 0.009
+
+ATE optimised graph [m]
+  swept - instant    Differential vs Tracked           0.011 [   -0.001,     0.023]   p 0.072
+  swept - instant    Differential vs Rocker–bogie     -0.006 [   -0.018,     0.005]   p 0.253
+  swept - instant         Tracked vs Rocker–bogie     -0.017 [   -0.027,    -0.007]*  p 0.005
+  deskew - swept     Differential vs Tracked          -0.014 [   -0.021,    -0.006]*  p 0.003
+  deskew - swept     Differential vs Rocker–bogie     -0.000 [   -0.007,     0.006]   p 0.928
+  deskew - swept          Tracked vs Rocker–bogie      0.013 [    0.007,     0.020]*  p 0.002
+  deskew - instant   Differential vs Tracked          -0.003 [   -0.015,     0.009]   p 0.557
+  deskew - instant   Differential vs Rocker–bogie     -0.006 [   -0.018,     0.006]   p 0.251
+  deskew - instant        Tracked vs Rocker–bogie     -0.003 [   -0.011,     0.004]   p 0.293
+
+ATE rot. online, start-aligned [deg]
+  swept - instant    Differential vs Tracked           2.773 [   -3.047,     8.594]   p 0.292
+  swept - instant    Differential vs Rocker–bogie     -2.391 [   -5.711,     0.929]   p 0.122
+  swept - instant         Tracked vs Rocker–bogie     -5.164 [  -10.920,     0.591]   p 0.068
+  deskew - swept     Differential vs Tracked           0.336 [   -2.050,     2.721]   p 0.752
+  deskew - swept     Differential vs Rocker–bogie      0.792 [   -1.429,     3.013]   p 0.411
+  deskew - swept          Tracked vs Rocker–bogie      0.457 [   -1.284,     2.198]   p 0.551
+  deskew - instant   Differential vs Tracked           3.109 [   -1.791,     8.009]   p 0.175
+  deskew - instant   Differential vs Rocker–bogie     -1.598 [   -4.521,     1.324]   p 0.206
+  deskew - instant        Tracked vs Rocker–bogie     -4.707 [   -9.559,     0.144]   p 0.054
+
+RPE trans. [m/m]
+  swept - instant    Differential vs Tracked         -0.0005 [  -0.0023,    0.0013]   p 0.508
+  swept - instant    Differential vs Rocker–bogie     0.0011 [  -0.0006,    0.0028]   p 0.151
+  swept - instant         Tracked vs Rocker–bogie     0.0016 [   0.0004,    0.0029]*  p 0.021
+  deskew - swept     Differential vs Tracked         -0.0011 [  -0.0024,    0.0002]   p 0.089
+  deskew - swept     Differential vs Rocker–bogie    -0.0027 [  -0.0039,   -0.0015]*  p 0.002
+  deskew - swept          Tracked vs Rocker–bogie    -0.0016 [  -0.0026,   -0.0006]*  p 0.009
+  deskew - instant   Differential vs Tracked         -0.0016 [  -0.0028,   -0.0004]*  p 0.015
+  deskew - instant   Differential vs Rocker–bogie    -0.0016 [  -0.0025,   -0.0007]*  p 0.006
+  deskew - instant        Tracked vs Rocker–bogie    -0.0000 [  -0.0011,    0.0011]   p 0.994
+
+RPE rot. [deg/m]
+  swept - instant    Differential vs Tracked          -0.067 [   -0.093,    -0.042]*  p 0.000
+  swept - instant    Differential vs Rocker–bogie      0.006 [   -0.016,     0.027]   p 0.533
+  swept - instant         Tracked vs Rocker–bogie      0.073 [    0.051,     0.095]*  p 0.000
+  deskew - swept     Differential vs Tracked           0.039 [    0.007,     0.072]*  p 0.024
+  deskew - swept     Differential vs Rocker–bogie     -0.060 [   -0.086,    -0.033]*  p 0.002
+  deskew - swept          Tracked vs Rocker–bogie     -0.099 [   -0.128,    -0.070]*  p 0.000
+  deskew - instant   Differential vs Tracked          -0.028 [   -0.061,     0.006]   p 0.091
+  deskew - instant   Differential vs Rocker–bogie     -0.054 [   -0.071,    -0.036]*  p 0.000
+  deskew - instant        Tracked vs Rocker–bogie     -0.026 [   -0.059,     0.007]   p 0.100
+
+RPE trans., stall-free [m/m]
+  swept - instant    Differential vs Tracked         -0.0005 [  -0.0023,    0.0013]   p 0.508
+  swept - instant    Differential vs Rocker–bogie     0.0011 [  -0.0006,    0.0028]   p 0.151
+  swept - instant         Tracked vs Rocker–bogie     0.0016 [   0.0004,    0.0029]*  p 0.021
+  deskew - swept     Differential vs Tracked         -0.0011 [  -0.0024,    0.0002]   p 0.089
+  deskew - swept     Differential vs Rocker–bogie    -0.0027 [  -0.0039,   -0.0015]*  p 0.002
+  deskew - swept          Tracked vs Rocker–bogie    -0.0016 [  -0.0026,   -0.0006]*  p 0.009
+  deskew - instant   Differential vs Tracked         -0.0016 [  -0.0028,   -0.0004]*  p 0.015
+  deskew - instant   Differential vs Rocker–bogie    -0.0016 [  -0.0025,   -0.0007]*  p 0.006
+  deskew - instant        Tracked vs Rocker–bogie    -0.0000 [  -0.0011,    0.0011]   p 0.994
+
+RPE rot., stall-free [deg/m]
+  swept - instant    Differential vs Tracked          -0.067 [   -0.093,    -0.042]*  p 0.000
+  swept - instant    Differential vs Rocker–bogie      0.006 [   -0.016,     0.027]   p 0.533
+  swept - instant         Tracked vs Rocker–bogie      0.073 [    0.051,     0.095]*  p 0.000
+  deskew - swept     Differential vs Tracked           0.039 [    0.007,     0.072]*  p 0.024
+  deskew - swept     Differential vs Rocker–bogie     -0.060 [   -0.086,    -0.033]*  p 0.002
+  deskew - swept          Tracked vs Rocker–bogie     -0.099 [   -0.128,    -0.070]*  p 0.000
+  deskew - instant   Differential vs Tracked          -0.028 [   -0.061,     0.006]   p 0.091
+  deskew - instant   Differential vs Rocker–bogie     -0.054 [   -0.071,    -0.036]*  p 0.000
+  deskew - instant        Tracked vs Rocker–bogie     -0.026 [   -0.059,     0.007]   p 0.100
+
+====================================================================================================
+RANKINGS (lowest first; for r, highest first)
+====================================================================================================
+ATE online, start-aligned [m]            Instantaneous: Differential < Rocker–bogie < Tracked | Swept, no de-skew: Tracked < Rocker–bogie < Differential | Swept, de-skewed: Differential < Tracked < Rocker–bogie
+ATE online, Umeyama [m]                  Instantaneous: Differential < Rocker–bogie < Tracked | Swept, no de-skew: Tracked < Rocker–bogie < Differential | Swept, de-skewed: Tracked < Differential < Rocker–bogie
+ATE optimised graph [m]                  Instantaneous: Tracked < Rocker–bogie < Differential | Swept, no de-skew: Tracked < Differential < Rocker–bogie | Swept, de-skewed: Tracked < Differential < Rocker–bogie
+ATE rot. online, start-aligned [deg]     Instantaneous: Rocker–bogie < Differential < Tracked | Swept, no de-skew: Rocker–bogie < Differential < Tracked | Swept, de-skewed: Rocker–bogie < Differential < Tracked
+RPE trans. [m/m]                         Instantaneous: Tracked < Rocker–bogie < Differential | Swept, no de-skew: Rocker–bogie < Tracked < Differential | Swept, de-skewed: Tracked < Rocker–bogie < Differential
+RPE rot. [deg/m]                         Instantaneous: Tracked < Rocker–bogie < Differential | Swept, no de-skew: Rocker–bogie < Tracked < Differential | Swept, de-skewed: Tracked < Rocker–bogie < Differential
+RPE trans., stall-free [m/m]             Instantaneous: Tracked < Rocker–bogie < Differential | Swept, no de-skew: Rocker–bogie < Tracked < Differential | Swept, de-skewed: Tracked < Rocker–bogie < Differential
+RPE rot., stall-free [deg/m]             Instantaneous: Tracked < Rocker–bogie < Differential | Swept, no de-skew: Rocker–bogie < Tracked < Differential | Swept, de-skewed: Tracked < Rocker–bogie < Differential
+Per-sweep rot. error RMS [deg]           Instantaneous: Rocker–bogie < Differential < Tracked | Swept, no de-skew: Rocker–bogie < Differential < Tracked | Swept, de-skewed: Rocker–bogie < Differential < Tracked
+Per-sweep trans. error RMS [mm]          Instantaneous: Rocker–bogie < Differential < Tracked | Swept, no de-skew: Rocker–bogie < Differential < Tracked | Swept, de-skewed: Rocker–bogie < Differential < Tracked
+r(agitation, sweep rot.)                 Instantaneous: Rocker–bogie > Differential > Tracked | Swept, no de-skew: Tracked > Rocker–bogie > Differential | Swept, de-skewed: Tracked > Rocker–bogie > Differential

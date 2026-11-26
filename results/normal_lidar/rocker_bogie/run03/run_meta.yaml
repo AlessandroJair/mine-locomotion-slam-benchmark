@@ -1,0 +1,71 @@
+robot: rocker_bogie
+run_id: 3
+gazebo_model: rocker_bogie
+samples: 27854
+duration_s: 557.05
+gt_distance_m: 266.172
+log_rate_hz: 50.0
+ground_truth:
+  topic: /gazebo/model_states
+  type: nav_msgs/Odometry (gazebo_ros_p3d, updateRate 0)
+  filtering: none
+  added_noise: none
+  frame: gazebo world frame, model canonical link
+  timestamping: 'header.stamp = sim time of the physics step (acquisition); odometry:
+    header.stamp of its input cloud'
+gt_highrate:
+  enabled: true
+  file: gt_highrate.csv
+  requested_hz: 800.0
+  nominal_hz: 1000.0
+  measured_hz: 998.9937
+  physics_hz: 2000.0
+  decimation: 2
+  samples: 557436
+  messages_seen: 1114872
+  messages_expected: 1115993
+  rows_dropped_queue_full: 0
+  span_s: 557.9965
+  note: 'decimated by RECEIVED message count, so an interval is `decimation` physics
+    steps only while nothing is lost. Compare messages_seen against messages_expected:
+    a shortfall means ModelStates was dropped before the callback, and measured_hz
+    falls below nominal_hz.'
+slam:
+  loop_closures: 0
+  proximity_detections: 433
+  tracking_losses: 0
+  relocalizations: 0
+wheel_links:
+- Rueda_6_1
+- Rueda_4_1
+- Rueda_2_1
+- Rueda_1_1
+- Rueda_3_1
+- Rueda_5_1
+suspension_joints:
+- rocker_pivot_left
+- rocker_pivot_right
+- rev_3
+- rev_4
+- rev_5
+- rev_6
+- rev_7
+- rev_8
+suspension_topic: /rocker_bogie/joint_states
+suspension_messages: 139370
+velocity_joints:
+- rev_9
+- rev_10
+- rev_11
+- rev_12
+- rev_13
+- rev_14
+effort_joints:
+- rev_9
+- rev_10
+- rev_11
+- rev_12
+- rev_13
+- rev_14
+ros_time_is_sim_time: true
+git_commit: 8818f01

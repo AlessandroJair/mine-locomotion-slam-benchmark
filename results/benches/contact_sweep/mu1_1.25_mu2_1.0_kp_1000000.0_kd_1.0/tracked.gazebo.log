@@ -1,0 +1,142 @@
+xacro: in-order processing became default in ROS Melodic. You can drop the option.
+[33m[WARN] [1795490728.014782608]: The root link body has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.[0m
+INFO: cannot create a symlink to latest log directory: [Errno 17] File exists: '/home/alessandro/.ros/log/b1892f72-e7b6-11f1-91fe-892d81a5197e' -> '/home/alessandro/.ros/log/latest'
+[INFO] [1795490728.257364, 0.000000]: imu_ahrs: complementary filter tau=1.00 s, gate |a|/g +-15%, bias from 200 still samples
+[INFO] [1795490728.234500, 0.000000]: Loading model XML from Gazebo Model Database
+[INFO] [1795490728.235341, 0.000000]: Waiting for service /gazebo/spawn_sdf_model
+[INFO] [1795490729.740982, 0.000000]: Calling service /gazebo/spawn_sdf_model
+[INFO] [1795490732.524581, 0.000500]: Spawn status: SpawnModel: Successfully spawned entity
+[33m[WARN] [1795490732.569651807, 0.000500000]: missing <robotNamespace>, set to default: /two_track_robot/[0m
+[0m[INFO] [1795490728.373066694]: Finished loading Gazebo ROS API Plugin.[0m
+[0m[INFO] [1795490728.373745766]: waitForService: Service [/gazebo/set_physics_properties] has not been advertised, waiting...[0m
+[0m[INFO] [1795490729.678706099]: waitForService: Service [/gazebo/set_physics_properties] is now available.[0m
+[0m[INFO] [1795490729.693444487]: Physics dynamic reconfigure ready.[0m
+[0m[INFO] [1795490732.519125896, 0.000500000]: Camera Plugin: The 'robotNamespace' param did not exit[0m
+[0m[INFO] [1795490732.521278890, 0.000500000]: Camera Plugin (ns = )  <tf_prefix_>, set to ""[0m
+[0m[INFO] [1795490732.566023183, 0.000500000]: Velodyne laser plugin missing <organize_cloud>, defaults to false[0m
+[0m[INFO] [1795490732.566071708, 0.000500000]: Velodyne laser plugin missing <min_intensity>, defaults to no clipping[0m
+[0m[INFO] [1795490732.566706043, 0.000500000]: Velodyne GPU laser plugin ready, 16 lasers[0m
+[0m[INFO] [1795490732.569687355, 0.000500000]: <topicName> set to: /imu/data_raw[0m
+[0m[INFO] [1795490732.569694927, 0.000500000]: <frameName> set to: example_two_track/imu_link[0m
+[0m[INFO] [1795490732.569707543, 0.000500000]: <updateRateHZ> set to: 100[0m
+[0m[INFO] [1795490732.569730855, 0.000500000]: <gaussianNoise> set to: 0[0m
+[0m[INFO] [1795490732.569747272, 0.000500000]: <xyzOffset> set to: 0 0 0[0m
+[0m[INFO] [1795490732.569765242, 0.000500000]: <rpyOffset> set to: 0 -0 0[0m
+[left_track]: Start loading plugin
+[left_track]: Created two_track_robot::left_track_variant0::left_track_straight_segment_link0 and two_track_robot::left_track_variant0::left_track_straight_segment_joint0
+[left_track]: Created two_track_robot::left_track_variant0::left_track_arc_segment_link0 and two_track_robot::left_track_variant0::left_track_arc_segment_joint0
+[left_track]: Created two_track_robot::left_track_variant0::left_track_straight_segment_link1 and two_track_robot::left_track_variant0::left_track_straight_segment_joint1
+[left_track]: Created two_track_robot::left_track_variant0::left_track_arc_segment_link1 and two_track_robot::left_track_variant0::left_track_arc_segment_joint1
+[left_track]: Created two_track_robot::left_track_variant1::left_track_straight_segment_link0 and two_track_robot::left_track_variant1::left_track_straight_segment_joint0
+[left_track]: Created two_track_robot::left_track_variant1::left_track_arc_segment_link0 and two_track_robot::left_track_variant1::left_track_arc_segment_joint0
+[left_track]: Created two_track_robot::left_track_variant1::left_track_straight_segment_link1 and two_track_robot::left_track_variant1::left_track_straight_segment_joint1
+[left_track]: Created two_track_robot::left_track_variant1::left_track_arc_segment_link1 and two_track_robot::left_track_variant1::left_track_arc_segment_joint1
+[left_track]: Removed two_track_robot::left_track_straight_segment_joint0 and two_track_robot::left_track_straight_segment_link0
+[left_track]: Removed two_track_robot::left_track_arc_segment_joint0 and two_track_robot::left_track_arc_segment_link0
+[left_track]: Removed two_track_robot::left_track_straight_segment_joint1 and two_track_robot::left_track_straight_segment_link1
+[left_track]: Removed two_track_robot::left_track_arc_segment_joint1 and two_track_robot::left_track_arc_segment_link1
+[left_track]: Loaded plugin
+[right_track]: Start loading plugin
+[right_track]: Created two_track_robot::right_track_variant0::right_track_straight_segment_link0 and two_track_robot::right_track_variant0::right_track_straight_segment_joint0
+[right_track]: Created two_track_robot::right_track_variant0::right_track_arc_segment_link0 and two_track_robot::right_track_variant0::right_track_arc_segment_joint0
+[right_track]: Created two_track_robot::right_track_variant0::right_track_straight_segment_link1 and two_track_robot::right_track_variant0::right_track_straight_segment_joint1
+[right_track]: Created two_track_robot::right_track_variant0::right_track_arc_segment_link1 and two_track_robot::right_track_variant0::right_track_arc_segment_joint1
+[right_track]: Created two_track_robot::right_track_variant1::right_track_straight_segment_link0 and two_track_robot::right_track_variant1::right_track_straight_segment_joint0
+[right_track]: Created two_track_robot::right_track_variant1::right_track_arc_segment_link0 and two_track_robot::right_track_variant1::right_track_arc_segment_joint0
+[right_track]: Created two_track_robot::right_track_variant1::right_track_straight_segment_link1 and two_track_robot::right_track_variant1::right_track_straight_segment_joint1
+[right_track]: Created two_track_robot::right_track_variant1::right_track_arc_segment_link1 and two_track_robot::right_track_variant1::right_track_arc_segment_joint1
+[right_track]: Removed two_track_robot::right_track_straight_segment_joint0 and two_track_robot::right_track_straight_segment_link0
+[right_track]: Removed two_track_robot::right_track_arc_segment_joint0 and two_track_robot::right_track_arc_segment_link0
+[right_track]: Removed two_track_robot::right_track_straight_segment_joint1 and two_track_robot::right_track_straight_segment_link1
+[right_track]: Removed two_track_robot::right_track_arc_segment_joint1 and two_track_robot::right_track_arc_segment_link1
+[right_track]: Loaded plugin
+Loaded 'joint_state_controller'
+Loaded 'sprocket_velocity_controller_left'
+Loaded 'sprocket_velocity_controller_right'
+Started ['joint_state_controller'] successfully
+Started ['sprocket_velocity_controller_left'] successfully
+Started ['sprocket_velocity_controller_right'] successfully
+[INFO] [1795490738.369004, 2.410500]: imu_ahrs: gyro bias [-0.00525 +0.00137 +0.00863] rad/s from 200 samples; initial attitude roll=-2.33 pitch=-3.59 deg
+[INFO] [1795490832.640727, 46.658500]: imu_ahrs: 4665 samples, 624 without usable gravity (13.4%), bias=[-0.00525 +0.00137 +0.00863] rad/s
+[INFO] [1795490728.338472, 0.000000]: twist_to_tracks started
+[INFO] [1795490728.339210, 0.000000]:   track_separation: 0.5709m
+[INFO] [1795490728.339805, 0.000000]:   sprocket_radius: 0.138m
+[31mWARNING: disk usage in log directory [/home/alessandro/.ros/log] is over 1GB.
+It's recommended that you use the 'rosclean' command.[0m
+[31m[gazebo-2] escalating to SIGTERM[0m
+... logging to /home/alessandro/.ros/log/b1892f72-e7b6-11f1-91fe-892d81a5197e/roslaunch-LAPTOP-EU6F9FQD-65827.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+]2;/home/alessandro/journal_comparison/src/tracked/gazebo_continuous_track_example/launch/lcmine_two_track_world.launch
+[1mstarted roslaunch server http://LAPTOP-EU6F9FQD:39669/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /example_two_track/gazebo_ros_control/pid_gains/left_sprocket_axle/d: 0.0
+ * /example_two_track/gazebo_ros_control/pid_gains/left_sprocket_axle/i: 25.641
+ * /example_two_track/gazebo_ros_control/pid_gains/left_sprocket_axle/i_clamp: 55.946
+ * /example_two_track/gazebo_ros_control/pid_gains/left_sprocket_axle/p: 26.669
+ * /example_two_track/gazebo_ros_control/pid_gains/right_sprocket_axle/d: 0.0
+ * /example_two_track/gazebo_ros_control/pid_gains/right_sprocket_axle/i: 25.641
+ * /example_two_track/gazebo_ros_control/pid_gains/right_sprocket_axle/i_clamp: 55.946
+ * /example_two_track/gazebo_ros_control/pid_gains/right_sprocket_axle/p: 26.669
+ * /example_two_track/joint_state_controller/publish_rate: 50
+ * /example_two_track/joint_state_controller/type: joint_state_contr...
+ * /example_two_track/robot_description: <?xml version="1....
+ * /example_two_track/robot_state_publisher/tf_prefix: example_two_track
+ * /example_two_track/sprocket_velocity_controller_left/joint: left_sprocket_axle
+ * /example_two_track/sprocket_velocity_controller_left/type: velocity_controll...
+ * /example_two_track/sprocket_velocity_controller_right/joint: right_sprocket_axle
+ * /example_two_track/sprocket_velocity_controller_right/type: velocity_controll...
+ * /example_two_track/twist_to_tracks/min_angular: 0.0
+ * /example_two_track/twist_to_tracks/sprocket_radius: 0.138
+ * /example_two_track/twist_to_tracks/track_separation: 0.5709
+ * /gazebo/enable_ros_network: True
+ * /imu_ahrs/accel_gate: 0.15
+ * /imu_ahrs/angular_velocity_stddev: 0.009
+ * /imu_ahrs/bias_samples: 200
+ * /imu_ahrs/linear_acceleration_stddev: 0.021
+ * /imu_ahrs/orientation_stddev: 0.02
+ * /imu_ahrs/tau: 1.0
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+ * /use_sim_time: True
+
+NODES
+  /
+    gazebo (gazebo_ros/gzserver)
+    imu_ahrs (robot_metrics/imu_ahrs.py)
+    spawn_two_track (gazebo_ros/spawn_model)
+  /example_two_track/
+    controller_starter (controller_manager/controller_manager)
+    robot_state_publisher (robot_state_publisher/robot_state_publisher)
+    twist_to_tracks (gazebo_continuous_track_example/twist_to_tracks.py)
+
+auto-starting new master
+[1mprocess[master]: started with pid [65886][0m
+[1mROS_MASTER_URI=http://localhost:11311[0m
+]2;/home/alessandro/journal_comparison/src/tracked/gazebo_continuous_track_example/launch/lcmine_two_track_world.launch http://localhost:11311
+[1msetting /run_id to b1892f72-e7b6-11f1-91fe-892d81a5197e[0m
+[1mprocess[rosout-1]: started with pid [65911][0m
+started core service [/rosout]
+[1mprocess[gazebo-2]: started with pid [65918][0m
+[1mprocess[spawn_two_track-3]: started with pid [65921][0m
+[1mprocess[example_two_track/controller_starter-4]: started with pid [65924][0m
+[1mprocess[example_two_track/robot_state_publisher-5]: started with pid [65925][0m
+[1mprocess[example_two_track/twist_to_tracks-6]: started with pid [65926][0m
+[1mprocess[imu_ahrs-7]: started with pid [65927][0m
+[1m[spawn_two_track-3] process has finished cleanly
+log file: /home/alessandro/.ros/log/b1892f72-e7b6-11f1-91fe-892d81a5197e/spawn_two_track-3*.log[0m
+[1m[example_two_track/controller_starter-4] process has finished cleanly
+log file: /home/alessandro/.ros/log/b1892f72-e7b6-11f1-91fe-892d81a5197e/example_two_track-controller_starter-4*.log[0m
+[imu_ahrs-7] killing on exit
+[example_two_track/twist_to_tracks-6] killing on exit
+[example_two_track/robot_state_publisher-5] killing on exit
+[gazebo-2] killing on exit
+[rosout-1] killing on exit
+[master] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

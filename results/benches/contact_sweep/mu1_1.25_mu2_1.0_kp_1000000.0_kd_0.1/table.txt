@@ -1,0 +1,18 @@
+figure: /home/alessandro/vibration_bench/contact_sweep/mu1_1.25_mu2_1.0_kp_1000000.0_kd_0.1/vibration.png
+
+VIBRATION  |gt_a| RMS [m/s^2], 1 kHz, body frame
+robot             rest    drive  corrected  peak_Hz    v_m/s     dx_m  xte_max_m
+differential     0.000    1.274      1.274     49.8    0.502    10.03      0.019
+rocker_bogie     0.000    0.838      0.838     56.6    0.500     9.99      0.013
+tracked          0.089    4.535      4.534     16.8    0.501    10.02      0.039
+
+ODE CONTACT declared (first driving link)
+robot         links mu_lon mu_lat        kp     kd min_depth max_vel
+differential      4   1.25    1.0 1000000.0    0.1     0.003     1.0
+rocker_bogie      6   1.25    1.0 1000000.0    0.1     0.003     1.0
+tracked           8   1.25    1.0 1000000.0    0.1     0.003     1.0
+
+ODE PHYSICS of the world
+differential  cfm=0.0 erp=0.2 iters=100 max_corr_vel=10.0 solver=quick sor=1.3 step=0.0005 surface_layer=0.001
+rocker_bogie  cfm=0.0 erp=0.2 iters=100 max_corr_vel=10.0 solver=quick sor=1.3 step=0.0005 surface_layer=0.001
+tracked       cfm=0.0 erp=0.2 iters=100 max_corr_vel=10.0 solver=quick sor=1.3 step=0.0005 surface_layer=0.001

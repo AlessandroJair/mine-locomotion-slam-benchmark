@@ -1,0 +1,274 @@
+xacro: in-order processing became default in ROS Melodic. You can drop the option.
+INFO: cannot create a symlink to latest log directory: [Errno 17] File exists: '/home/alessandro/.ros/log/12112a88-e911-11f1-b684-d518aa931baa' -> '/home/alessandro/.ros/log/latest'
+[INFO] [1795639496.609838, 0.000000]: imu_ahrs: complementary filter tau=1.00 s, gate |a|/g +-15%, bias from 200 still samples
+[INFO] [1795639496.507300, 0.000000]: Loading model XML from ros parameter swept_robot_description
+[INFO] [1795639496.512576, 0.000000]: Waiting for service /gazebo/spawn_urdf_model
+[INFO] [1795639498.620139, 0.000000]: Calling service /gazebo/spawn_urdf_model
+[INFO] [1795639501.520329, 0.000500]: Spawn status: SpawnModel: Successfully spawned entity
+Loaded 'joint_state_controller'
+Loaded 'side_controller_left'
+Loaded 'side_controller_right'
+Loaded 'steer_controller_fl'
+Loaded 'steer_controller_fr'
+Loaded 'steer_controller_rl'
+Loaded 'steer_controller_rr'
+Started ['joint_state_controller'] successfully
+Started ['side_controller_left'] successfully
+Started ['side_controller_right'] successfully
+Started ['steer_controller_fl'] successfully
+Started ['steer_controller_fr'] successfully
+Started ['steer_controller_rl'] successfully
+Started ['steer_controller_rr'] successfully
+[INFO] [1795639504.265103, 0.130000]: mount rocker_bogie/base_link <- rocker_bogie/velodyne_base_link: xyz=(0.0000, 0.0000, 0.4579)
+[INFO] [1795639504.266126, 0.131000]: the cloud already has a time channel "time"; reusing it
+[INFO] [1795639504.541493, 0.267500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=2 DEFORMED=1 undeformed=0 late=0 queue=1
+[INFO] [1795639508.513105, 2.250500]: imu_ahrs: gyro bias [-0.00863 -0.00625 -0.01013] rad/s from 200 samples; initial attitude roll=+0.03 pitch=-7.71 deg
+[INFO] [1795639514.730721, 5.354000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=53 DEFORMED=52 undeformed=0 late=0 queue=1
+[INFO] [1795639524.821786, 10.364500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=103 DEFORMED=102 undeformed=0 late=0 queue=1
+[INFO] [1795639534.982321, 15.372500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=153 DEFORMED=152 undeformed=0 late=0 queue=1
+[INFO] [1795639545.072978, 20.374500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=203 DEFORMED=202 undeformed=0 late=0 queue=1
+[INFO] [1795639555.349594, 25.473000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=254 DEFORMED=253 undeformed=0 late=0 queue=1
+[INFO] [1795639565.678445, 30.570500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=305 DEFORMED=304 undeformed=0 late=0 queue=1
+[INFO] [1795639575.794000, 35.576000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=355 DEFORMED=354 undeformed=0 late=0 queue=1
+[INFO] [1795639586.089679, 40.668500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=406 DEFORMED=405 undeformed=0 late=0 queue=1
+[INFO] [1795639596.228535, 45.670500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=456 DEFORMED=455 undeformed=0 late=0 queue=1
+[INFO] [1795639606.317091, 50.672500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=506 DEFORMED=505 undeformed=0 late=0 queue=1
+[INFO] [1795639616.585952, 55.768500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=557 DEFORMED=556 undeformed=0 late=0 queue=1
+[INFO] [1795639626.755472, 60.773500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=607 DEFORMED=606 undeformed=0 late=0 queue=1
+[INFO] [1795639636.938486, 65.780000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=657 DEFORMED=656 undeformed=0 late=0 queue=1
+[INFO] [1795639647.133573, 70.781500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=707 DEFORMED=706 undeformed=0 late=0 queue=1
+[INFO] [1795639657.555212, 75.881500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=758 DEFORMED=757 undeformed=0 late=0 queue=1
+[INFO] [1795639667.988284, 80.974000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=809 DEFORMED=808 undeformed=0 late=0 queue=1
+[INFO] [1795639678.331996, 86.075500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=860 DEFORMED=859 undeformed=0 late=0 queue=1
+[INFO] [1795639688.665524, 91.172000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=911 DEFORMED=910 undeformed=0 late=0 queue=1
+[INFO] [1795639698.828021, 96.172500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=961 DEFORMED=960 undeformed=0 late=0 queue=1
+[INFO] [1795639709.169533, 101.275500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=1012 DEFORMED=1011 undeformed=0 late=0 queue=1
+[INFO] [1795639720.427765, 106.302000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=1062 DEFORMED=1061 undeformed=0 late=0 queue=1
+[INFO] [1795639730.980449, 111.373500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=1113 DEFORMED=1112 undeformed=0 late=0 queue=1
+[INFO] [1795639741.374119, 116.471000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=1164 DEFORMED=1163 undeformed=0 late=0 queue=1
+[INFO] [1795639751.567847, 121.473000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=1214 DEFORMED=1213 undeformed=0 late=0 queue=1
+[INFO] [1795639761.955781, 126.571500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=1265 DEFORMED=1264 undeformed=0 late=0 queue=1
+[INFO] [1795639772.322862, 131.677000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=1316 DEFORMED=1315 undeformed=0 late=0 queue=1
+[INFO] [1795639782.708264, 136.771000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=1367 DEFORMED=1366 undeformed=0 late=0 queue=1
+[INFO] [1795639793.076882, 141.867500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=1418 DEFORMED=1417 undeformed=0 late=0 queue=1
+[INFO] [1795639803.281446, 146.874000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=1468 DEFORMED=1467 undeformed=0 late=0 queue=1
+[INFO] [1795639813.613878, 151.966500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=1519 DEFORMED=1518 undeformed=0 late=0 queue=1
+[INFO] [1795639823.812608, 156.967000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=1569 DEFORMED=1568 undeformed=0 late=0 queue=1
+[INFO] [1795639833.956611, 161.968500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=1619 DEFORMED=1618 undeformed=0 late=0 queue=1
+[INFO] [1795639844.197309, 166.980000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=1669 DEFORMED=1668 undeformed=0 late=0 queue=1
+[INFO] [1795639854.533083, 172.077500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=1720 DEFORMED=1719 undeformed=0 late=0 queue=1
+[INFO] [1795639864.859195, 177.169500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=1771 DEFORMED=1770 undeformed=0 late=0 queue=1
+[INFO] [1795639875.034884, 182.172500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=1821 DEFORMED=1820 undeformed=0 late=0 queue=1
+[INFO] [1795639885.129744, 187.174000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=1871 DEFORMED=1870 undeformed=0 late=0 queue=1
+[INFO] [1795639895.260608, 192.186000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=1921 DEFORMED=1920 undeformed=0 late=0 queue=1
+[INFO] [1795639905.668177, 197.279500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=1972 DEFORMED=1971 undeformed=0 late=0 queue=1
+[INFO] [1795639916.034018, 202.375500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=2023 DEFORMED=2022 undeformed=0 late=0 queue=1
+[INFO] [1795639926.238275, 207.378500]: cloud: 28100 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=2073 DEFORMED=2072 undeformed=0 late=0 queue=1
+[INFO] [1795639936.714557, 212.489500]: cloud: 28105 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=2124 DEFORMED=2123 undeformed=0 late=0 queue=1
+[INFO] [1795639947.086307, 217.579000]: cloud: 28101 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=2175 DEFORMED=2174 undeformed=0 late=0 queue=1
+[INFO] [1795639957.438934, 222.677500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=2226 DEFORMED=2225 undeformed=0 late=0 queue=1
+[INFO] [1795639967.541002, 227.679500]: cloud: 26440 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=2276 DEFORMED=2275 undeformed=0 late=0 queue=1
+[INFO] [1795639977.807912, 232.774500]: cloud: 28095 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=2327 DEFORMED=2326 undeformed=0 late=0 queue=1
+[INFO] [1795639988.170170, 237.789000]: cloud: 28094 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=2377 DEFORMED=2376 undeformed=0 late=0 queue=1
+[INFO] [1795639998.778208, 242.875000]: cloud: 28097 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=2428 DEFORMED=2427 undeformed=0 late=0 queue=1
+[INFO] [1795640009.105279, 247.977500]: cloud: 28096 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=2479 DEFORMED=2478 undeformed=0 late=0 queue=1
+[INFO] [1795640019.472788, 253.072000]: cloud: 28094 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=2530 DEFORMED=2529 undeformed=0 late=0 queue=1
+[INFO] [1795640029.841369, 258.164000]: cloud: 28097 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=2581 DEFORMED=2580 undeformed=0 late=0 queue=1
+[INFO] [1795640040.067426, 263.174000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=2631 DEFORMED=2630 undeformed=0 late=0 queue=1
+[INFO] [1795640050.513356, 268.275500]: cloud: 28103 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=2682 DEFORMED=2681 undeformed=0 late=0 queue=1
+[INFO] [1795640060.921350, 273.371500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=2733 DEFORMED=2732 undeformed=0 late=0 queue=1
+[INFO] [1795640071.132261, 278.375000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=2783 DEFORMED=2782 undeformed=0 late=0 queue=1
+[INFO] [1795640081.560327, 283.481500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=2834 DEFORMED=2833 undeformed=0 late=0 queue=1
+[INFO] [1795640091.969215, 288.587500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=2885 DEFORMED=2884 undeformed=0 late=0 queue=1
+[INFO] [1795640102.278344, 293.670500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=2936 DEFORMED=2935 undeformed=0 late=0 queue=1
+[INFO] [1795640112.666823, 298.780000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=2987 DEFORMED=2986 undeformed=0 late=0 queue=1
+[INFO] [1795640123.002601, 303.875500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=3038 DEFORMED=3037 undeformed=0 late=0 queue=1
+[INFO] [1795640133.396312, 308.980000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=3089 DEFORMED=3088 undeformed=0 late=0 queue=1
+[INFO] [1795640143.747200, 314.070500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=3140 DEFORMED=3139 undeformed=0 late=0 queue=1
+[INFO] [1795640154.151223, 319.170500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=3191 DEFORMED=3190 undeformed=0 late=0 queue=1
+[INFO] [1795640164.572602, 324.269000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=3242 DEFORMED=3241 undeformed=0 late=0 queue=1
+[INFO] [1795640174.905444, 329.369500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=3293 DEFORMED=3292 undeformed=0 late=0 queue=1
+[INFO] [1795640185.023389, 334.372000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=3343 DEFORMED=3342 undeformed=0 late=0 queue=1
+[INFO] [1795640195.176832, 339.372500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=3393 DEFORMED=3392 undeformed=0 late=0 queue=1
+[INFO] [1795640205.433367, 344.386000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=3443 DEFORMED=3442 undeformed=0 late=0 queue=1
+[INFO] [1795640215.900078, 349.481000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=3494 DEFORMED=3493 undeformed=0 late=0 queue=1
+[INFO] [1795640226.404492, 354.589000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=3545 DEFORMED=3544 undeformed=0 late=0 queue=1
+[INFO] [1795640236.925431, 359.682500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=3596 DEFORMED=3595 undeformed=0 late=0 queue=1
+[INFO] [1795640247.143628, 364.685000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=3646 DEFORMED=3645 undeformed=0 late=0 queue=1
+[INFO] [1795640257.487402, 369.778500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=3697 DEFORMED=3696 undeformed=0 late=0 queue=1
+[INFO] [1795640267.673564, 374.780000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=3747 DEFORMED=3746 undeformed=0 late=0 queue=1
+[INFO] [1795640278.029689, 379.870500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=3798 DEFORMED=3797 undeformed=0 late=0 queue=1
+[INFO] [1795640288.414017, 384.968500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=3849 DEFORMED=3848 undeformed=0 late=0 queue=1
+[INFO] [1795640298.765112, 389.974500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=3899 DEFORMED=3898 undeformed=0 late=0 queue=1
+[INFO] [1795640309.230977, 395.073500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=3950 DEFORMED=3949 undeformed=0 late=0 queue=1
+[INFO] [1795640319.627940, 400.166000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=4001 DEFORMED=4000 undeformed=0 late=0 queue=1
+[INFO] [1795640329.822585, 405.167000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=4051 DEFORMED=4050 undeformed=0 late=0 queue=1
+[INFO] [1795640340.064357, 410.177500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=4101 DEFORMED=4100 undeformed=0 late=0 queue=1
+[INFO] [1795640350.536560, 415.269500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=4152 DEFORMED=4151 undeformed=0 late=0 queue=1
+[INFO] [1795640360.785295, 420.270000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=4202 DEFORMED=4201 undeformed=0 late=0 queue=1
+[INFO] [1795640371.030471, 425.275500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=4252 DEFORMED=4251 undeformed=0 late=0 queue=1
+[INFO] [1795640381.267063, 430.288500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=4302 DEFORMED=4301 undeformed=0 late=0 queue=1
+[INFO] [1795640391.665017, 435.390500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=4353 DEFORMED=4352 undeformed=0 late=0 queue=1
+[INFO] [1795640402.038116, 440.474500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=4404 DEFORMED=4403 undeformed=0 late=0 queue=1
+[INFO] [1795640412.324294, 445.490500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=4454 DEFORMED=4453 undeformed=0 late=0 queue=1
+[INFO] [1795640422.671950, 450.575000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=4505 DEFORMED=4504 undeformed=0 late=0 queue=1
+[INFO] [1795640433.026777, 455.679000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=4556 DEFORMED=4555 undeformed=0 late=0 queue=1
+[INFO] [1795640443.417178, 460.781000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=4607 DEFORMED=4606 undeformed=0 late=0 queue=1
+[INFO] [1795640453.724463, 465.883500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=4658 DEFORMED=4657 undeformed=0 late=0 queue=1
+[INFO] [1795640463.988613, 470.973000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=4709 DEFORMED=4708 undeformed=0 late=0 queue=1
+[INFO] [1795640474.119756, 475.979500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=4759 DEFORMED=4758 undeformed=0 late=0 queue=1
+[INFO] [1795640484.560698, 481.071000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=4810 DEFORMED=4809 undeformed=0 late=0 queue=1
+[INFO] [1795640494.857862, 486.074500]: cloud: 28100 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=4860 DEFORMED=4859 undeformed=0 late=0 queue=1
+[INFO] [1795640505.356927, 491.172000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=4911 DEFORMED=4910 undeformed=0 late=0 queue=1
+[INFO] [1795640515.804209, 496.273500]: cloud: 28097 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=4962 DEFORMED=4961 undeformed=0 late=0 queue=1
+[INFO] [1795640526.228447, 501.369000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=5013 DEFORMED=5012 undeformed=0 late=0 queue=1
+[INFO] [1795640536.571071, 506.464500]: cloud: 24961 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=5064 DEFORMED=5063 undeformed=0 late=0 queue=1
+[INFO] [1795640546.697667, 511.467500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=5114 DEFORMED=5113 undeformed=0 late=0 queue=1
+[INFO] [1795640556.859710, 516.473000]: cloud: 28101 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=5164 DEFORMED=5163 undeformed=0 late=0 queue=1
+[INFO] [1795640567.027936, 521.483500]: cloud: 28097 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=5214 DEFORMED=5213 undeformed=0 late=0 queue=1
+[INFO] [1795640577.190557, 526.489000]: cloud: 28096 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=5264 DEFORMED=5263 undeformed=0 late=0 queue=1
+[INFO] [1795640587.694277, 531.588500]: cloud: 28095 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=5315 DEFORMED=5314 undeformed=0 late=0 queue=1
+[INFO] [1795640598.147568, 536.685000]: cloud: 28097 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=5366 DEFORMED=5365 undeformed=0 late=0 queue=1
+[INFO] [1795640608.580455, 541.784000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=5417 DEFORMED=5416 undeformed=0 late=0 queue=1
+[INFO] [1795640619.036175, 546.875000]: cloud: 28104 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=5468 DEFORMED=5467 undeformed=0 late=0 queue=1
+[INFO] [1795640629.487927, 551.967500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=5519 DEFORMED=5518 undeformed=0 late=0 queue=1
+[INFO] [1795640639.794940, 556.972000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=5569 DEFORMED=5568 undeformed=0 late=0 queue=1
+[INFO] [1795640650.310744, 562.069000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=5620 DEFORMED=5619 undeformed=0 late=0 queue=1
+[INFO] [1795640660.664863, 567.069500]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=5670 DEFORMED=5669 undeformed=0 late=0 queue=1
+[INFO] [1795640671.022507, 572.155000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=5721 DEFORMED=5720 undeformed=0 late=0 queue=1
+[INFO] [1795640681.245272, 577.259000]: cloud: 28110 points, 360 sectors (0 empty), seam at 0.0 deg, direction -1, offsets 0.0000..0.0999 s | inputs=5772 DEFORMED=5771 undeformed=0 late=0 queue=1
+[INFO] [1795640682.635006, 577.912000]: imu_ahrs: 57772 samples, 164 without usable gravity (0.3%), bias=[-0.00863 -0.00625 -0.01013] rad/s
+[INFO] [1795640682.637627, 577.912000]: sweep_distortion: inputs=5778 deformed=5777 undeformed=0 late=0 no_mount=0
+Error in XmlRpcClient::writeRequest: write error (Connection refused).
+Error in XmlRpcDispatch::work: couldn't find source iterator
+Error in XmlRpcClient::writeRequest: write error (Connection refused).
+Error in XmlRpcDispatch::work: couldn't find source iterator
+Error in XmlRpcClient::writeRequest: write error (Connection refused).
+Error in XmlRpcDispatch::work: couldn't find source iterator
+Error in XmlRpcClient::writeRequest: write error (Connection refused).
+Error in XmlRpcDispatch::work: couldn't find source iterator
+Error in XmlRpcClient::writeRequest: write error (Connection refused).
+Error in XmlRpcDispatch::work: couldn't find source iterator
+Error in XmlRpcClient::writeRequest: write error (Connection refused).
+Error in XmlRpcDispatch::work: couldn't find source iterator
+Error in XmlRpcClient::writeRequest: write error (Connection refused).
+Error in XmlRpcDispatch::work: couldn't find source iterator
+[INFO] [1795639496.568461, 0.000000]: twist_to_wheels (Rocker-Bogie, 4-wheel counter-steer)
+[INFO] [1795639496.569013, 0.000000]:   wheelbase 0.7354  front track 0.2370  rear track 0.3664  max steer 1.100 rad
+[INFO] [1795639496.569491, 0.000000]:   wheel_radius = 0.1480 m
+[31mWARNING: disk usage in log directory [/home/alessandro/.ros/log] is over 1GB.
+It's recommended that you use the 'rosclean' command.[0m
+... logging to /home/alessandro/.ros/log/12112a88-e911-11f1-b684-d518aa931baa/roslaunch-LAPTOP-EU6F9FQD-149858.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+]2;/home/alessandro/journal_comparison/src/rocker_bogie/launch/lcmine_rocker_bogie_world.launch
+[1mstarted roslaunch server http://LAPTOP-EU6F9FQD:45407/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /gazebo/enable_ros_network: True
+ * /imu_ahrs/accel_gate: 0.15
+ * /imu_ahrs/angular_velocity_stddev: 0.009
+ * /imu_ahrs/bias_samples: 200
+ * /imu_ahrs/linear_acceleration_stddev: 0.021
+ * /imu_ahrs/orientation_stddev: 0.02
+ * /imu_ahrs/tau: 1.0
+ * /rocker_bogie/gazebo_ros_control/pid_gains/rev_5/d: 5.0
+ * /rocker_bogie/gazebo_ros_control/pid_gains/rev_5/i: 0.0
+ * /rocker_bogie/gazebo_ros_control/pid_gains/rev_5/p: 500.0
+ * /rocker_bogie/gazebo_ros_control/pid_gains/rev_6/d: 5.0
+ * /rocker_bogie/gazebo_ros_control/pid_gains/rev_6/i: 0.0
+ * /rocker_bogie/gazebo_ros_control/pid_gains/rev_6/p: 500.0
+ * /rocker_bogie/gazebo_ros_control/pid_gains/rev_7/d: 5.0
+ * /rocker_bogie/gazebo_ros_control/pid_gains/rev_7/i: 0.0
+ * /rocker_bogie/gazebo_ros_control/pid_gains/rev_7/p: 500.0
+ * /rocker_bogie/gazebo_ros_control/pid_gains/rev_8/d: 5.0
+ * /rocker_bogie/gazebo_ros_control/pid_gains/rev_8/i: 0.0
+ * /rocker_bogie/gazebo_ros_control/pid_gains/rev_8/p: 500.0
+ * /rocker_bogie/joint_state_controller/publish_rate: 50
+ * /rocker_bogie/joint_state_controller/type: joint_state_contr...
+ * /rocker_bogie/robot_description: <?xml version="1....
+ * /rocker_bogie/robot_state_publisher/tf_prefix: rocker_bogie
+ * /rocker_bogie/side_controller_left/joints: ['rev_11', 'rev_1...
+ * /rocker_bogie/side_controller_left/pid/d: 0.0
+ * /rocker_bogie/side_controller_left/pid/i: 9.831
+ * /rocker_bogie/side_controller_left/pid/i_clamp: 20.0
+ * /rocker_bogie/side_controller_left/pid/p: 10.225
+ * /rocker_bogie/side_controller_left/type: side_drive_contro...
+ * /rocker_bogie/side_controller_right/joints: ['rev_12', 'rev_1...
+ * /rocker_bogie/side_controller_right/pid/d: 0.0
+ * /rocker_bogie/side_controller_right/pid/i: 9.831
+ * /rocker_bogie/side_controller_right/pid/i_clamp: 20.0
+ * /rocker_bogie/side_controller_right/pid/p: 10.225
+ * /rocker_bogie/side_controller_right/type: side_drive_contro...
+ * /rocker_bogie/steer_controller_fl/joint: rev_5
+ * /rocker_bogie/steer_controller_fl/type: position_controll...
+ * /rocker_bogie/steer_controller_fr/joint: rev_7
+ * /rocker_bogie/steer_controller_fr/type: position_controll...
+ * /rocker_bogie/steer_controller_rl/joint: rev_6
+ * /rocker_bogie/steer_controller_rl/type: position_controll...
+ * /rocker_bogie/steer_controller_rr/joint: rev_8
+ * /rocker_bogie/steer_controller_rr/type: position_controll...
+ * /rocker_bogie/twist_to_wheels/front_track: 0.237
+ * /rocker_bogie/twist_to_wheels/max_steer_angle: 1.1
+ * /rocker_bogie/twist_to_wheels/min_angular: 0.0
+ * /rocker_bogie/twist_to_wheels/rear_track: 0.3664
+ * /rocker_bogie/twist_to_wheels/steering: True
+ * /rocker_bogie/twist_to_wheels/track_width: 0.5325
+ * /rocker_bogie/twist_to_wheels/wheel_radius: 0.148
+ * /rocker_bogie/twist_to_wheels/wheelbase: 0.7354
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+ * /sweep_distortion/base_frame: rocker_bogie/base...
+ * /sweep_distortion/cut_angle_deg: 0.0
+ * /sweep_distortion/frame_id: rocker_bogie/velo...
+ * /sweep_distortion/input: /velodyne_points_raw
+ * /sweep_distortion/model_name: rocker_bogie
+ * /sweep_distortion/output: /velodyne_points
+ * /sweep_distortion/rotor_dir: -1
+ * /sweep_distortion/rotor_hz: 10.0
+ * /sweep_distortion/sectors: 360
+ * /swept_robot_description: <robot name="rock...
+ * /use_sim_time: True
+
+NODES
+  /
+    gazebo (gazebo_ros/gzserver)
+    imu_ahrs (robot_metrics/imu_ahrs.py)
+    spawn_rocker_bogie (gazebo_ros/spawn_model)
+    sweep_distortion (robot_metrics/sweep_distortion.py)
+  /rocker_bogie/
+    controller_starter (controller_manager/controller_manager)
+    robot_state_publisher (robot_state_publisher/robot_state_publisher)
+    twist_to_wheels (rocker_bogie/twist_to_wheels.py)
+
+auto-starting new master
+[1mprocess[master]: started with pid [149917][0m
+[1mROS_MASTER_URI=http://localhost:11311[0m
+]2;/home/alessandro/journal_comparison/src/rocker_bogie/launch/lcmine_rocker_bogie_world.launch http://localhost:11311
+[1msetting /run_id to 12112a88-e911-11f1-b684-d518aa931baa[0m
+[1mprocess[rosout-1]: started with pid [149942][0m
+started core service [/rosout]
+[1mprocess[gazebo-2]: started with pid [149949][0m
+[1mprocess[spawn_rocker_bogie-3]: started with pid [149951][0m
+[1mprocess[sweep_distortion-4]: started with pid [149955][0m
+[1mprocess[rocker_bogie/controller_starter-5]: started with pid [149956][0m
+[1mprocess[rocker_bogie/twist_to_wheels-6]: started with pid [149957][0m
+[1mprocess[rocker_bogie/robot_state_publisher-7]: started with pid [149958][0m
+[1mprocess[imu_ahrs-8]: started with pid [149959][0m
+[1m[spawn_rocker_bogie-3] process has finished cleanly
+log file: /home/alessandro/.ros/log/12112a88-e911-11f1-b684-d518aa931baa/spawn_rocker_bogie-3*.log[0m
+[1m[rocker_bogie/controller_starter-5] process has finished cleanly
+log file: /home/alessandro/.ros/log/12112a88-e911-11f1-b684-d518aa931baa/rocker_bogie-controller_starter-5*.log[0m
+[imu_ahrs-8] killing on exit
+[rocker_bogie/robot_state_publisher-7] killing on exit
+[rocker_bogie/twist_to_wheels-6] killing on exit
+[sweep_distortion-4] killing on exit
+[gazebo-2] killing on exit
+[rosout-1] killing on exit
+[master] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

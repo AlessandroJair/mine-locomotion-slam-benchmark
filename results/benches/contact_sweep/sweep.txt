@@ -1,0 +1,330 @@
+
+CONTACT SENSITIVITY  |gt_a| RMS [m/s^2], rest (static) and drive  (mu1 longitudinal, mu2 lateral)
+   mu1    mu2         kp      kd robot             rest    drive  corrected  peak_Hz    v_m/s
+  0.75    0.5     100000     0.1 differential     0.294    2.199      2.179     12.8    0.489
+  0.75    0.5     100000     0.1 rocker_bogie     0.001    2.254      2.254     13.3    0.497
+  0.75    0.5     100000     0.1 tracked          0.008    1.612      1.612      8.9    0.500
+  0.75    0.5     100000       1 differential     0.267    2.130      2.113      8.6    0.489
+  0.75    0.5     100000       1 rocker_bogie     0.001    2.247      2.247     13.3    0.497
+  0.75    0.5     100000       1 tracked          0.008    1.624      1.624      8.8    0.500
+  0.75    0.5     100000      10 differential     0.259    2.180      2.165      5.0    0.493
+  0.75    0.5     100000      10 rocker_bogie     0.458    1.924      1.869     18.1    0.495
+  0.75    0.5     100000      10 tracked          0.007    1.636      1.636      8.8    0.500
+  0.75    0.5      1e+06     0.1 differential     0.000    1.215      1.215     41.0    0.500
+  0.75    0.5      1e+06     0.1 rocker_bogie     0.000    0.805      0.805     53.6    0.499
+  0.75    0.5      1e+06     0.1 tracked          0.082    4.446      4.445     17.3    0.502
+  0.75    0.5      1e+06       1 differential     0.000    1.213      1.213     41.1    0.500
+  0.75    0.5      1e+06       1 rocker_bogie     0.000    0.813      0.813     50.6    0.499
+  0.75    0.5      1e+06       1 tracked          0.073    4.542      4.541     17.3    0.502
+  0.75    0.5      1e+06      10 differential     0.000    1.201      1.201     44.2    0.500
+  0.75    0.5      1e+06      10 rocker_bogie     0.000    0.813      0.813     40.2    0.499
+  0.75    0.5      1e+06      10 tracked          0.071    4.420      4.420     17.3    0.502
+  0.75    0.5      1e+07     0.1 differential     0.000    1.432      1.432      6.7    0.499
+  0.75    0.5      1e+07     0.1 rocker_bogie     0.000    1.361      1.361     33.4    0.499
+  0.75    0.5      1e+07     0.1 tracked          0.525    3.357      3.315     17.6    0.501
+  0.75    0.5      1e+07       1 differential     0.000    1.448      1.448      6.7    0.499
+  0.75    0.5      1e+07       1 rocker_bogie     0.000    1.355      1.355      8.9    0.499
+  0.75    0.5      1e+07       1 tracked          0.528    3.723      3.685     17.9    0.501
+  0.75    0.5      1e+07      10 differential     0.000    1.462      1.462      6.7    0.499
+  0.75    0.5      1e+07      10 rocker_bogie     0.000    1.353      1.353      8.9    0.499
+  0.75    0.5      1e+07      10 tracked          0.521    3.449      3.409     17.6    0.501
+  0.75   0.75     100000     0.1 differential     0.290    2.218      2.199      5.4    0.490
+  0.75   0.75     100000     0.1 rocker_bogie     0.258    2.113      2.097     13.4    0.496
+  0.75   0.75     100000     0.1 tracked          0.007    1.632      1.632      8.7    0.500
+  0.75   0.75     100000       1 differential     0.283    2.287      2.270      5.5    0.491
+  0.75   0.75     100000       1 rocker_bogie     0.194    2.183      2.174     18.2    0.494
+  0.75   0.75     100000       1 tracked          0.007    1.644      1.644      8.7    0.500
+  0.75   0.75     100000      10 differential     0.249    2.229      2.215      5.0    0.491
+  0.75   0.75     100000      10 rocker_bogie     0.006    1.983      1.983     17.9    0.494
+  0.75   0.75     100000      10 tracked          0.006    1.702      1.702      8.7    0.500
+  0.75   0.75      1e+06     0.1 differential     0.000    1.207      1.207     39.9    0.500
+  0.75   0.75      1e+06     0.1 rocker_bogie     0.000    0.818      0.818     56.5    0.499
+  0.75   0.75      1e+06     0.1 tracked          0.057    4.468      4.468     17.0    0.501
+  0.75   0.75      1e+06       1 differential     0.000    1.198      1.198     49.0    0.500
+  0.75   0.75      1e+06       1 rocker_bogie     0.000    0.817      0.817     56.5    0.499
+  0.75   0.75      1e+06       1 tracked          0.055    4.449      4.449     17.0    0.501
+  0.75   0.75      1e+06      10 differential     0.000    1.204      1.204     44.2    0.500
+  0.75   0.75      1e+06      10 rocker_bogie     0.000    0.815      0.815     60.4    0.499
+  0.75   0.75      1e+06      10 tracked          0.032    4.457      4.457     17.0    0.501
+  0.75   0.75      1e+07     0.1 differential     0.000    1.476      1.476      6.8    0.499
+  0.75   0.75      1e+07     0.1 rocker_bogie     0.000    1.349      1.349     42.1    0.499
+  0.75   0.75      1e+07     0.1 tracked          0.374    3.323      3.302      8.6    0.502
+  0.75   0.75      1e+07       1 differential     0.000    1.475      1.475      6.7    0.499
+  0.75   0.75      1e+07       1 rocker_bogie     0.000    1.382      1.382     42.2    0.499
+  0.75   0.75      1e+07       1 tracked          0.375    3.260      3.239      8.5    0.501
+  0.75   0.75      1e+07      10 differential     0.000    1.463      1.463      6.8    0.499
+  0.75   0.75      1e+07      10 rocker_bogie     0.000    1.342      1.342     42.1    0.499
+  0.75   0.75      1e+07      10 tracked          0.364    3.275      3.255      8.5    0.502
+  0.75      1     100000     0.1 differential     0.287    3.562      3.551      9.8    0.491
+  0.75      1     100000     0.1 rocker_bogie     0.398    2.162      2.125     16.6    0.496
+  0.75      1     100000     0.1 tracked          0.000    1.606      1.606      8.7    0.499
+  0.75      1     100000       1 differential     0.282    2.086      2.067     13.5    0.492
+  0.75      1     100000       1 rocker_bogie     0.388    2.121      2.085     16.6    0.496
+  0.75      1     100000       1 tracked          0.000    1.626      1.626      8.8    0.499
+  0.75      1     100000      10 differential     0.249    2.173      2.158      5.1    0.492
+  0.75      1     100000      10 rocker_bogie     0.000    1.939      1.939     20.1    0.496
+  0.75      1     100000      10 tracked          0.006    1.729      1.729      8.7    0.500
+  0.75      1      1e+06     0.1 differential     0.000    1.282      1.282     49.8    0.501
+  0.75      1      1e+06     0.1 rocker_bogie     0.000    0.818      0.818     56.5    0.499
+  0.75      1      1e+06     0.1 tracked          0.140    4.435      4.433     25.2    0.497
+  0.75      1      1e+06       1 differential     0.000    1.282      1.282     49.8    0.501
+  0.75      1      1e+06       1 rocker_bogie     0.000    0.814      0.814     60.8    0.499
+  0.75      1      1e+06       1 tracked          0.139    4.412      4.410     16.7    0.497
+  0.75      1      1e+06      10 differential     0.000    1.239      1.239     41.9    0.502
+  0.75      1      1e+06      10 rocker_bogie     0.000    0.822      0.822     67.4    0.499
+  0.75      1      1e+06      10 tracked          0.135    4.448      4.446     16.7    0.497
+  0.75      1      1e+07     0.1 differential     0.000    1.462      1.462      6.7    0.500
+  0.75      1      1e+07     0.1 rocker_bogie     0.000    1.371      1.371     10.2    0.499
+  0.75      1      1e+07     0.1 tracked          0.603    3.402      3.348      8.7    0.499
+  0.75      1      1e+07       1 differential     0.000    1.472      1.472      6.7    0.500
+  0.75      1      1e+07       1 rocker_bogie     0.000    1.365      1.365     10.2    0.499
+  0.75      1      1e+07       1 tracked          0.605    3.177      3.119      8.7    0.499
+  0.75      1      1e+07      10 differential     0.000    1.472      1.472      6.7    0.500
+  0.75      1      1e+07      10 rocker_bogie     0.000    1.369      1.369     42.0    0.499
+  0.75      1      1e+07      10 tracked          0.597    3.124      3.067      8.7    0.499
+     1    0.5     100000     0.1 differential     0.294    2.217      2.197      8.0    0.490
+     1    0.5     100000     0.1 rocker_bogie     0.602    2.079      1.990     15.0    0.496
+     1    0.5     100000     0.1 tracked          0.008    1.758      1.758      8.8    0.500
+     1    0.5     100000       1 differential     0.257    2.055      2.039      8.0    0.491
+     1    0.5     100000       1 rocker_bogie     0.001    2.218      2.218     13.6    0.497
+     1    0.5     100000       1 tracked          0.008    1.760      1.760      8.9    0.500
+     1    0.5     100000      10 differential     0.278    2.136      2.118      6.7    0.494
+     1    0.5     100000      10 rocker_bogie     0.054    2.008      2.007     28.9    0.497
+     1    0.5     100000      10 tracked          0.007    1.832      1.832      8.8    0.500
+     1    0.5      1e+06     0.1 differential     0.000    1.282      1.282     43.4    0.500
+     1    0.5      1e+06     0.1 rocker_bogie     0.000    0.826      0.826     57.3    0.500
+     1    0.5      1e+06     0.1 tracked          0.050    4.424      4.423     17.2    0.502
+     1    0.5      1e+06       1 differential     0.000    1.285      1.285     41.1    0.500
+     1    0.5      1e+06       1 rocker_bogie     0.000    0.838      0.838     63.2    0.500
+     1    0.5      1e+06       1 tracked          0.050    4.433      4.433     17.3    0.502
+     1    0.5      1e+06      10 differential     0.000    1.262      1.262     41.9    0.500
+     1    0.5      1e+06      10 rocker_bogie     0.000    0.829      0.829     56.8    0.500
+     1    0.5      1e+06      10 tracked          0.049    4.397      4.397     17.3    0.502
+     1    0.5      1e+07     0.1 differential     0.000    1.465      1.465      6.8    0.499
+     1    0.5      1e+07     0.1 rocker_bogie     0.000    1.353      1.353      8.9    0.499
+     1    0.5      1e+07     0.1 tracked          0.259    3.509      3.499     17.9    0.501
+     1    0.5      1e+07       1 differential     0.000    1.461      1.461      6.7    0.499
+     1    0.5      1e+07       1 rocker_bogie     0.000    1.373      1.373     13.7    0.499
+     1    0.5      1e+07       1 tracked          0.254    3.446      3.437      8.8    0.501
+     1    0.5      1e+07      10 differential     0.000    1.470      1.470      6.7    0.499
+     1    0.5      1e+07      10 rocker_bogie     0.000    1.360      1.360     40.7    0.499
+     1    0.5      1e+07      10 tracked          0.254    3.450      3.441      8.8    0.501
+     1   0.75     100000     0.1 differential     0.287    2.323      2.306      9.8    0.491
+     1   0.75     100000     0.1 rocker_bogie     0.258    2.181      2.165     14.9    0.495
+     1   0.75     100000     0.1 tracked          0.000    1.625      1.625      8.8    0.501
+     1   0.75     100000       1 differential     0.282    2.094      2.075      7.7    0.491
+     1   0.75     100000       1 rocker_bogie     0.255    2.171      2.156     14.9    0.495
+     1   0.75     100000       1 tracked          0.007    1.638      1.638      8.8    0.501
+     1   0.75     100000      10 differential     0.249    2.166      2.152      5.1    0.492
+     1   0.75     100000      10 rocker_bogie     0.004    2.029      2.029     14.5    0.496
+     1   0.75     100000      10 tracked          0.007    1.766      1.766      8.8    0.501
+     1   0.75      1e+06     0.1 differential     0.000    1.278      1.278     49.8    0.501
+     1   0.75      1e+06     0.1 rocker_bogie     0.000    0.836      0.836     56.5    0.500
+     1   0.75      1e+06     0.1 tracked          0.028    4.560      4.560     17.3    0.502
+     1   0.75      1e+06       1 differential     0.000    1.272      1.272     49.8    0.501
+     1   0.75      1e+06       1 rocker_bogie     0.000    0.837      0.837     56.5    0.500
+     1   0.75      1e+06       1 tracked          0.023    4.506      4.506     17.0    0.502
+     1   0.75      1e+06      10 differential     0.000    1.238      1.238     41.9    0.501
+     1   0.75      1e+06      10 rocker_bogie     0.000    0.836      0.836     56.5    0.500
+     1   0.75      1e+06      10 tracked          0.029    4.520      4.520     17.3    0.502
+     1   0.75      1e+07     0.1 differential     0.000    1.470      1.470      6.7    0.500
+     1   0.75      1e+07     0.1 rocker_bogie     0.000    1.368      1.368     40.5    0.499
+     1   0.75      1e+07     0.1 tracked          0.272    3.392      3.381     17.6    0.501
+     1   0.75      1e+07       1 differential     0.000    1.477      1.477      6.7    0.500
+     1   0.75      1e+07       1 rocker_bogie     0.000    1.362      1.362     43.5    0.499
+     1   0.75      1e+07       1 tracked          0.284    3.438      3.426     17.6    0.501
+     1   0.75      1e+07      10 differential     0.000    1.475      1.475      6.7    0.500
+     1   0.75      1e+07      10 rocker_bogie     0.000    1.361      1.361     35.3    0.499
+     1   0.75      1e+07      10 tracked          0.289    3.429      3.417     17.6    0.501
+     1      1     100000     0.1 differential     0.284    2.301      2.284      6.9    0.491
+     1      1     100000     0.1 rocker_bogie     0.411    2.131      2.091     16.6    0.497
+     1      1     100000     0.1 tracked          0.000    1.650      1.650      8.8    0.500
+     1      1     100000       1 differential     0.283    2.108      2.089      9.8    0.492
+     1      1     100000       1 rocker_bogie     0.411    2.120      2.080     16.6    0.497
+     1      1     100000       1 tracked          0.000    1.651      1.651      8.8    0.501
+     1      1     100000      10 differential     0.260    2.256      2.241     11.0    0.491
+     1      1     100000      10 rocker_bogie     0.136    1.932      1.927     20.2    0.496
+     1      1     100000      10 tracked          0.006    1.719      1.719      8.8    0.501
+     1      1      1e+06     0.1 differential     0.000    1.272      1.272     49.8    0.502
+     1      1      1e+06     0.1 rocker_bogie     0.000    0.835      0.835     56.6    0.500
+     1      1      1e+06     0.1 tracked          0.090    4.518      4.517     16.9    0.501
+     1      1      1e+06       1 differential     0.000    1.260      1.260     49.9    0.502
+     1      1      1e+06       1 rocker_bogie     0.000    0.839      0.839     55.8    0.500
+     1      1      1e+06       1 tracked          0.078    4.514      4.514     16.8    0.501
+     1      1      1e+06      10 differential     0.000    1.246      1.246     39.8    0.502
+     1      1      1e+06      10 rocker_bogie     0.000    0.837      0.837     58.5    0.500
+     1      1      1e+06      10 tracked          0.072    4.524      4.523     16.9    0.501
+     1      1      1e+07     0.1 differential     0.000    1.477      1.477      6.7    0.500
+     1      1      1e+07     0.1 rocker_bogie     0.000    1.357      1.357     10.2    0.499
+     1      1      1e+07     0.1 tracked          0.410    3.354      3.329      8.7    0.500
+     1      1      1e+07       1 differential     0.000    1.464      1.464      6.8    0.500
+     1      1      1e+07       1 rocker_bogie     0.000    1.373      1.373     10.2    0.499
+     1      1      1e+07       1 tracked          0.422    3.315      3.288      8.7    0.500
+     1      1      1e+07      10 differential     0.000    1.492      1.492      6.8    0.500
+     1      1      1e+07      10 rocker_bogie     0.000    1.367      1.367     42.0    0.499
+     1      1      1e+07      10 tracked          0.420    3.313      3.286     17.6    0.500
+  1.25    0.5     100000     0.1 differential     0.294    2.194      2.174      7.9    0.491
+  1.25    0.5     100000     0.1 rocker_bogie     0.605    2.113      2.024      5.6    0.496
+  1.25    0.5     100000     0.1 tracked          0.008    1.749      1.749      8.8    0.500
+  1.25    0.5     100000       1 differential     0.257    2.045      2.029      8.8    0.491
+  1.25    0.5     100000       1 rocker_bogie     0.001    2.180      2.180     16.3    0.497
+  1.25    0.5     100000       1 tracked          0.008    1.762      1.762      8.8    0.500
+  1.25    0.5     100000      10 differential     0.278    2.141      2.123     13.4    0.494
+  1.25    0.5     100000      10 rocker_bogie     0.055    2.041      2.040     17.0    0.497
+  1.25    0.5     100000      10 tracked          0.007    1.832      1.832      8.9    0.500
+  1.25    0.5      1e+06     0.1 differential     0.000    1.280      1.280     43.4    0.500
+  1.25    0.5      1e+06     0.1 rocker_bogie     0.000    0.819      0.819     56.5    0.500
+  1.25    0.5      1e+06     0.1 tracked          0.050    4.400      4.400     17.3    0.502
+  1.25    0.5      1e+06       1 differential     0.000    1.285      1.285     41.1    0.500
+  1.25    0.5      1e+06       1 rocker_bogie     0.000    0.837      0.837     56.2    0.500
+  1.25    0.5      1e+06       1 tracked          0.050    4.402      4.402     17.3    0.502
+  1.25    0.5      1e+06      10 differential     0.000    1.262      1.262     41.9    0.500
+  1.25    0.5      1e+06      10 rocker_bogie     0.000    0.828      0.828     50.5    0.500
+  1.25    0.5      1e+06      10 tracked          0.049    4.464      4.464     17.3    0.502
+  1.25    0.5      1e+07     0.1 differential     0.000    1.467      1.467      6.7    0.499
+  1.25    0.5      1e+07     0.1 rocker_bogie     0.000    1.349      1.349      8.9    0.499
+  1.25    0.5      1e+07     0.1 tracked          0.260    3.501      3.491      8.8    0.501
+  1.25    0.5      1e+07       1 differential     0.000    1.463      1.463      6.7    0.499
+  1.25    0.5      1e+07       1 rocker_bogie     0.000    1.365      1.365     36.6    0.499
+  1.25    0.5      1e+07       1 tracked          0.253    3.392      3.383      8.8    0.501
+  1.25    0.5      1e+07      10 differential     0.000    1.471      1.471      6.8    0.499
+  1.25    0.5      1e+07      10 rocker_bogie     0.000    1.345      1.345      8.9    0.499
+  1.25    0.5      1e+07      10 tracked          0.254    3.463      3.453      8.8    0.501
+  1.25   0.75     100000     0.1 differential     0.287    2.319      2.301      9.8    0.491
+  1.25   0.75     100000     0.1 rocker_bogie     0.192    2.194      2.185     21.7    0.494
+  1.25   0.75     100000     0.1 tracked          0.000    1.630      1.630      8.8    0.501
+  1.25   0.75     100000       1 differential     0.282    2.100      2.081      7.6    0.491
+  1.25   0.75     100000       1 rocker_bogie     0.255    2.104      2.088     22.2    0.495
+  1.25   0.75     100000       1 tracked          0.007    1.650      1.650      8.8    0.501
+  1.25   0.75     100000      10 differential     0.249    2.148      2.133      5.1    0.492
+  1.25   0.75     100000      10 rocker_bogie     0.006    1.995      1.995     17.9    0.495
+  1.25   0.75     100000      10 tracked          0.007    1.775      1.775      8.8    0.501
+  1.25   0.75      1e+06     0.1 differential     0.000    1.285      1.285     49.8    0.501
+  1.25   0.75      1e+06     0.1 rocker_bogie     0.000    0.836      0.836     56.5    0.500
+  1.25   0.75      1e+06     0.1 tracked          0.028    4.591      4.591     17.3    0.502
+  1.25   0.75      1e+06       1 differential     0.000    1.273      1.273     49.8    0.501
+  1.25   0.75      1e+06       1 rocker_bogie     0.000    0.838      0.838     56.5    0.500
+  1.25   0.75      1e+06       1 tracked          0.023    4.559      4.559     17.0    0.502
+  1.25   0.75      1e+06      10 differential     0.000    1.238      1.238     41.9    0.501
+  1.25   0.75      1e+06      10 rocker_bogie     0.000    0.838      0.838     56.5    0.500
+  1.25   0.75      1e+06      10 tracked          0.028    4.568      4.568     17.0    0.502
+  1.25   0.75      1e+07     0.1 differential     0.000    1.471      1.471      6.7    0.500
+  1.25   0.75      1e+07     0.1 rocker_bogie     0.000    1.374      1.374     41.8    0.499
+  1.25   0.75      1e+07     0.1 tracked          0.272    3.454      3.443     17.6    0.501
+  1.25   0.75      1e+07       1 differential     0.000    1.468      1.468      6.7    0.500
+  1.25   0.75      1e+07       1 rocker_bogie     0.000    1.379      1.379     42.2    0.499
+  1.25   0.75      1e+07       1 tracked          0.284    3.404      3.393     17.6    0.501
+  1.25   0.75      1e+07      10 differential     0.000    1.469      1.469      6.7    0.500
+  1.25   0.75      1e+07      10 rocker_bogie     0.000    1.372      1.372     35.3    0.499
+  1.25   0.75      1e+07      10 tracked          0.289    3.446      3.434     17.6    0.501
+  1.25      1     100000     0.1 differential     0.284    2.351      2.334     10.8    0.491
+  1.25      1     100000     0.1 rocker_bogie     0.396    2.151      2.115     16.6    0.497
+  1.25      1     100000     0.1 tracked          0.000    1.654      1.654      8.8    0.500
+  1.25      1     100000       1 differential     0.283    2.105      2.086      9.8    0.492
+  1.25      1     100000       1 rocker_bogie     0.396    2.131      2.094     16.6    0.497
+  1.25      1     100000       1 tracked          0.000    1.656      1.656      8.8    0.501
+  1.25      1     100000      10 differential     0.260    2.280      2.266     11.5    0.490
+  1.25      1     100000      10 rocker_bogie     0.000    1.941      1.941     19.2    0.496
+  1.25      1     100000      10 tracked          0.006    1.699      1.699      8.8    0.501
+  1.25      1      1e+06     0.1 differential     0.000    1.274      1.274     49.8    0.502
+  1.25      1      1e+06     0.1 rocker_bogie     0.000    0.838      0.838     56.6    0.500
+  1.25      1      1e+06     0.1 tracked          0.089    4.535      4.534     16.8    0.501
+  1.25      1      1e+06       1 differential     0.000    1.262      1.262     49.8    0.502
+  1.25      1      1e+06       1 rocker_bogie     0.000    0.845      0.845     58.4    0.500
+  1.25      1      1e+06       1 tracked          0.078    4.530      4.530     16.9    0.501
+  1.25      1      1e+06      10 differential     0.000    1.244      1.244     41.9    0.502
+  1.25      1      1e+06      10 rocker_bogie     0.000    0.839      0.839     56.6    0.500
+  1.25      1      1e+06      10 tracked          0.072    4.501      4.500     16.9    0.501
+  1.25      1      1e+07     0.1 differential     0.000    1.449      1.449      6.7    0.500
+  1.25      1      1e+07     0.1 rocker_bogie     0.000    1.381      1.381     10.2    0.499
+  1.25      1      1e+07     0.1 tracked          0.409    3.324      3.299      8.7    0.500
+  1.25      1      1e+07       1 differential     0.000    1.443      1.443      6.7    0.500
+  1.25      1      1e+07       1 rocker_bogie     0.000    1.387      1.387     10.2    0.499
+  1.25      1      1e+07       1 tracked          0.422    3.317      3.290      8.7    0.500
+  1.25      1      1e+07      10 differential     0.000    1.489      1.489      6.8    0.500
+  1.25      1      1e+07      10 rocker_bogie     0.000    1.380      1.380     10.2    0.499
+  1.25      1      1e+07      10 tracked          0.418    3.312      3.285     17.6    0.500
+
+ranking (most vibration first) and tracked ratio
+mu1=0.75 mu2=0.5 kp=100000 kd=0.1 rocker_bogie > differential > tracked   tracked/differential 0.74  tracked/rocker_bogie 0.72
+mu1=0.75 mu2=0.5 kp=100000 kd=1 rocker_bogie > differential > tracked   tracked/differential 0.77  tracked/rocker_bogie 0.72
+mu1=0.75 mu2=0.5 kp=100000 kd=10 differential > rocker_bogie > tracked   tracked/differential 0.76  tracked/rocker_bogie 0.88
+mu1=0.75 mu2=0.5 kp=1e+06 kd=0.1 tracked > differential > rocker_bogie   tracked/differential 3.66  tracked/rocker_bogie 5.52
+mu1=0.75 mu2=0.5 kp=1e+06 kd=1 tracked > differential > rocker_bogie   tracked/differential 3.74  tracked/rocker_bogie 5.58
+mu1=0.75 mu2=0.5 kp=1e+06 kd=10 tracked > differential > rocker_bogie   tracked/differential 3.68  tracked/rocker_bogie 5.44
+mu1=0.75 mu2=0.5 kp=1e+07 kd=0.1 tracked > differential > rocker_bogie   tracked/differential 2.32  tracked/rocker_bogie 2.44
+mu1=0.75 mu2=0.5 kp=1e+07 kd=1 tracked > differential > rocker_bogie   tracked/differential 2.54  tracked/rocker_bogie 2.72
+mu1=0.75 mu2=0.5 kp=1e+07 kd=10 tracked > differential > rocker_bogie   tracked/differential 2.33  tracked/rocker_bogie 2.52
+mu1=0.75 mu2=0.75 kp=100000 kd=0.1 differential > rocker_bogie > tracked   tracked/differential 0.74  tracked/rocker_bogie 0.78
+mu1=0.75 mu2=0.75 kp=100000 kd=1 differential > rocker_bogie > tracked   tracked/differential 0.72  tracked/rocker_bogie 0.76
+mu1=0.75 mu2=0.75 kp=100000 kd=10 differential > rocker_bogie > tracked   tracked/differential 0.77  tracked/rocker_bogie 0.86
+mu1=0.75 mu2=0.75 kp=1e+06 kd=0.1 tracked > differential > rocker_bogie   tracked/differential 3.70  tracked/rocker_bogie 5.46
+mu1=0.75 mu2=0.75 kp=1e+06 kd=1 tracked > differential > rocker_bogie   tracked/differential 3.71  tracked/rocker_bogie 5.45
+mu1=0.75 mu2=0.75 kp=1e+06 kd=10 tracked > differential > rocker_bogie   tracked/differential 3.70  tracked/rocker_bogie 5.47
+mu1=0.75 mu2=0.75 kp=1e+07 kd=0.1 tracked > differential > rocker_bogie   tracked/differential 2.24  tracked/rocker_bogie 2.45
+mu1=0.75 mu2=0.75 kp=1e+07 kd=1 tracked > differential > rocker_bogie   tracked/differential 2.20  tracked/rocker_bogie 2.34
+mu1=0.75 mu2=0.75 kp=1e+07 kd=10 tracked > differential > rocker_bogie   tracked/differential 2.23  tracked/rocker_bogie 2.42
+mu1=0.75 mu2=1 kp=100000 kd=0.1 differential > rocker_bogie > tracked   tracked/differential 0.45  tracked/rocker_bogie 0.76
+mu1=0.75 mu2=1 kp=100000 kd=1  rocker_bogie > differential > tracked   tracked/differential 0.79  tracked/rocker_bogie 0.78
+mu1=0.75 mu2=1 kp=100000 kd=10 differential > rocker_bogie > tracked   tracked/differential 0.80  tracked/rocker_bogie 0.89
+mu1=0.75 mu2=1 kp=1e+06 kd=0.1 tracked > differential > rocker_bogie   tracked/differential 3.46  tracked/rocker_bogie 5.42
+mu1=0.75 mu2=1 kp=1e+06 kd=1   tracked > differential > rocker_bogie   tracked/differential 3.44  tracked/rocker_bogie 5.42
+mu1=0.75 mu2=1 kp=1e+06 kd=10  tracked > differential > rocker_bogie   tracked/differential 3.59  tracked/rocker_bogie 5.41
+mu1=0.75 mu2=1 kp=1e+07 kd=0.1 tracked > differential > rocker_bogie   tracked/differential 2.29  tracked/rocker_bogie 2.44
+mu1=0.75 mu2=1 kp=1e+07 kd=1   tracked > differential > rocker_bogie   tracked/differential 2.12  tracked/rocker_bogie 2.28
+mu1=0.75 mu2=1 kp=1e+07 kd=10  tracked > differential > rocker_bogie   tracked/differential 2.08  tracked/rocker_bogie 2.24
+mu1=1 mu2=0.5 kp=100000 kd=0.1 differential > rocker_bogie > tracked   tracked/differential 0.80  tracked/rocker_bogie 0.88
+mu1=1 mu2=0.5 kp=100000 kd=1   rocker_bogie > differential > tracked   tracked/differential 0.86  tracked/rocker_bogie 0.79
+mu1=1 mu2=0.5 kp=100000 kd=10  differential > rocker_bogie > tracked   tracked/differential 0.86  tracked/rocker_bogie 0.91
+mu1=1 mu2=0.5 kp=1e+06 kd=0.1  tracked > differential > rocker_bogie   tracked/differential 3.45  tracked/rocker_bogie 5.35
+mu1=1 mu2=0.5 kp=1e+06 kd=1    tracked > differential > rocker_bogie   tracked/differential 3.45  tracked/rocker_bogie 5.29
+mu1=1 mu2=0.5 kp=1e+06 kd=10   tracked > differential > rocker_bogie   tracked/differential 3.49  tracked/rocker_bogie 5.30
+mu1=1 mu2=0.5 kp=1e+07 kd=0.1  tracked > differential > rocker_bogie   tracked/differential 2.39  tracked/rocker_bogie 2.59
+mu1=1 mu2=0.5 kp=1e+07 kd=1    tracked > differential > rocker_bogie   tracked/differential 2.35  tracked/rocker_bogie 2.50
+mu1=1 mu2=0.5 kp=1e+07 kd=10   tracked > differential > rocker_bogie   tracked/differential 2.34  tracked/rocker_bogie 2.53
+mu1=1 mu2=0.75 kp=100000 kd=0.1 differential > rocker_bogie > tracked   tracked/differential 0.70  tracked/rocker_bogie 0.75
+mu1=1 mu2=0.75 kp=100000 kd=1  rocker_bogie > differential > tracked   tracked/differential 0.79  tracked/rocker_bogie 0.76
+mu1=1 mu2=0.75 kp=100000 kd=10 differential > rocker_bogie > tracked   tracked/differential 0.82  tracked/rocker_bogie 0.87
+mu1=1 mu2=0.75 kp=1e+06 kd=0.1 tracked > differential > rocker_bogie   tracked/differential 3.57  tracked/rocker_bogie 5.46
+mu1=1 mu2=0.75 kp=1e+06 kd=1   tracked > differential > rocker_bogie   tracked/differential 3.54  tracked/rocker_bogie 5.38
+mu1=1 mu2=0.75 kp=1e+06 kd=10  tracked > differential > rocker_bogie   tracked/differential 3.65  tracked/rocker_bogie 5.41
+mu1=1 mu2=0.75 kp=1e+07 kd=0.1 tracked > differential > rocker_bogie   tracked/differential 2.30  tracked/rocker_bogie 2.47
+mu1=1 mu2=0.75 kp=1e+07 kd=1   tracked > differential > rocker_bogie   tracked/differential 2.32  tracked/rocker_bogie 2.52
+mu1=1 mu2=0.75 kp=1e+07 kd=10  tracked > differential > rocker_bogie   tracked/differential 2.32  tracked/rocker_bogie 2.51
+mu1=1 mu2=1 kp=100000 kd=0.1   differential > rocker_bogie > tracked   tracked/differential 0.72  tracked/rocker_bogie 0.79
+mu1=1 mu2=1 kp=100000 kd=1     differential > rocker_bogie > tracked   tracked/differential 0.79  tracked/rocker_bogie 0.79
+mu1=1 mu2=1 kp=100000 kd=10    differential > rocker_bogie > tracked   tracked/differential 0.77  tracked/rocker_bogie 0.89
+mu1=1 mu2=1 kp=1e+06 kd=0.1    tracked > differential > rocker_bogie   tracked/differential 3.55  tracked/rocker_bogie 5.41
+mu1=1 mu2=1 kp=1e+06 kd=1      tracked > differential > rocker_bogie   tracked/differential 3.58  tracked/rocker_bogie 5.38
+mu1=1 mu2=1 kp=1e+06 kd=10     tracked > differential > rocker_bogie   tracked/differential 3.63  tracked/rocker_bogie 5.41
+mu1=1 mu2=1 kp=1e+07 kd=0.1    tracked > differential > rocker_bogie   tracked/differential 2.25  tracked/rocker_bogie 2.45
+mu1=1 mu2=1 kp=1e+07 kd=1      tracked > differential > rocker_bogie   tracked/differential 2.25  tracked/rocker_bogie 2.40
+mu1=1 mu2=1 kp=1e+07 kd=10     tracked > differential > rocker_bogie   tracked/differential 2.20  tracked/rocker_bogie 2.40
+mu1=1.25 mu2=0.5 kp=100000 kd=0.1 differential > rocker_bogie > tracked   tracked/differential 0.80  tracked/rocker_bogie 0.86
+mu1=1.25 mu2=0.5 kp=100000 kd=1 rocker_bogie > differential > tracked   tracked/differential 0.87  tracked/rocker_bogie 0.81
+mu1=1.25 mu2=0.5 kp=100000 kd=10 differential > rocker_bogie > tracked   tracked/differential 0.86  tracked/rocker_bogie 0.90
+mu1=1.25 mu2=0.5 kp=1e+06 kd=0.1 tracked > differential > rocker_bogie   tracked/differential 3.44  tracked/rocker_bogie 5.37
+mu1=1.25 mu2=0.5 kp=1e+06 kd=1 tracked > differential > rocker_bogie   tracked/differential 3.43  tracked/rocker_bogie 5.26
+mu1=1.25 mu2=0.5 kp=1e+06 kd=10 tracked > differential > rocker_bogie   tracked/differential 3.54  tracked/rocker_bogie 5.39
+mu1=1.25 mu2=0.5 kp=1e+07 kd=0.1 tracked > differential > rocker_bogie   tracked/differential 2.38  tracked/rocker_bogie 2.59
+mu1=1.25 mu2=0.5 kp=1e+07 kd=1 tracked > differential > rocker_bogie   tracked/differential 2.31  tracked/rocker_bogie 2.48
+mu1=1.25 mu2=0.5 kp=1e+07 kd=10 tracked > differential > rocker_bogie   tracked/differential 2.35  tracked/rocker_bogie 2.57
+mu1=1.25 mu2=0.75 kp=100000 kd=0.1 differential > rocker_bogie > tracked   tracked/differential 0.71  tracked/rocker_bogie 0.75
+mu1=1.25 mu2=0.75 kp=100000 kd=1 rocker_bogie > differential > tracked   tracked/differential 0.79  tracked/rocker_bogie 0.79
+mu1=1.25 mu2=0.75 kp=100000 kd=10 differential > rocker_bogie > tracked   tracked/differential 0.83  tracked/rocker_bogie 0.89
+mu1=1.25 mu2=0.75 kp=1e+06 kd=0.1 tracked > differential > rocker_bogie   tracked/differential 3.57  tracked/rocker_bogie 5.49
+mu1=1.25 mu2=0.75 kp=1e+06 kd=1 tracked > differential > rocker_bogie   tracked/differential 3.58  tracked/rocker_bogie 5.44
+mu1=1.25 mu2=0.75 kp=1e+06 kd=10 tracked > differential > rocker_bogie   tracked/differential 3.69  tracked/rocker_bogie 5.45
+mu1=1.25 mu2=0.75 kp=1e+07 kd=0.1 tracked > differential > rocker_bogie   tracked/differential 2.34  tracked/rocker_bogie 2.51
+mu1=1.25 mu2=0.75 kp=1e+07 kd=1 tracked > differential > rocker_bogie   tracked/differential 2.31  tracked/rocker_bogie 2.46
+mu1=1.25 mu2=0.75 kp=1e+07 kd=10 tracked > differential > rocker_bogie   tracked/differential 2.34  tracked/rocker_bogie 2.50
+mu1=1.25 mu2=1 kp=100000 kd=0.1 differential > rocker_bogie > tracked   tracked/differential 0.71  tracked/rocker_bogie 0.78
+mu1=1.25 mu2=1 kp=100000 kd=1  rocker_bogie > differential > tracked   tracked/differential 0.79  tracked/rocker_bogie 0.79
+mu1=1.25 mu2=1 kp=100000 kd=10 differential > rocker_bogie > tracked   tracked/differential 0.75  tracked/rocker_bogie 0.87
+mu1=1.25 mu2=1 kp=1e+06 kd=0.1 tracked > differential > rocker_bogie   tracked/differential 3.56  tracked/rocker_bogie 5.41
+mu1=1.25 mu2=1 kp=1e+06 kd=1   tracked > differential > rocker_bogie   tracked/differential 3.59  tracked/rocker_bogie 5.36
+mu1=1.25 mu2=1 kp=1e+06 kd=10  tracked > differential > rocker_bogie   tracked/differential 3.62  tracked/rocker_bogie 5.37
+mu1=1.25 mu2=1 kp=1e+07 kd=0.1 tracked > differential > rocker_bogie   tracked/differential 2.28  tracked/rocker_bogie 2.39
+mu1=1.25 mu2=1 kp=1e+07 kd=1   tracked > differential > rocker_bogie   tracked/differential 2.28  tracked/rocker_bogie 2.37
+mu1=1.25 mu2=1 kp=1e+07 kd=10  tracked > differential > rocker_bogie   tracked/differential 2.21  tracked/rocker_bogie 2.38
+figure: /home/alessandro/vibration_bench/contact_sweep/contact_sweep.png

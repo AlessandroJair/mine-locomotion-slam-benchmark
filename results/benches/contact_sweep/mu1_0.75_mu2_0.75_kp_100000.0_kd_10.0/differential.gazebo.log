@@ -1,0 +1,116 @@
+xacro: in-order processing became default in ROS Melodic. You can drop the option.
+[33m[WARN] [1795475851.236813408]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.[0m
+INFO: cannot create a symlink to latest log directory: [Errno 17] File exists: '/home/alessandro/.ros/log/0e5f05fa-e794-11f1-91fe-892d81a5197e' -> '/home/alessandro/.ros/log/latest'
+INFO: cannot create a symlink to latest log directory: [Errno 17] File exists: '/home/alessandro/.ros/log/0e5f05fa-e794-11f1-91fe-892d81a5197e' -> '/home/alessandro/.ros/log/latest'
+[INFO] [1795475851.507180, 0.000000]: imu_ahrs: complementary filter tau=1.00 s, gate |a|/g +-15%, bias from 200 still samples
+[INFO] [1795475851.502327, 0.000000]: Loading model XML from Gazebo Model Database
+[INFO] [1795475851.503738, 0.000000]: Waiting for service /gazebo/spawn_sdf_model
+[INFO] [1795475853.310651, 0.000000]: Calling service /gazebo/spawn_sdf_model
+[INFO] [1795475856.054741, 0.000500]: Spawn status: SpawnModel: Successfully spawned entity
+[33m[WARN] [1795475856.101626041, 0.000500000]: missing <robotNamespace>, set to default: /differential/[0m
+Loaded 'joint_state_controller'
+Loaded 'wheel_vel_controller_fl'
+Loaded 'wheel_vel_controller_fr'
+Loaded 'wheel_vel_controller_rl'
+Loaded 'wheel_vel_controller_rr'
+Started ['joint_state_controller'] successfully
+Started ['wheel_vel_controller_fl'] successfully
+Started ['wheel_vel_controller_fr'] successfully
+Started ['wheel_vel_controller_rl'] successfully
+Started ['wheel_vel_controller_rr'] successfully
+[INFO] [1795475861.550340, 2.611000]: imu_ahrs: gyro bias [-0.00562 +0.00000 +0.00775] rad/s from 200 samples; initial attitude roll=-2.30 pitch=-3.73 deg
+[INFO] [1795475949.737984, 46.668500]: imu_ahrs: 4666 samples, 722 without usable gravity (15.5%), bias=[-0.00562 +0.00000 +0.00775] rad/s
+[INFO] [1795475851.603864, 0.000000]: twist_to_wheels (Husky, skid-steer) started
+[INFO] [1795475851.604437, 0.000000]:   track_width  = 0.5709 m
+[INFO] [1795475851.604919, 0.000000]:   wheel_radius = 0.14800 m
+Segmentation fault (core dumped)
+[31mWARNING: disk usage in log directory [/home/alessandro/.ros/log] is over 1GB.
+It's recommended that you use the 'rosclean' command.[0m
+... logging to /home/alessandro/.ros/log/0e5f05fa-e794-11f1-91fe-892d81a5197e/roslaunch-LAPTOP-EU6F9FQD-31984.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+]2;/home/alessandro/journal_comparison/src/differential/launch/lcmine_husky_world.launch
+[1mstarted roslaunch server http://LAPTOP-EU6F9FQD:45143/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /gazebo/enable_ros_network: True
+ * /husky/gazebo_ros_control/pid_gains/back_left_joint/d: 0.0
+ * /husky/gazebo_ros_control/pid_gains/back_left_joint/i: 14.746
+ * /husky/gazebo_ros_control/pid_gains/back_left_joint/i_clamp: 30.0
+ * /husky/gazebo_ros_control/pid_gains/back_left_joint/p: 15.337
+ * /husky/gazebo_ros_control/pid_gains/back_right_joint/d: 0.0
+ * /husky/gazebo_ros_control/pid_gains/back_right_joint/i: 14.746
+ * /husky/gazebo_ros_control/pid_gains/back_right_joint/i_clamp: 30.0
+ * /husky/gazebo_ros_control/pid_gains/back_right_joint/p: 15.337
+ * /husky/gazebo_ros_control/pid_gains/front_left_joint/d: 0.0
+ * /husky/gazebo_ros_control/pid_gains/front_left_joint/i: 14.746
+ * /husky/gazebo_ros_control/pid_gains/front_left_joint/i_clamp: 30.0
+ * /husky/gazebo_ros_control/pid_gains/front_left_joint/p: 15.337
+ * /husky/gazebo_ros_control/pid_gains/front_right_joint/d: 0.0
+ * /husky/gazebo_ros_control/pid_gains/front_right_joint/i: 14.746
+ * /husky/gazebo_ros_control/pid_gains/front_right_joint/i_clamp: 30.0
+ * /husky/gazebo_ros_control/pid_gains/front_right_joint/p: 15.337
+ * /husky/joint_state_controller/publish_rate: 50
+ * /husky/joint_state_controller/type: joint_state_contr...
+ * /husky/robot_description: <?xml version="1....
+ * /husky/robot_state_publisher/tf_prefix: husky
+ * /husky/twist_to_wheels/min_angular: 0.0
+ * /husky/twist_to_wheels/track_width: 0.5709
+ * /husky/twist_to_wheels/wheel_radius: 0.148
+ * /husky/wheel_vel_controller_fl/joint: front_left_joint
+ * /husky/wheel_vel_controller_fl/type: velocity_controll...
+ * /husky/wheel_vel_controller_fr/joint: front_right_joint
+ * /husky/wheel_vel_controller_fr/type: velocity_controll...
+ * /husky/wheel_vel_controller_rl/joint: back_left_joint
+ * /husky/wheel_vel_controller_rl/type: velocity_controll...
+ * /husky/wheel_vel_controller_rr/joint: back_right_joint
+ * /husky/wheel_vel_controller_rr/type: velocity_controll...
+ * /imu_ahrs/accel_gate: 0.15
+ * /imu_ahrs/angular_velocity_stddev: 0.009
+ * /imu_ahrs/bias_samples: 200
+ * /imu_ahrs/linear_acceleration_stddev: 0.021
+ * /imu_ahrs/orientation_stddev: 0.02
+ * /imu_ahrs/tau: 1.0
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+ * /use_sim_time: True
+
+NODES
+  /
+    gazebo (gazebo_ros/gzserver)
+    imu_ahrs (robot_metrics/imu_ahrs.py)
+    spawn_husky (gazebo_ros/spawn_model)
+  /husky/
+    controller_starter (controller_manager/controller_manager)
+    robot_state_publisher (robot_state_publisher/robot_state_publisher)
+    twist_to_wheels (differential/twist_to_wheels.py)
+
+auto-starting new master
+[1mprocess[master]: started with pid [32028][0m
+[1mROS_MASTER_URI=http://localhost:11311[0m
+]2;/home/alessandro/journal_comparison/src/differential/launch/lcmine_husky_world.launch http://localhost:11311
+[1msetting /run_id to 0e5f05fa-e794-11f1-91fe-892d81a5197e[0m
+[1mprocess[rosout-1]: started with pid [32053][0m
+started core service [/rosout]
+[1mprocess[gazebo-2]: started with pid [32061][0m
+[1mprocess[spawn_husky-3]: started with pid [32066][0m
+[1mprocess[husky/controller_starter-4]: started with pid [32068][0m
+[1mprocess[husky/twist_to_wheels-5]: started with pid [32069][0m
+[1mprocess[husky/robot_state_publisher-6]: started with pid [32070][0m
+[1mprocess[imu_ahrs-7]: started with pid [32071][0m
+[1m[spawn_husky-3] process has finished cleanly
+log file: /home/alessandro/.ros/log/0e5f05fa-e794-11f1-91fe-892d81a5197e/spawn_husky-3*.log[0m
+[1m[husky/controller_starter-4] process has finished cleanly
+log file: /home/alessandro/.ros/log/0e5f05fa-e794-11f1-91fe-892d81a5197e/husky-controller_starter-4*.log[0m
+[imu_ahrs-7] killing on exit
+[husky/robot_state_publisher-6] killing on exit
+[husky/twist_to_wheels-5] killing on exit
+[gazebo-2] killing on exit
+[rosout-1] killing on exit
+[master] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

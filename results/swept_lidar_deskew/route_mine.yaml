@@ -1,0 +1,66 @@
+
+route:
+  name: "mine_loop_2026"
+  frame: "gazebo_world"
+
+  max_spacing_m: 4.0
+
+  waypoints:
+    - {name: "start",            x:  33.5, y:   0.2, yaw:    0.0}
+
+    - {name: "north_mid",        x:  43.0, y:   0.2, yaw:    0.0}
+    - {name: "ne_corner",        x:  52.5, y:   0.2, yaw:  300.0}
+
+    - {name: "east_north",       x:  54.0, y:  -8.0, yaw:  270.0}
+    - {name: "east_mid",         x:  54.0, y: -17.0, yaw:  270.0}
+    - {name: "step_run_up",      x:  54.0, y: -23.0, yaw:  270.0}
+
+    - {name: "step_exit",        x:  55.5, y: -31.0, yaw:  270.0}
+
+    - {name: "step_descent",     x:  55.0, y: -34.0, yaw:  240.0}
+
+    - {name: "se_corner",        x:  51.5, y: -37.0, yaw:  210.0}
+
+    - {name: "se_gallery_in",    x:  44.5, y: -39.2, yaw:  190.0}
+
+    - {name: "south_east",       x:  41.0, y: -38.8, yaw:  180.0}
+    - {name: "south_mid",        x:  31.0, y: -39.5, yaw:  180.0}
+    - {name: "south_west",       x:  22.0, y: -38.5, yaw:  170.0}
+
+    - {name: "sw_approach",      x: 20.75, y: -36.75, yaw:  130.0}
+
+    - {name: "sw_corner",        x:  19.5, y: -34.0, yaw:   90.0}
+    - {name: "west_south",       x:  19.0, y: -24.0, yaw:   90.0}
+    - {name: "west_mid",         x:  18.5, y: -14.0, yaw:   90.0}
+    - {name: "nw_corner",        x:  19.0, y:  -3.0, yaw:   60.0}
+
+    - {name: "north_west",       x:  25.5, y:   0.2, yaw:    0.0}
+    - {name: "loop_close",       x:  33.5, y:   0.2, yaw:    0.0}
+
+navigation_params:
+  goal_tolerance: 0.8
+  angular_tolerance: 0.15
+
+  max_linear_speed: 0.4
+  max_angular_speed: 0.8
+
+  linear_kp: 0.6
+  angular_kp: 1.2
+
+  approach_distance: 2.0
+  approach_speed: 0.2
+
+  use_move_base: true
+  move_base_timeout: 180.0
+  move_base_retry_count: 2
+
+platform_limits:
+  rocker_bogie:
+    min_turn_radius: 0.0
+    can_pivot_in_place: true
+  differential:
+    min_turn_radius: 0.0
+    can_pivot_in_place: true
+  tracked:
+    min_turn_radius: 0.0
+    can_pivot_in_place: true

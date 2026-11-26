@@ -1,0 +1,117 @@
+The PostScript backend does not support transparency; partially transparent artists will be rendered opaque.
+The PostScript backend does not support transparency; partially transparent artists will be rendered opaque.
+evaluating /home/alessandro/metrics_VF_rays/fixed_trajectory/normal_lidar/differential/run01
+evaluating /home/alessandro/metrics_VF_rays/fixed_trajectory/normal_lidar/differential/run02
+evaluating /home/alessandro/metrics_VF_rays/fixed_trajectory/normal_lidar/differential/run03
+evaluating /home/alessandro/metrics_VF_rays/fixed_trajectory/normal_lidar/differential/run04
+evaluating /home/alessandro/metrics_VF_rays/fixed_trajectory/normal_lidar/differential/run05
+evaluating /home/alessandro/metrics_VF_rays/fixed_trajectory/normal_lidar/tracked/run01
+evaluating /home/alessandro/metrics_VF_rays/fixed_trajectory/normal_lidar/tracked/run02
+evaluating /home/alessandro/metrics_VF_rays/fixed_trajectory/normal_lidar/tracked/run03
+evaluating /home/alessandro/metrics_VF_rays/fixed_trajectory/normal_lidar/tracked/run04
+evaluating /home/alessandro/metrics_VF_rays/fixed_trajectory/normal_lidar/tracked/run05
+evaluating /home/alessandro/metrics_VF_rays/fixed_trajectory/normal_lidar/rocker_bogie/run01
+evaluating /home/alessandro/metrics_VF_rays/fixed_trajectory/normal_lidar/rocker_bogie/run02
+evaluating /home/alessandro/metrics_VF_rays/fixed_trajectory/normal_lidar/rocker_bogie/run03
+evaluating /home/alessandro/metrics_VF_rays/fixed_trajectory/normal_lidar/rocker_bogie/run04
+evaluating /home/alessandro/metrics_VF_rays/fixed_trajectory/normal_lidar/rocker_bogie/run05
+
+=== STEP CROSSING (run01, first pass) ===
+Differential   |a_z|max 239.55  |a_x|max 290.06  pitch [-22.50,  19.30]  roll [ -4.05,   8.74]  |th_dot|max    94.3  |ph_dot|max    50.1  slab 3.53 m  window 23.3 s
+Tracked        |a_z|max 340.11  |a_x|max 109.40  pitch [-22.54,  20.49]  roll [ -3.72,   9.09]  |th_dot|max   133.8  |ph_dot|max    80.0  slab 3.52 m  window 20.9 s
+Rocker–bogie   |a_z|max  49.10  |a_x|max  14.45  pitch [-21.64,  13.13]  roll [ -3.58,   8.90]  |th_dot|max    66.7  |ph_dot|max    35.6  slab 3.51 m  window 20.4 s
+low-pass (10 ms moving average):
+Differential   |a_z|max  39.35  |a_x|max  31.61
+Tracked        |a_z|max  78.00  |a_x|max  27.73
+Rocker–bogie   |a_z|max  29.39  |a_x|max  12.24
+
+=== ATTITUDE DISTRIBUTION (all runs, gt_highrate) ===
+robot          signal       median      p25      p75       p1      p99      std
+Differential   pitch         -3.47    -6.78     7.99   -17.67    16.31     8.85
+Differential   roll           0.57    -3.45     5.27   -13.19    13.70     6.35
+Differential   pitch_rate     0.00    -1.43     1.32   -10.31    12.15     4.57
+Differential   roll_rate      0.00    -0.97     1.03    -6.53     6.02     2.68
+Tracked        pitch         -3.34    -6.54     8.38   -16.84    16.09     8.81
+Tracked        roll           0.89    -2.97     5.32   -12.08    13.70     6.14
+Tracked        pitch_rate     0.00    -1.66     1.38   -14.84    19.31     6.12
+Tracked        roll_rate      0.00    -0.80     0.86   -13.18    12.20     3.99
+Rocker–bogie   pitch         -2.74    -6.06     7.84   -15.11    16.40     8.44
+Rocker–bogie   roll           0.75    -2.98     5.32   -12.07    13.72     6.14
+Rocker–bogie   pitch_rate     0.00    -1.26     1.15    -9.34     9.80     3.60
+Rocker–bogie   roll_rate      0.00    -0.74     0.80    -5.10     4.87     1.95
+
+=== WINDOW SWEEP (sweeps per window, matched response): mean over runs of r and r|velocity ===
+Differential    1 sw  vib->rot 0.195|0.198  vib->trans 0.173|0.182  agit->rot 0.452|0.452  agit->trans 0.422|0.419  yaw->rot 0.013|0.026  yaw->trans -0.046|-0.010
+Differential    2 sw  vib->rot 0.234|0.237  vib->trans 0.214|0.224  agit->rot 0.495|0.494  agit->trans 0.464|0.461  yaw->rot 0.012|0.026  yaw->trans -0.053|-0.012
+Differential    5 sw  vib->rot 0.290|0.295  vib->trans 0.274|0.290  agit->rot 0.533|0.532  agit->trans 0.513|0.513  yaw->rot -0.001|0.016  yaw->trans -0.072|-0.022
+Differential   10 sw  vib->rot 0.319|0.327  vib->trans 0.304|0.327  agit->rot 0.588|0.587  agit->trans 0.569|0.570  yaw->rot -0.010|0.006  yaw->trans -0.091|-0.031
+Differential   22 sw  vib->rot 0.335|0.342  vib->trans 0.317|0.343  agit->rot 0.626|0.627  agit->trans 0.607|0.614  yaw->rot -0.021|-0.006  yaw->trans -0.120|-0.051
+Tracked         1 sw  vib->rot 0.211|0.217  vib->trans 0.202|0.212  agit->rot 0.420|0.411  agit->trans 0.445|0.429  yaw->rot 0.007|0.071  yaw->trans -0.028|0.065
+Tracked         2 sw  vib->rot 0.240|0.249  vib->trans 0.233|0.248  agit->rot 0.443|0.432  agit->trans 0.470|0.453  yaw->rot 0.002|0.077  yaw->trans -0.039|0.069
+Tracked         5 sw  vib->rot 0.288|0.300  vib->trans 0.277|0.297  agit->rot 0.476|0.466  agit->trans 0.491|0.476  yaw->rot -0.012|0.068  yaw->trans -0.060|0.059
+Tracked        10 sw  vib->rot 0.332|0.345  vib->trans 0.315|0.341  agit->rot 0.509|0.502  agit->trans 0.514|0.506  yaw->rot -0.021|0.060  yaw->trans -0.079|0.048
+Tracked        22 sw  vib->rot 0.375|0.392  vib->trans 0.353|0.386  agit->rot 0.541|0.540  agit->trans 0.546|0.552  yaw->rot -0.012|0.085  yaw->trans -0.083|0.073
+Rocker–bogie    1 sw  vib->rot 0.312|0.313  vib->trans 0.308|0.308  agit->rot 0.558|0.561  agit->trans 0.533|0.532  yaw->rot 0.062|0.057  yaw->trans -0.016|-0.003
+Rocker–bogie    2 sw  vib->rot 0.388|0.391  vib->trans 0.392|0.392  agit->rot 0.595|0.598  agit->trans 0.585|0.585  yaw->rot 0.064|0.057  yaw->trans -0.020|-0.005
+Rocker–bogie    5 sw  vib->rot 0.464|0.469  vib->trans 0.474|0.474  agit->rot 0.631|0.635  agit->trans 0.629|0.629  yaw->rot 0.065|0.056  yaw->trans -0.032|-0.010
+Rocker–bogie   10 sw  vib->rot 0.508|0.513  vib->trans 0.521|0.519  agit->rot 0.671|0.673  agit->trans 0.669|0.669  yaw->rot 0.058|0.050  yaw->trans -0.048|-0.017
+Rocker–bogie   22 sw  vib->rot 0.540|0.548  vib->trans 0.529|0.526  agit->rot 0.683|0.683  agit->trans 0.678|0.683  yaw->rot 0.036|0.009  yaw->trans -0.085|-0.044
+
+=== LATENCY and SENSITIVITY (one sweep per window) ===
+tau: GT delay minimising the 1 m translational RPE, per run.  noshift: same correlation with tau = 0.
+Differential   tau 0 0 0 0 0 ms (mean 0)   noshift agit->rot 0.452  agit->trans 0.422   per-sweep rot RMS 0.146 -> 0.146 deg
+Tracked        tau 0 0 0 0 0 ms (mean 0)   noshift agit->rot 0.420  agit->trans 0.445   per-sweep rot RMS 0.155 -> 0.155 deg
+Rocker–bogie   tau 0 0 0 0 0 ms (mean 0)   noshift agit->rot 0.558  agit->trans 0.533   per-sweep rot RMS 0.127 -> 0.127 deg
+
+=== RPE PAIRING: row-by-row (held odometry) vs per estimate (tables); means over runs ===
+Differential   RPE trans 0.0613 -> 0.0578 m/m (-5.7%)   rot 1.409 -> 1.115 deg/m (-20.9%)   ATE max |change| over runs 4.35%
+Tracked        RPE trans 0.0535 -> 0.0494 m/m (-7.5%)   rot 1.326 -> 0.940 deg/m (-29.1%)   ATE max |change| over runs 16.76%
+Rocker–bogie   RPE trans 0.0542 -> 0.0507 m/m (-6.4%)   rot 1.176 -> 1.010 deg/m (-14.2%)   ATE max |change| over runs 5.08%
+
+=== LATENCY-CORRECTED RPE (GT delayed by tau per run; sensitivity only) ===
+Differential   RPE trans 0.0578 +- 0.0006 m/m (+0.0% vs table)   rot 1.115 +- 0.013 deg/m (+0.0%)
+Tracked        RPE trans 0.0494 +- 0.0009 m/m (+0.0% vs table)   rot 0.940 +- 0.024 deg/m (+0.0%)
+Rocker–bogie   RPE trans 0.0507 +- 0.0002 m/m (+0.0% vs table)   rot 1.010 +- 0.003 deg/m (+0.0%)
+  ranking trans table : Tracked < Rocker–bogie < Differential
+  ranking trans tau   : Tracked < Rocker–bogie < Differential
+  ranking rot   table : Tracked < Rocker–bogie < Differential
+  ranking rot   tau   : Tracked < Rocker–bogie < Differential
+
+=== LATENCY vs RTAB-Map PROCESSING TIME (per run -> mean over runs) ===
+tau: GT delay minimising RPE; proc: OdomInfo processing time per estimate; rate: odometry estimates per second (LiDAR gives 10 Hz)
+Differential   tau 0 ms   proc median 59 ms (p90 72, std 9)   rate 10.00 Hz (100% of sweeps)   r(proc, agit) -0.103   r(agit, rot) 0.452 -> |proc 0.444   r(agit, trans) 0.422 -> |proc 0.413
+Tracked        tau 0 ms   proc median 62 ms (p90 75, std 9)   rate 10.00 Hz (100% of sweeps)   r(proc, agit) -0.028   r(agit, rot) 0.420 -> |proc 0.419   r(agit, trans) 0.445 -> |proc 0.444
+Rocker–bogie   tau 0 ms   proc median 64 ms (p90 80, std 11)   rate 10.00 Hz (100% of sweeps)   r(proc, agit) -0.107   r(agit, rot) 0.558 -> |proc 0.551   r(agit, trans) 0.533 -> |proc 0.525
+
+=== ESTIMATE HEADING OFFSET and start-aligned ATE by correction ===
+Differential   est offset 0.84..0.91 deg   |ATE gt-offset - own| max 0.048 m   |ATE uncorrected - own| max 0.109 m (4.6%)
+Tracked        est offset 0.39..0.52 deg   |ATE gt-offset - own| max 0.055 m   |ATE uncorrected - own| max 0.085 m (2.6%)
+Rocker–bogie   est offset 0.40..0.44 deg   |ATE gt-offset - own| max 0.027 m   |ATE uncorrected - own| max 0.027 m (1.1%)
+  ranking ate_own         : Differential < Rocker–bogie < Tracked
+  ranking ate_gt_offset   : Differential < Rocker–bogie < Tracked
+  ranking ate_uncorrected : Differential < Rocker–bogie < Tracked
+
+=== PROXIMITY DETECTIONS with known node gap: lap split at first return within 3 m of start after 50 m ===
+Differential   lap at 131.9..132.2 m   lap1 share 37.9..41.3%   lap1 gap median 12.9..13.1 m   gap median 12.7..12.9 m   <=1 m 14.0..16.6%   in (1,5] m 0
+Tracked        lap at 132.0..132.1 m   lap1 share 34.2..38.1%   lap1 gap median 14.1..14.3 m   gap median 13.8..14.0 m   <=1 m 19.3..23.4%   in (1,5] m 0
+Rocker–bogie   lap at 131.5..131.6 m   lap1 share 31.8..35.5%   lap1 gap median 14.6..14.7 m   gap median 14.4..14.5 m   <=1 m 22.8..27.8%   in (1,5] m 0
+
+=== YAW AGITATION without the commanded turn, sigma(psi - int omega_cmd), one sweep; means over runs ===
+Differential   rot: r -0.005 (raw sigma_psi 0.013)  r|attitude 0.005 (raw -0.063)   trans: r -0.047 (raw -0.046)
+Tracked        rot: r -0.064 (raw sigma_psi 0.007)  r|attitude -0.079 (raw -0.063)   trans: r -0.090 (raw -0.028)
+Rocker–bogie   rot: r 0.305 (raw sigma_psi 0.062)  r|attitude -0.037 (raw -0.053)   trans: r 0.324 (raw -0.016)
+
+=== VIBRATION RMS: 1 kHz derivative (tables) vs 10 ms moving average; means over runs ===
+Differential   1.520 -> 0.962 m/s^2
+Tracked        3.817 -> 2.734 m/s^2
+Rocker–bogie   0.819 -> 0.538 m/s^2
+
+=== WHEEL CONTACT (contact sensors, 50 Hz rows, after warm-up) ===
+Rocker–bogie   all 6 wheels in contact 99.87..99.90% of the time   least-contact wheel 99.93..99.94%
+
+=== AUTOCORRELATION of per-sweep series at the bootstrap block lag (max over runs) ===
+Differential   block 50 sweeps   attitude_agitation_rad 0.064  sweep_rot_deg 0.165  sweep_trans_m 0.201
+Tracked        block 50 sweeps   attitude_agitation_rad 0.072  sweep_rot_deg 0.133  sweep_trans_m 0.178
+Rocker–bogie   block 50 sweeps   attitude_agitation_rad 0.111  sweep_rot_deg 0.195  sweep_trans_m 0.215
+
+written to /home/alessandro/metrics_VF_rays/fixed_trajectory/normal_lidar/paper_tables

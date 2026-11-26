@@ -1,0 +1,554 @@
+[INFO] [1795586371.837070, 13.892500]: MetricsLogger: robot=rocker_bogie run=3
+[INFO] [1795586371.841453, 13.894000]:   output    : /home/alessandro/metrics_VF_rays/fixed_trajectory/normal_lidar/rocker_bogie/run03
+[INFO] [1795586371.843157, 13.895500]:   odom      : /rtabmap/odom
+[INFO] [1795586371.845818, 13.897000]:   cmd_vel   : /rocker_bogie/cmd_vel
+[INFO] [1795586371.846625, 13.897000]:   gt model  : rocker_bogie (via /ground_truth/odom, p3d stamps)
+[INFO] [1795586371.848257, 13.898000]:   contacts  : 6 wheels
+[INFO] [1795586371.849228, 13.898500]:   suspension: 8 joints on /rocker_bogie/joint_states
+[INFO] [1795586371.850221, 13.899000]:   velocities: 6 driven joints
+[INFO] [1795586371.851080, 13.899500]:   efforts   : 6 driven joints
+[INFO] [1795586371.851820, 13.900000]:   metrics   : 50.0 Hz
+[INFO] [1795586439.239475, 47.453000]: [event] proximity_detection id=8 verdict=true gt_gap=14.224m  at gt=(37.42, -39.33) s=16.0m
+[INFO] [1795586441.268391, 48.464000]: [event] proximity_detection id=9 verdict=true gt_gap=14.295m  at gt=(36.93, -39.30) s=16.5m
+[INFO] [1795586443.298369, 49.474000]: [event] proximity_detection id=10 verdict=true gt_gap=14.360m  at gt=(36.44, -39.28) s=17.0m
+[INFO] [1795586445.317628, 50.475000]: [event] proximity_detection id=11 verdict=true gt_gap=14.436m  at gt=(35.93, -39.25) s=17.5m
+[INFO] [1795586447.549106, 51.583500]: [event] proximity_detection id=12 verdict=true gt_gap=14.541m  at gt=(35.40, -39.22) s=18.1m
+[INFO] [1795586449.543406, 52.575000]: [event] proximity_detection id=13 verdict=true gt_gap=14.626m  at gt=(34.89, -39.19) s=18.6m
+[INFO] [1795586451.572206, 53.583000]: [event] proximity_detection id=14 verdict=true gt_gap=14.680m  at gt=(34.37, -39.16) s=19.1m
+[INFO] [1795586453.606209, 54.592000]: [event] proximity_detection id=15 verdict=true gt_gap=14.700m  at gt=(33.86, -39.13) s=19.6m
+[INFO] [1795586455.633746, 55.599000]: [event] proximity_detection id=16 verdict=true gt_gap=14.729m  at gt=(33.39, -39.10) s=20.1m
+[INFO] [1795586457.626148, 56.586500]: [event] proximity_detection id=17 verdict=true gt_gap=14.777m  at gt=(32.91, -39.08) s=20.6m
+[INFO] [1795586459.837253, 57.686000]: [event] proximity_detection id=18 verdict=true gt_gap=14.897m  at gt=(32.37, -39.04) s=21.1m
+[INFO] [1795586461.866684, 58.691000]: [event] proximity_detection id=19 verdict=true gt_gap=14.937m  at gt=(31.88, -38.99) s=21.6m
+[INFO] [1795586464.076591, 59.789500]: [event] proximity_detection id=20 verdict=true gt_gap=15.031m  at gt=(31.34, -38.93) s=22.1m
+[INFO] [1795586466.081328, 60.785000]: [event] proximity_detection id=21 verdict=true gt_gap=15.068m  at gt=(30.86, -38.87) s=22.6m
+[INFO] [1795586468.238644, 61.856500]: [event] proximity_detection id=22 verdict=true gt_gap=15.127m  at gt=(30.34, -38.80) s=23.1m
+[INFO] [1795586470.117726, 62.787500]: [event] proximity_detection id=23 verdict=true gt_gap=15.115m  at gt=(29.89, -38.73) s=23.6m
+[INFO] [1795586472.122188, 63.783500]: [event] proximity_detection id=24 verdict=true gt_gap=15.132m  at gt=(29.41, -38.65) s=24.1m
+[INFO] [1795586474.169241, 64.793000]: [event] proximity_detection id=25 verdict=true gt_gap=15.115m  at gt=(28.92, -38.57) s=24.6m
+[INFO] [1795586476.148506, 65.774500]: [event] proximity_detection id=26 verdict=true gt_gap=15.133m  at gt=(28.44, -38.47) s=25.1m
+[INFO] [1795586478.151234, 66.771000]: [event] proximity_detection id=27 verdict=true gt_gap=15.134m  at gt=(27.97, -38.36) s=25.6m
+[INFO] [1795586480.210148, 67.792000]: [event] proximity_detection id=28 verdict=true gt_gap=15.148m  at gt=(27.48, -38.26) s=26.1m
+[INFO] [1795586482.171181, 68.766500]: [event] proximity_detection id=29 verdict=true gt_gap=15.044m  at gt=(27.04, -38.15) s=26.5m
+[INFO] [1795586484.174409, 69.761000]: [event] proximity_detection id=30 verdict=true gt_gap=15.035m  at gt=(26.58, -38.02) s=27.0m
+[INFO] [1795586486.200333, 70.769500]: [event] proximity_detection id=31 verdict=true gt_gap=14.935m  at gt=(26.15, -37.87) s=27.4m
+[INFO] [1795586488.424888, 71.877000]: [event] proximity_detection id=32 verdict=true gt_gap=14.953m  at gt=(25.66, -37.68) s=28.0m
+[INFO] [1795586490.445242, 72.882500]: [event] proximity_detection id=33 verdict=true gt_gap=14.927m  at gt=(25.22, -37.49) s=28.4m
+[INFO] [1795586492.468573, 73.888500]: [event] proximity_detection id=34 verdict=true gt_gap=14.810m  at gt=(24.81, -37.30) s=28.9m
+[INFO] [1795586562.472532, 108.680500]: [event] proximity_detection id=68 verdict=true gt_gap=13.854m  at gt=(18.28, -23.14) s=45.6m
+[INFO] [1795586564.495550, 109.682000]: [event] proximity_detection id=69 verdict=true gt_gap=13.927m  at gt=(18.28, -22.65) s=46.0m
+[INFO] [1795586566.822328, 110.836500]: [event] proximity_detection id=70 verdict=true gt_gap=14.026m  at gt=(18.29, -22.09) s=46.6m
+[INFO] [1795586568.532122, 111.680500]: [event] proximity_detection id=71 verdict=true gt_gap=14.000m  at gt=(18.29, -21.68) s=47.0m
+[INFO] [1795586570.564000, 112.687000]: [event] proximity_detection id=72 verdict=true gt_gap=14.032m  at gt=(18.29, -21.20) s=47.5m
+[INFO] [1795586572.598403, 113.699500]: [event] proximity_detection id=73 verdict=true gt_gap=14.073m  at gt=(18.29, -20.71) s=48.0m
+[INFO] [1795586574.575223, 114.683000]: [event] proximity_detection id=74 verdict=true gt_gap=14.120m  at gt=(18.30, -20.25) s=48.5m
+[INFO] [1795586576.795049, 115.785500]: [event] proximity_detection id=75 verdict=true gt_gap=14.170m  at gt=(18.30, -19.72) s=49.0m
+[INFO] [1795586578.803132, 116.787000]: [event] proximity_detection id=76 verdict=true gt_gap=14.230m  at gt=(18.31, -19.24) s=49.5m
+[INFO] [1795586580.820572, 117.791000]: [event] proximity_detection id=77 verdict=true gt_gap=14.301m  at gt=(18.31, -18.74) s=50.0m
+[INFO] [1795586583.027177, 118.888500]: [event] proximity_detection id=78 verdict=true gt_gap=14.348m  at gt=(18.31, -18.22) s=50.5m
+[INFO] [1795586585.034880, 119.887500]: [event] proximity_detection id=79 verdict=true gt_gap=14.388m  at gt=(18.32, -17.73) s=51.0m
+[INFO] [1795586587.236611, 120.982500]: [event] proximity_detection id=80 verdict=true gt_gap=14.463m  at gt=(18.32, -17.21) s=51.5m
+[INFO] [1795586589.248671, 121.983000]: [event] proximity_detection id=81 verdict=true gt_gap=14.489m  at gt=(18.33, -16.74) s=52.0m
+[INFO] [1795586591.246346, 122.978000]: [event] proximity_detection id=82 verdict=true gt_gap=14.528m  at gt=(18.33, -16.25) s=52.4m
+[INFO] [1795586593.257656, 123.976500]: [event] proximity_detection id=83 verdict=true gt_gap=14.570m  at gt=(18.33, -15.77) s=52.9m
+[INFO] [1795586595.274338, 124.980000]: [event] proximity_detection id=84 verdict=true gt_gap=14.601m  at gt=(18.34, -15.28) s=53.4m
+[INFO] [1795586597.267489, 125.971500]: [event] proximity_detection id=85 verdict=true gt_gap=14.614m  at gt=(18.34, -14.81) s=53.9m
+[INFO] [1795586599.295704, 126.979000]: [event] proximity_detection id=86 verdict=true gt_gap=14.627m  at gt=(18.34, -14.34) s=54.4m
+[INFO] [1795586601.285742, 127.970000]: [event] proximity_detection id=87 verdict=true gt_gap=14.637m  at gt=(18.35, -13.84) s=54.9m
+[INFO] [1795586603.310654, 128.979500]: [event] proximity_detection id=88 verdict=true gt_gap=14.667m  at gt=(18.35, -13.35) s=55.3m
+[INFO] [1795586605.514674, 130.078500]: [event] proximity_detection id=89 verdict=true gt_gap=14.729m  at gt=(18.36, -12.82) s=55.9m
+[INFO] [1795586607.525225, 131.077500]: [event] proximity_detection id=90 verdict=true gt_gap=14.728m  at gt=(18.36, -12.34) s=56.4m
+[INFO] [1795586609.523290, 132.074000]: [event] proximity_detection id=91 verdict=true gt_gap=14.701m  at gt=(18.37, -11.88) s=56.8m
+[INFO] [1795586611.524457, 133.071000]: [event] proximity_detection id=92 verdict=true gt_gap=14.662m  at gt=(18.40, -11.44) s=57.3m
+[INFO] [1795586613.543550, 134.079000]: [event] proximity_detection id=93 verdict=true gt_gap=14.570m  at gt=(18.46, -10.99) s=57.7m
+[INFO] [1795586615.551105, 135.078000]: [event] proximity_detection id=94 verdict=true gt_gap=14.541m  at gt=(18.55, -10.54) s=58.2m
+[INFO] [1795586617.753764, 136.175000]: [event] proximity_detection id=95 verdict=true gt_gap=14.576m  at gt=(18.66, -10.02) s=58.7m
+[INFO] [1795586619.770829, 137.180000]: [event] proximity_detection id=96 verdict=true gt_gap=14.566m  at gt=(18.76, -9.55) s=59.2m
+[INFO] [1795586621.786338, 138.184000]: [event] proximity_detection id=97 verdict=true gt_gap=14.558m  at gt=(18.86, -9.08) s=59.7m
+[INFO] [1795586623.790554, 139.183500]: [event] proximity_detection id=98 verdict=true gt_gap=14.551m  at gt=(18.95, -8.61) s=60.1m
+[INFO] [1795586625.791561, 140.180500]: [event] proximity_detection id=99 verdict=true gt_gap=14.527m  at gt=(19.04, -8.14) s=60.6m
+[INFO] [1795586627.816038, 141.189000]: [event] proximity_detection id=100 verdict=true gt_gap=14.450m  at gt=(19.14, -7.66) s=61.1m
+[INFO] [1795586629.827055, 142.187500]: [event] proximity_detection id=101 verdict=true gt_gap=14.514m  at gt=(19.24, -7.20) s=61.6m
+[INFO] [1795586631.859724, 143.187500]: [event] proximity_detection id=102 verdict=true gt_gap=14.528m  at gt=(19.34, -6.71) s=62.1m
+[INFO] [1795586633.871329, 144.186000]: [event] proximity_detection id=103 verdict=true gt_gap=14.518m  at gt=(19.43, -6.24) s=62.6m
+[INFO] [1795586635.889719, 145.190500]: [event] proximity_detection id=104 verdict=true gt_gap=14.539m  at gt=(19.53, -5.76) s=63.1m
+[INFO] [1795586638.121791, 146.292000]: [event] proximity_detection id=105 verdict=true gt_gap=14.553m  at gt=(19.64, -5.23) s=63.6m
+[INFO] [1795586640.333548, 147.391500]: [event] proximity_detection id=106 verdict=true gt_gap=14.602m  at gt=(19.75, -4.71) s=64.1m
+[INFO] [1795586642.340723, 148.390000]: [event] proximity_detection id=107 verdict=true gt_gap=14.605m  at gt=(19.85, -4.22) s=64.6m
+[INFO] [1795586644.361985, 149.394500]: [event] proximity_detection id=108 verdict=true gt_gap=14.568m  at gt=(19.94, -3.74) s=65.1m
+[INFO] [1795586646.386587, 150.399000]: [event] proximity_detection id=109 verdict=true gt_gap=14.566m  at gt=(20.04, -3.27) s=65.6m
+[INFO] [1795586648.403130, 151.401000]: [event] proximity_detection id=110 verdict=true gt_gap=14.477m  at gt=(20.16, -2.85) s=66.0m
+[INFO] [1795586701.340621, 177.668500]: [event] proximity_detection id=136 verdict=true gt_gap=12.699m  at gt=(31.44, 0.25) s=78.3m
+[INFO] [1795586703.348780, 178.667500]: [event] proximity_detection id=137 verdict=true gt_gap=12.875m  at gt=(31.93, 0.23) s=78.8m
+[INFO] [1795586705.365945, 179.672500]: [event] proximity_detection id=138 verdict=true gt_gap=13.090m  at gt=(32.42, 0.21) s=79.3m
+[INFO] [1795586707.572153, 180.770500]: [event] proximity_detection id=139 verdict=true gt_gap=13.358m  at gt=(32.94, 0.21) s=79.8m
+[INFO] [1795586709.592857, 181.777000]: [event] proximity_detection id=140 verdict=true gt_gap=13.619m  at gt=(33.43, 0.21) s=80.3m
+[INFO] [1795586711.610855, 182.779500]: [event] proximity_detection id=141 verdict=true gt_gap=13.851m  at gt=(33.92, 0.22) s=80.8m
+[INFO] [1795586713.638652, 183.785000]: [event] proximity_detection id=142 verdict=true gt_gap=14.076m  at gt=(34.40, 0.22) s=81.3m
+[INFO] [1795586715.638006, 184.779500]: [event] proximity_detection id=143 verdict=true gt_gap=14.249m  at gt=(34.91, 0.22) s=81.8m
+[INFO] [1795586717.853304, 185.880500]: [event] proximity_detection id=144 verdict=true gt_gap=14.428m  at gt=(35.46, 0.22) s=82.3m
+[INFO] [1795586720.081047, 186.990500]: [event] proximity_detection id=145 verdict=true gt_gap=14.570m  at gt=(36.01, 0.22) s=82.9m
+[INFO] [1795586722.103141, 187.996500]: [event] proximity_detection id=146 verdict=true gt_gap=14.598m  at gt=(36.50, 0.22) s=83.4m
+[INFO] [1795586724.341947, 189.108500]: [event] proximity_detection id=147 verdict=true gt_gap=14.691m  at gt=(37.05, 0.22) s=83.9m
+[INFO] [1795586726.340316, 190.100500]: [event] proximity_detection id=148 verdict=true gt_gap=14.719m  at gt=(37.54, 0.23) s=84.4m
+[INFO] [1795586728.327488, 191.086500]: [event] proximity_detection id=149 verdict=true gt_gap=14.738m  at gt=(38.02, 0.23) s=84.9m
+[INFO] [1795586730.354587, 192.092500]: [event] proximity_detection id=150 verdict=true gt_gap=14.784m  at gt=(38.52, 0.22) s=85.4m
+[INFO] [1795586732.367739, 193.092500]: [event] proximity_detection id=151 verdict=true gt_gap=14.807m  at gt=(39.01, 0.21) s=85.9m
+[INFO] [1795586734.376531, 194.089500]: [event] proximity_detection id=152 verdict=true gt_gap=14.834m  at gt=(39.50, 0.21) s=86.4m
+[INFO] [1795586736.408854, 195.098500]: [event] proximity_detection id=153 verdict=true gt_gap=14.849m  at gt=(39.97, 0.22) s=86.8m
+[INFO] [1795586738.610247, 196.187000]: [event] proximity_detection id=154 verdict=true gt_gap=14.939m  at gt=(40.52, 0.22) s=87.4m
+[INFO] [1795586740.640850, 197.193500]: [event] proximity_detection id=155 verdict=true gt_gap=14.962m  at gt=(41.02, 0.22) s=87.9m
+[INFO] [1795586742.849314, 198.288500]: [event] proximity_detection id=156 verdict=true gt_gap=15.045m  at gt=(41.56, 0.22) s=88.4m
+[INFO] [1795586744.871510, 199.295500]: [event] proximity_detection id=157 verdict=true gt_gap=15.080m  at gt=(42.05, 0.22) s=88.9m
+[INFO] [1795586746.880983, 200.292500]: [event] proximity_detection id=158 verdict=true gt_gap=15.097m  at gt=(42.55, 0.22) s=89.4m
+[INFO] [1795586748.896221, 201.290000]: [event] proximity_detection id=159 verdict=true gt_gap=15.125m  at gt=(43.05, 0.22) s=89.9m
+[INFO] [1795586750.917363, 202.294000]: [event] proximity_detection id=160 verdict=true gt_gap=15.130m  at gt=(43.53, 0.21) s=90.4m
+[INFO] [1795586752.921521, 203.288500]: [event] proximity_detection id=161 verdict=true gt_gap=15.053m  at gt=(43.99, 0.17) s=90.9m
+[INFO] [1795586754.923877, 204.285500]: [event] proximity_detection id=162 verdict=true gt_gap=14.993m  at gt=(44.46, 0.12) s=91.3m
+[INFO] [1795586757.621365, 205.618500]: [event] proximity_detection id=163 verdict=true gt_gap=15.110m  at gt=(45.07, 0.02) s=91.9m
+[INFO] [1795586760.979233, 207.288000]: [event] proximity_detection id=165 verdict=true gt_gap=14.915m  at gt=(45.84, -0.14) s=92.7m
+[INFO] [1795586763.196281, 208.387000]: [event] proximity_detection id=166 verdict=true gt_gap=14.871m  at gt=(46.30, -0.27) s=93.2m
+[INFO] [1795586765.203752, 209.383000]: [event] proximity_detection id=167 verdict=true gt_gap=14.831m  at gt=(46.75, -0.41) s=93.7m
+[INFO] [1795586767.242588, 210.393500]: [event] proximity_detection id=168 verdict=true gt_gap=14.799m  at gt=(47.20, -0.58) s=94.2m
+[INFO] [1795586769.251884, 211.390500]: [event] proximity_detection id=169 verdict=true gt_gap=14.734m  at gt=(47.64, -0.75) s=94.6m
+[INFO] [1795586771.256766, 212.385500]: [event] proximity_detection id=170 verdict=true gt_gap=14.695m  at gt=(48.08, -0.94) s=95.1m
+[INFO] [1795586773.295249, 213.397500]: [event] proximity_detection id=171 verdict=true gt_gap=14.663m  at gt=(48.52, -1.16) s=95.6m
+[INFO] [1795586775.289266, 214.388500]: [event] proximity_detection id=172 verdict=true gt_gap=14.623m  at gt=(48.94, -1.38) s=96.1m
+[INFO] [1795586777.514699, 215.496000]: [event] proximity_detection id=173 verdict=true gt_gap=14.602m  at gt=(49.39, -1.63) s=96.6m
+[INFO] [1795586779.550271, 216.506000]: [event] proximity_detection id=174 verdict=true gt_gap=14.492m  at gt=(49.80, -1.88) s=97.1m
+[INFO] [1795586781.539668, 217.494000]: [event] proximity_detection id=175 verdict=true gt_gap=14.369m  at gt=(50.19, -2.13) s=97.5m
+[INFO] [1795586783.595459, 218.510500]: [event] proximity_detection id=176 verdict=true gt_gap=14.303m  at gt=(50.56, -2.40) s=98.0m
+[INFO] [1795586785.797859, 219.601000]: [event] proximity_detection id=177 verdict=true gt_gap=14.242m  at gt=(50.99, -2.72) s=98.5m
+[INFO] [1795586788.037966, 220.709000]: [event] proximity_detection id=178 verdict=true gt_gap=14.221m  at gt=(51.38, -3.05) s=99.0m
+[INFO] [1795586837.700933, 245.375000]: [event] proximity_detection id=202 verdict=true gt_gap=13.672m  at gt=(55.38, -13.44) s=110.6m
+[INFO] [1795586839.722744, 246.380000]: [event] proximity_detection id=203 verdict=true gt_gap=13.673m  at gt=(55.34, -13.94) s=111.1m
+[INFO] [1795586841.755466, 247.391500]: [event] proximity_detection id=204 verdict=true gt_gap=13.718m  at gt=(55.31, -14.44) s=111.6m
+[INFO] [1795586843.760804, 248.390000]: [event] proximity_detection id=205 verdict=true gt_gap=13.768m  at gt=(55.28, -14.92) s=112.1m
+[INFO] [1795586845.764678, 249.385000]: [event] proximity_detection id=206 verdict=true gt_gap=13.838m  at gt=(55.25, -15.42) s=112.6m
+[INFO] [1795586847.791139, 250.392000]: [event] proximity_detection id=207 verdict=true gt_gap=13.853m  at gt=(55.21, -15.91) s=113.1m
+[INFO] [1795586849.861300, 251.419000]: [event] proximity_detection id=208 verdict=true gt_gap=13.896m  at gt=(55.18, -16.41) s=113.6m
+[INFO] [1795586851.912689, 252.436500]: [event] proximity_detection id=209 verdict=true gt_gap=13.956m  at gt=(55.14, -16.92) s=114.1m
+[INFO] [1795586853.939066, 253.444500]: [event] proximity_detection id=210 verdict=true gt_gap=14.039m  at gt=(55.10, -17.42) s=114.6m
+[INFO] [1795586855.960625, 254.450000]: [event] proximity_detection id=211 verdict=true gt_gap=14.112m  at gt=(55.08, -17.92) s=115.1m
+[INFO] [1795586858.169545, 255.548000]: [event] proximity_detection id=212 verdict=true gt_gap=14.211m  at gt=(55.04, -18.46) s=115.6m
+[INFO] [1795586860.405323, 256.658500]: [event] proximity_detection id=1 verdict=unknown gt_gap=nanm  at gt=(55.00, -19.02) s=116.2m
+[INFO] [1795586862.638133, 257.768000]: [event] proximity_detection id=1 verdict=unknown gt_gap=nanm  at gt=(54.96, -19.55) s=116.7m
+[INFO] [1795586864.668198, 258.775000]: [event] proximity_detection id=1 verdict=unknown gt_gap=nanm  at gt=(54.93, -20.03) s=117.2m
+[INFO] [1795586866.685702, 259.776500]: [event] proximity_detection id=216 verdict=true gt_gap=14.578m  at gt=(54.90, -20.52) s=117.7m
+[INFO] [1795586868.691207, 260.772000]: [event] proximity_detection id=1 verdict=unknown gt_gap=nanm  at gt=(54.87, -21.02) s=118.2m
+[INFO] [1795586870.703016, 261.768000]: [event] proximity_detection id=1 verdict=unknown gt_gap=nanm  at gt=(54.84, -21.51) s=118.7m
+[INFO] [1795586872.923935, 262.869000]: [event] proximity_detection id=1 verdict=unknown gt_gap=nanm  at gt=(54.82, -22.04) s=119.2m
+[INFO] [1795586875.151315, 263.969000]: [event] proximity_detection id=220 verdict=true gt_gap=14.822m  at gt=(54.82, -22.56) s=119.7m
+[INFO] [1795586877.175112, 264.966500]: [event] proximity_detection id=221 verdict=true gt_gap=14.864m  at gt=(54.83, -23.04) s=120.2m
+[INFO] [1795586879.193973, 265.965000]: [event] proximity_detection id=222 verdict=true gt_gap=14.902m  at gt=(54.84, -23.53) s=120.7m
+[INFO] [1795586881.212308, 266.964000]: [event] proximity_detection id=223 verdict=true gt_gap=14.902m  at gt=(54.86, -24.02) s=121.2m
+[INFO] [1795586883.235219, 267.965000]: [event] proximity_detection id=224 verdict=true gt_gap=14.954m  at gt=(54.87, -24.53) s=121.7m
+[INFO] [1795586885.249899, 268.963500]: [event] proximity_detection id=225 verdict=true gt_gap=14.978m  at gt=(54.87, -25.01) s=122.2m
+[INFO] [1795586887.275432, 269.969500]: [event] proximity_detection id=226 verdict=true gt_gap=14.984m  at gt=(54.88, -25.49) s=122.7m
+[INFO] [1795586889.278824, 270.966500]: [event] proximity_detection id=227 verdict=true gt_gap=14.979m  at gt=(54.89, -25.97) s=123.2m
+[INFO] [1795586891.281354, 271.959000]: [event] proximity_detection id=228 verdict=true gt_gap=14.985m  at gt=(54.91, -26.41) s=123.6m
+[INFO] [1795586893.307016, 272.965000]: [event] proximity_detection id=229 verdict=true gt_gap=15.059m  at gt=(54.93, -27.01) s=124.2m
+[INFO] [1795586895.304334, 273.956000]: [event] proximity_detection id=230 verdict=true gt_gap=15.052m  at gt=(54.94, -27.47) s=124.7m
+[INFO] [1795586897.302150, 274.951500]: [event] proximity_detection id=231 verdict=true gt_gap=15.061m  at gt=(54.93, -27.96) s=125.1m
+[INFO] [1795586899.341316, 275.966000]: [event] proximity_detection id=232 verdict=true gt_gap=15.008m  at gt=(54.90, -28.44) s=125.6m
+[INFO] [1795586901.331558, 276.957000]: [event] proximity_detection id=233 verdict=true gt_gap=14.980m  at gt=(54.86, -28.91) s=126.1m
+[INFO] [1795586903.314215, 277.941500]: [event] proximity_detection id=234 verdict=true gt_gap=14.913m  at gt=(54.81, -29.34) s=126.5m
+[INFO] [1795586905.329859, 278.943500]: [event] proximity_detection id=235 verdict=true gt_gap=14.818m  at gt=(54.74, -29.73) s=126.9m
+[INFO] [1795586907.564878, 280.052000]: [event] proximity_detection id=236 verdict=true gt_gap=14.769m  at gt=(54.65, -30.18) s=127.4m
+[INFO] [1795586909.621420, 281.072500]: [event] proximity_detection id=1 verdict=unknown gt_gap=nanm  at gt=(54.53, -30.65) s=127.9m
+[INFO] [1795586911.549746, 282.032000]: [event] proximity_detection id=238 verdict=true gt_gap=14.804m  at gt=(54.37, -31.20) s=128.4m
+[INFO] [1795586913.621817, 283.059000]: [event] proximity_detection id=239 verdict=true gt_gap=14.718m  at gt=(54.24, -31.61) s=128.9m
+[INFO] [1795586915.638589, 284.060000]: [event] proximity_detection id=240 verdict=true gt_gap=14.633m  at gt=(54.09, -32.02) s=129.3m
+[INFO] [1795586917.669477, 285.068500]: [event] proximity_detection id=1 verdict=unknown gt_gap=nanm  at gt=(53.93, -32.42) s=129.7m
+[INFO] [1795586919.698692, 286.075500]: [event] proximity_detection id=242 verdict=true gt_gap=14.419m  at gt=(53.74, -32.83) s=130.2m
+[INFO] [1795586921.727518, 287.081500]: [event] proximity_detection id=243 verdict=true gt_gap=14.308m  at gt=(53.52, -33.25) s=130.7m
+[INFO] [1795586923.945351, 288.181000]: [event] proximity_detection id=1 verdict=unknown gt_gap=nanm  at gt=(53.26, -33.71) s=131.2m
+[INFO] [1795586925.971334, 289.182500]: [event] proximity_detection id=1 verdict=unknown gt_gap=nanm  at gt=(53.01, -34.11) s=131.7m
+[INFO] [1795586928.012977, 290.195000]: [event] proximity_detection id=246 verdict=true gt_gap=14.141m  at gt=(52.75, -34.50) s=132.1m
+[INFO] [1795586930.038219, 291.197000]: [event] proximity_detection id=247 verdict=true gt_gap=14.040m  at gt=(52.50, -34.86) s=132.6m
+[INFO] [1795586932.097161, 292.213000]: [event] proximity_detection id=248 verdict=true gt_gap=13.954m  at gt=(52.21, -35.22) s=133.0m
+[INFO] [1795586934.130750, 293.218500]: [event] proximity_detection id=6 verdict=true gt_gap=0.158m  at gt=(51.88, -35.58) s=133.5m
+[INFO] [1795586936.215236, 294.245500]: [event] proximity_detection id=7 verdict=true gt_gap=0.124m  at gt=(51.56, -35.93) s=134.0m
+[INFO] [1795586938.281610, 295.259500]: [event] proximity_detection id=8 verdict=true gt_gap=0.087m  at gt=(51.23, -36.27) s=134.5m
+[INFO] [1795586940.314432, 296.260000]: [event] proximity_detection id=9 verdict=true gt_gap=0.082m  at gt=(50.89, -36.58) s=134.9m
+[INFO] [1795586942.324945, 297.255500]: [event] proximity_detection id=10 verdict=true gt_gap=0.084m  at gt=(50.52, -36.89) s=135.4m
+[INFO] [1795586944.568261, 298.365000]: [event] proximity_detection id=11 verdict=true gt_gap=0.130m  at gt=(50.11, -37.22) s=135.9m
+[INFO] [1795586946.779369, 299.459500]: [event] proximity_detection id=12 verdict=true gt_gap=0.173m  at gt=(49.69, -37.52) s=136.5m
+[INFO] [1795586948.795190, 300.457000]: [event] proximity_detection id=13 verdict=true gt_gap=0.172m  at gt=(49.30, -37.78) s=136.9m
+[INFO] [1795586950.830315, 301.459000]: [event] proximity_detection id=14 verdict=true gt_gap=0.134m  at gt=(48.88, -38.02) s=137.4m
+[INFO] [1795586952.822834, 302.438000]: [event] proximity_detection id=15 verdict=true gt_gap=0.077m  at gt=(48.46, -38.25) s=137.9m
+[INFO] [1795586954.915654, 303.463500]: [event] proximity_detection id=16 verdict=true gt_gap=0.087m  at gt=(48.02, -38.46) s=138.4m
+[INFO] [1795586956.903490, 304.444500]: [event] proximity_detection id=17 verdict=true gt_gap=0.070m  at gt=(47.61, -38.65) s=138.8m
+[INFO] [1795586958.894192, 305.434000]: [event] proximity_detection id=18 verdict=true gt_gap=0.071m  at gt=(47.20, -38.82) s=139.3m
+[INFO] [1795586960.903735, 306.430500]: [event] proximity_detection id=19 verdict=true gt_gap=0.074m  at gt=(46.75, -38.98) s=139.8m
+[INFO] [1795586962.912505, 307.423000]: [event] proximity_detection id=20 verdict=true gt_gap=0.063m  at gt=(46.31, -39.12) s=140.2m
+[INFO] [1795586964.923913, 308.420000]: [event] proximity_detection id=21 verdict=true gt_gap=0.063m  at gt=(45.87, -39.24) s=140.7m
+[INFO] [1795586966.977452, 309.433000]: [event] proximity_detection id=22 verdict=true gt_gap=0.070m  at gt=(45.39, -39.35) s=141.2m
+[INFO] [1795586969.015792, 310.441000]: [event] proximity_detection id=23 verdict=true gt_gap=0.074m  at gt=(44.91, -39.43) s=141.7m
+[INFO] [1795586971.005547, 311.421000]: [event] proximity_detection id=24 verdict=true gt_gap=0.063m  at gt=(44.46, -39.51) s=142.1m
+[INFO] [1795586973.028472, 312.424500]: [event] proximity_detection id=25 verdict=true gt_gap=0.020m  at gt=(43.98, -39.56) s=142.6m
+[INFO] [1795586975.225457, 313.514500]: [event] proximity_detection id=26 verdict=true gt_gap=0.063m  at gt=(43.46, -39.59) s=143.1m
+[INFO] [1795586977.241597, 314.515000]: [event] proximity_detection id=27 verdict=true gt_gap=0.062m  at gt=(42.99, -39.60) s=143.6m
+[INFO] [1795586979.475428, 315.620500]: [event] proximity_detection id=28 verdict=true gt_gap=0.115m  at gt=(42.46, -39.59) s=144.1m
+[INFO] [1795586981.463794, 316.603000]: [event] proximity_detection id=29 verdict=true gt_gap=0.043m  at gt=(41.97, -39.57) s=144.6m
+[INFO] [1795586983.492623, 317.607000]: [event] proximity_detection id=30 verdict=true gt_gap=0.064m  at gt=(41.48, -39.54) s=145.1m
+[INFO] [1795586985.543597, 318.620500]: [event] proximity_detection id=31 verdict=true gt_gap=0.018m  at gt=(40.97, -39.52) s=145.6m
+[INFO] [1795586987.567019, 319.621000]: [event] proximity_detection id=32 verdict=true gt_gap=0.021m  at gt=(40.48, -39.49) s=146.1m
+[INFO] [1795586989.584332, 320.620000]: [event] proximity_detection id=33 verdict=true gt_gap=0.016m  at gt=(40.00, -39.46) s=146.6m
+[INFO] [1795586991.594574, 321.616000]: [event] proximity_detection id=34 verdict=true gt_gap=0.035m  at gt=(39.50, -39.44) s=147.1m
+[INFO] [1795586993.645466, 322.634000]: [event] proximity_detection id=35 verdict=true gt_gap=0.039m  at gt=(39.00, -39.41) s=147.6m
+[INFO] [1795586995.621335, 323.613500]: [event] proximity_detection id=36 verdict=true gt_gap=0.057m  at gt=(38.53, -39.39) s=148.1m
+[INFO] [1795586997.930932, 324.754000]: [event] proximity_detection id=37 verdict=true gt_gap=0.036m  at gt=(37.95, -39.36) s=148.6m
+[INFO] [1795586999.915493, 325.739000]: [event] proximity_detection id=281 verdict=true gt_gap=14.107m  at gt=(37.46, -39.33) s=149.1m
+[INFO] [1795587001.927830, 326.735000]: [event] proximity_detection id=282 verdict=true gt_gap=14.176m  at gt=(36.98, -39.31) s=149.6m
+[INFO] [1795587003.974805, 327.749500]: [event] proximity_detection id=283 verdict=true gt_gap=14.237m  at gt=(36.49, -39.28) s=150.1m
+[INFO] [1795587005.967032, 328.738000]: [event] proximity_detection id=284 verdict=true gt_gap=14.266m  at gt=(35.99, -39.25) s=150.6m
+[INFO] [1795587008.020242, 329.753500]: [event] proximity_detection id=285 verdict=true gt_gap=14.290m  at gt=(35.50, -39.22) s=151.1m
+[INFO] [1795587009.983141, 330.726500]: [event] proximity_detection id=286 verdict=true gt_gap=14.350m  at gt=(35.02, -39.19) s=151.6m
+[INFO] [1795587012.047328, 331.745500]: [event] proximity_detection id=287 verdict=true gt_gap=14.450m  at gt=(34.48, -39.17) s=152.1m
+[INFO] [1795587014.102879, 332.757000]: [event] proximity_detection id=288 verdict=true gt_gap=14.529m  at gt=(33.96, -39.14) s=152.6m
+[INFO] [1795587016.369471, 333.873000]: [event] proximity_detection id=289 verdict=true gt_gap=14.600m  at gt=(33.44, -39.11) s=153.1m
+[INFO] [1795587018.359812, 334.850500]: [event] proximity_detection id=290 verdict=true gt_gap=14.657m  at gt=(32.96, -39.08) s=153.6m
+[INFO] [1795587020.317111, 335.813500]: [event] proximity_detection id=291 verdict=true gt_gap=14.712m  at gt=(32.48, -39.05) s=154.1m
+[INFO] [1795587022.374049, 336.834000]: [event] proximity_detection id=292 verdict=true gt_gap=14.753m  at gt=(32.00, -39.00) s=154.6m
+[INFO] [1795587024.416541, 337.836500]: [event] proximity_detection id=293 verdict=true gt_gap=14.809m  at gt=(31.50, -38.95) s=155.1m
+[INFO] [1795587026.439178, 338.837500]: [event] proximity_detection id=294 verdict=true gt_gap=14.850m  at gt=(31.02, -38.89) s=155.6m
+[INFO] [1795587028.410187, 339.815000]: [event] proximity_detection id=295 verdict=true gt_gap=14.853m  at gt=(30.54, -38.83) s=156.1m
+[INFO] [1795587030.665339, 340.929500]: [event] proximity_detection id=296 verdict=true gt_gap=14.929m  at gt=(30.00, -38.75) s=156.6m
+[INFO] [1795587032.879485, 342.023000]: [event] proximity_detection id=297 verdict=true gt_gap=15.004m  at gt=(29.48, -38.67) s=157.1m
+[INFO] [1795587034.904356, 343.023000]: [event] proximity_detection id=298 verdict=true gt_gap=15.021m  at gt=(28.99, -38.58) s=157.6m
+[INFO] [1795587036.920167, 344.015500]: [event] proximity_detection id=299 verdict=true gt_gap=15.001m  at gt=(28.50, -38.48) s=158.1m
+[INFO] [1795587038.937540, 345.015500]: [event] proximity_detection id=300 verdict=true gt_gap=15.010m  at gt=(28.03, -38.38) s=158.6m
+[INFO] [1795587041.183861, 346.126000]: [event] proximity_detection id=301 verdict=true gt_gap=15.012m  at gt=(27.51, -38.26) s=159.2m
+[INFO] [1795587043.209908, 347.123500]: [event] proximity_detection id=302 verdict=true gt_gap=14.992m  at gt=(27.05, -38.15) s=159.6m
+[INFO] [1795587045.242364, 348.128000]: [event] proximity_detection id=303 verdict=true gt_gap=14.966m  at gt=(26.59, -38.02) s=160.1m
+[INFO] [1795587047.254608, 349.129500]: [event] proximity_detection id=304 verdict=true gt_gap=14.909m  at gt=(26.16, -37.87) s=160.6m
+[INFO] [1795587049.301383, 350.138000]: [event] proximity_detection id=305 verdict=true gt_gap=14.878m  at gt=(25.71, -37.70) s=161.0m
+[INFO] [1795587051.342000, 351.146500]: [event] proximity_detection id=306 verdict=true gt_gap=14.858m  at gt=(25.27, -37.52) s=161.5m
+[INFO] [1795587053.434504, 352.171000]: [event] proximity_detection id=307 verdict=true gt_gap=14.804m  at gt=(24.85, -37.32) s=162.0m
+[INFO] [1795587055.431556, 353.158000]: [event] proximity_detection id=65 verdict=true gt_gap=0.051m  at gt=(24.44, -37.10) s=162.4m
+[INFO] [1795587057.697723, 354.261500]: [event] proximity_detection id=66 verdict=true gt_gap=0.049m  at gt=(23.91, -36.77) s=163.1m
+[INFO] [1795587059.877482, 355.339500]: [event] proximity_detection id=67 verdict=true gt_gap=0.057m  at gt=(23.45, -36.46) s=163.6m
+[INFO] [1795587061.938417, 356.357000]: [event] proximity_detection id=68 verdict=true gt_gap=0.043m  at gt=(23.06, -36.18) s=164.1m
+[INFO] [1795587063.995413, 357.370000]: [event] proximity_detection id=69 verdict=true gt_gap=0.042m  at gt=(22.69, -35.90) s=164.6m
+[INFO] [1795587066.207811, 358.465000]: [event] proximity_detection id=70 verdict=true gt_gap=0.041m  at gt=(22.29, -35.57) s=165.1m
+[INFO] [1795587068.208688, 359.448000]: [event] proximity_detection id=71 verdict=true gt_gap=0.085m  at gt=(21.96, -35.26) s=165.5m
+[INFO] [1795587070.277343, 360.464000]: [event] proximity_detection id=72 verdict=true gt_gap=0.106m  at gt=(21.62, -34.92) s=166.0m
+[INFO] [1795587072.298832, 361.463500]: [event] proximity_detection id=73 verdict=true gt_gap=0.093m  at gt=(21.28, -34.55) s=166.5m
+[INFO] [1795587074.367551, 362.470500]: [event] proximity_detection id=74 verdict=true gt_gap=0.087m  at gt=(20.97, -34.19) s=167.0m
+[INFO] [1795587076.360029, 363.456000]: [event] proximity_detection id=75 verdict=true gt_gap=0.148m  at gt=(20.68, -33.83) s=167.5m
+[INFO] [1795587078.391958, 364.458500]: [event] proximity_detection id=76 verdict=true gt_gap=0.145m  at gt=(20.41, -33.45) s=167.9m
+[INFO] [1795587080.426422, 365.459500]: [event] proximity_detection id=77 verdict=true gt_gap=0.145m  at gt=(20.15, -33.06) s=168.4m
+[INFO] [1795587082.607153, 366.533000]: [event] proximity_detection id=78 verdict=true gt_gap=0.163m  at gt=(19.88, -32.63) s=168.9m
+[INFO] [1795587084.668571, 367.549000]: [event] proximity_detection id=79 verdict=true gt_gap=0.153m  at gt=(19.64, -32.20) s=169.4m
+[INFO] [1795587086.865632, 368.637500]: [event] proximity_detection id=80 verdict=true gt_gap=0.111m  at gt=(19.41, -31.73) s=169.9m
+[INFO] [1795587088.869509, 369.628500]: [event] proximity_detection id=81 verdict=true gt_gap=0.113m  at gt=(19.22, -31.30) s=170.4m
+[INFO] [1795587091.087460, 370.728000]: [event] proximity_detection id=82 verdict=true gt_gap=0.058m  at gt=(19.02, -30.82) s=170.9m
+[INFO] [1795587093.288393, 371.816000]: [event] proximity_detection id=83 verdict=true gt_gap=0.021m  at gt=(18.86, -30.35) s=171.4m
+[INFO] [1795587095.318968, 372.820500]: [event] proximity_detection id=84 verdict=true gt_gap=0.015m  at gt=(18.71, -29.89) s=171.9m
+[INFO] [1795587097.343062, 373.821500]: [event] proximity_detection id=85 verdict=true gt_gap=0.011m  at gt=(18.59, -29.43) s=172.4m
+[INFO] [1795587099.344827, 374.810500]: [event] proximity_detection id=86 verdict=true gt_gap=0.018m  at gt=(18.49, -28.99) s=172.8m
+[INFO] [1795587101.369296, 375.814500]: [event] proximity_detection id=87 verdict=true gt_gap=0.059m  at gt=(18.41, -28.53) s=173.3m
+[INFO] [1795587103.395430, 376.816000]: [event] proximity_detection id=88 verdict=true gt_gap=0.060m  at gt=(18.34, -28.07) s=173.7m
+[INFO] [1795587105.601621, 377.908000]: [event] proximity_detection id=89 verdict=true gt_gap=0.020m  at gt=(18.29, -27.57) s=174.2m
+[INFO] [1795587107.623788, 378.910500]: [event] proximity_detection id=90 verdict=true gt_gap=0.020m  at gt=(18.26, -27.09) s=174.7m
+[INFO] [1795587109.662481, 379.918000]: [event] proximity_detection id=91 verdict=true gt_gap=0.016m  at gt=(18.25, -26.60) s=175.2m
+[INFO] [1795587111.858319, 381.004000]: [event] proximity_detection id=92 verdict=true gt_gap=0.028m  at gt=(18.25, -26.07) s=175.7m
+[INFO] [1795587113.887470, 382.011500]: [event] proximity_detection id=93 verdict=true gt_gap=0.019m  at gt=(18.26, -25.58) s=176.2m
+[INFO] [1795587115.912521, 383.013000]: [event] proximity_detection id=94 verdict=true gt_gap=0.018m  at gt=(18.26, -25.09) s=176.7m
+[INFO] [1795587118.139927, 384.114500]: [event] proximity_detection id=95 verdict=true gt_gap=0.029m  at gt=(18.26, -24.56) s=177.3m
+[INFO] [1795587120.171439, 385.115500]: [event] proximity_detection id=96 verdict=true gt_gap=0.032m  at gt=(18.27, -24.08) s=177.7m
+[INFO] [1795587122.229531, 386.134000]: [event] proximity_detection id=97 verdict=true gt_gap=0.037m  at gt=(18.27, -23.59) s=178.2m
+[INFO] [1795587124.417921, 387.219000]: [event] proximity_detection id=341 verdict=true gt_gap=13.964m  at gt=(18.28, -23.06) s=178.8m
+[INFO] [1795587126.450874, 388.220500]: [event] proximity_detection id=342 verdict=true gt_gap=14.038m  at gt=(18.28, -22.57) s=179.2m
+[INFO] [1795587128.496619, 389.233500]: [event] proximity_detection id=343 verdict=true gt_gap=14.071m  at gt=(18.29, -22.08) s=179.7m
+[INFO] [1795587130.542204, 390.239000]: [event] proximity_detection id=344 verdict=true gt_gap=14.158m  at gt=(18.29, -21.59) s=180.2m
+[INFO] [1795587132.554666, 391.233000]: [event] proximity_detection id=345 verdict=true gt_gap=14.202m  at gt=(18.29, -21.11) s=180.7m
+[INFO] [1795587134.861476, 392.370000]: [event] proximity_detection id=346 verdict=true gt_gap=14.291m  at gt=(18.29, -20.57) s=181.2m
+[INFO] [1795587136.808567, 393.334500]: [event] proximity_detection id=347 verdict=true gt_gap=14.321m  at gt=(18.30, -20.12) s=181.7m
+[INFO] [1795587138.821675, 394.333500]: [event] proximity_detection id=348 verdict=true gt_gap=14.382m  at gt=(18.31, -19.64) s=182.2m
+[INFO] [1795587140.846261, 395.338500]: [event] proximity_detection id=349 verdict=true gt_gap=14.442m  at gt=(18.31, -19.16) s=182.7m
+[INFO] [1795587142.860111, 396.337000]: [event] proximity_detection id=350 verdict=true gt_gap=14.507m  at gt=(18.31, -18.67) s=183.1m
+[INFO] [1795587144.881683, 397.339000]: [event] proximity_detection id=351 verdict=true gt_gap=14.528m  at gt=(18.31, -18.18) s=183.6m
+[INFO] [1795587146.891536, 398.334500]: [event] proximity_detection id=352 verdict=true gt_gap=14.557m  at gt=(18.32, -17.70) s=184.1m
+[INFO] [1795587148.934210, 399.343000]: [event] proximity_detection id=353 verdict=true gt_gap=14.550m  at gt=(18.33, -17.22) s=184.6m
+[INFO] [1795587150.943871, 400.326500]: [event] proximity_detection id=354 verdict=true gt_gap=14.570m  at gt=(18.33, -16.76) s=185.1m
+[INFO] [1795587154.377308, 402.026000]: [event] proximity_detection id=355 verdict=true gt_gap=14.898m  at gt=(18.33, -15.94) s=185.9m
+[INFO] [1795587155.042612, 402.346000]: [event] proximity_detection id=356 verdict=true gt_gap=14.577m  at gt=(18.33, -15.78) s=186.0m
+[INFO] [1795587157.065504, 403.346000]: [event] proximity_detection id=357 verdict=true gt_gap=14.601m  at gt=(18.34, -15.29) s=186.5m
+[INFO] [1795587159.237707, 404.420000]: [event] proximity_detection id=358 verdict=true gt_gap=14.649m  at gt=(18.34, -14.79) s=187.0m
+[INFO] [1795587161.274370, 405.432000]: [event] proximity_detection id=359 verdict=true gt_gap=14.674m  at gt=(18.34, -14.31) s=187.5m
+[INFO] [1795587163.281452, 406.428500]: [event] proximity_detection id=360 verdict=true gt_gap=14.724m  at gt=(18.35, -13.81) s=188.0m
+[INFO] [1795587165.481468, 407.523500]: [event] proximity_detection id=361 verdict=true gt_gap=14.797m  at gt=(18.36, -13.28) s=188.5m
+[INFO] [1795587167.503641, 408.528500]: [event] proximity_detection id=362 verdict=true gt_gap=14.773m  at gt=(18.36, -12.79) s=189.0m
+[INFO] [1795587169.492130, 409.518000]: [event] proximity_detection id=363 verdict=true gt_gap=14.767m  at gt=(18.36, -12.32) s=189.5m
+[INFO] [1795587171.710083, 410.622000]: [event] proximity_detection id=364 verdict=true gt_gap=14.783m  at gt=(18.38, -11.81) s=190.0m
+[INFO] [1795587173.719875, 411.621500]: [event] proximity_detection id=365 verdict=true gt_gap=14.699m  at gt=(18.41, -11.37) s=190.4m
+[INFO] [1795587175.723560, 412.618000]: [event] proximity_detection id=366 verdict=true gt_gap=14.651m  at gt=(18.47, -10.93) s=190.9m
+[INFO] [1795587177.939651, 413.720500]: [event] proximity_detection id=367 verdict=true gt_gap=14.672m  at gt=(18.57, -10.43) s=191.4m
+[INFO] [1795587179.986145, 414.737500]: [event] proximity_detection id=368 verdict=true gt_gap=14.623m  at gt=(18.68, -9.95) s=191.9m
+[INFO] [1795587182.171416, 415.824500]: [event] proximity_detection id=369 verdict=true gt_gap=14.649m  at gt=(18.78, -9.44) s=192.4m
+[INFO] [1795587184.189908, 416.827500]: [event] proximity_detection id=370 verdict=true gt_gap=14.637m  at gt=(18.88, -8.96) s=192.9m
+[INFO] [1795587186.207240, 417.831500]: [event] proximity_detection id=371 verdict=true gt_gap=14.589m  at gt=(18.97, -8.49) s=193.4m
+[INFO] [1795587188.194339, 418.819500]: [event] proximity_detection id=372 verdict=true gt_gap=14.561m  at gt=(19.07, -8.03) s=193.9m
+[INFO] [1795587190.433175, 419.932500]: [event] proximity_detection id=373 verdict=true gt_gap=14.604m  at gt=(19.18, -7.50) s=194.4m
+[INFO] [1795587192.446352, 420.932000]: [event] proximity_detection id=374 verdict=true gt_gap=14.591m  at gt=(19.27, -7.03) s=194.9m
+[INFO] [1795587194.457295, 421.926000]: [event] proximity_detection id=375 verdict=true gt_gap=14.600m  at gt=(19.37, -6.55) s=195.4m
+[INFO] [1795587196.483894, 422.929500]: [event] proximity_detection id=376 verdict=true gt_gap=14.545m  at gt=(19.47, -6.08) s=195.8m
+[INFO] [1795587198.757970, 424.056000]: [event] proximity_detection id=377 verdict=true gt_gap=14.639m  at gt=(19.58, -5.53) s=196.4m
+[INFO] [1795587200.810836, 425.070500]: [event] proximity_detection id=378 verdict=true gt_gap=14.652m  at gt=(19.68, -5.05) s=196.9m
+[INFO] [1795587202.821098, 426.066000]: [event] proximity_detection id=379 verdict=true gt_gap=14.656m  at gt=(19.78, -4.57) s=197.4m
+[INFO] [1795587205.051661, 427.167500]: [event] proximity_detection id=380 verdict=true gt_gap=14.714m  at gt=(19.88, -4.04) s=197.9m
+[INFO] [1795587207.084362, 428.169000]: [event] proximity_detection id=381 verdict=true gt_gap=14.720m  at gt=(19.98, -3.56) s=198.4m
+[INFO] [1795587209.147995, 429.183000]: [event] proximity_detection id=382 verdict=true gt_gap=14.708m  at gt=(20.08, -3.10) s=198.9m
+[INFO] [1795587211.187159, 430.188000]: [event] proximity_detection id=383 verdict=true gt_gap=14.645m  at gt=(20.21, -2.70) s=199.3m
+[INFO] [1795587213.211009, 431.186500]: [event] proximity_detection id=141 verdict=true gt_gap=0.102m  at gt=(20.38, -2.36) s=199.7m
+[INFO] [1795587215.248267, 432.190000]: [event] proximity_detection id=385 verdict=true gt_gap=14.086m  at gt=(20.60, -2.04) s=200.1m
+[INFO] [1795587217.292123, 433.197500]: [event] proximity_detection id=143 verdict=true gt_gap=0.126m  at gt=(20.90, -1.74) s=200.5m
+[INFO] [1795587219.303553, 434.188000]: [event] proximity_detection id=387 verdict=true gt_gap=14.098m  at gt=(21.25, -1.50) s=200.9m
+[INFO] [1795587221.346139, 435.190000]: [event] proximity_detection id=145 verdict=true gt_gap=0.133m  at gt=(21.64, -1.29) s=201.4m
+[INFO] [1795587223.319807, 436.159000]: [event] proximity_detection id=146 verdict=true gt_gap=0.119m  at gt=(22.07, -1.10) s=201.8m
+[INFO] [1795587225.404984, 437.180000]: [event] proximity_detection id=147 verdict=true gt_gap=0.137m  at gt=(22.53, -0.90) s=202.3m
+[INFO] [1795587227.632111, 438.283000]: [event] proximity_detection id=148 verdict=true gt_gap=0.185m  at gt=(23.03, -0.70) s=202.9m
+[INFO] [1795587229.632544, 439.271500]: [event] proximity_detection id=149 verdict=true gt_gap=0.177m  at gt=(23.47, -0.53) s=203.3m
+[INFO] [1795587231.849590, 440.368000]: [event] proximity_detection id=150 verdict=true gt_gap=0.230m  at gt=(23.97, -0.37) s=203.9m
+[INFO] [1795587234.053913, 441.457000]: [event] proximity_detection id=151 verdict=true gt_gap=0.274m  at gt=(24.47, -0.22) s=204.4m
+[INFO] [1795587236.064426, 442.450000]: [event] proximity_detection id=152 verdict=true gt_gap=0.263m  at gt=(24.92, -0.10) s=204.9m
+[INFO] [1795587238.082682, 443.443500]: [event] proximity_detection id=153 verdict=true gt_gap=0.264m  at gt=(25.38, 0.00) s=205.3m
+[INFO] [1795587240.099147, 444.439500]: [event] proximity_detection id=154 verdict=true gt_gap=0.271m  at gt=(25.85, 0.10) s=205.8m
+[INFO] [1795587242.098540, 445.433000]: [event] proximity_detection id=155 verdict=true gt_gap=0.262m  at gt=(26.32, 0.17) s=206.3m
+[INFO] [1795587244.109400, 446.428500]: [event] proximity_detection id=156 verdict=true gt_gap=0.253m  at gt=(26.76, 0.23) s=206.7m
+[INFO] [1795587246.295699, 447.512500]: [event] proximity_detection id=158 verdict=true gt_gap=0.172m  at gt=(27.28, 0.28) s=207.3m
+[INFO] [1795587248.334504, 448.521500]: [event] proximity_detection id=159 verdict=true gt_gap=0.160m  at gt=(27.77, 0.32) s=207.7m
+[INFO] [1795587250.358649, 449.525500]: [event] proximity_detection id=160 verdict=true gt_gap=0.164m  at gt=(28.23, 0.34) s=208.2m
+[INFO] [1795587252.515252, 450.594500]: [event] proximity_detection id=161 verdict=true gt_gap=0.184m  at gt=(28.76, 0.34) s=208.7m
+[INFO] [1795587254.538289, 451.597500]: [event] proximity_detection id=162 verdict=true gt_gap=0.222m  at gt=(29.25, 0.33) s=209.2m
+[INFO] [1795587256.549430, 452.597500]: [event] proximity_detection id=162 verdict=true gt_gap=0.261m  at gt=(29.73, 0.32) s=209.7m
+[INFO] [1795587258.559826, 453.592000]: [event] proximity_detection id=163 verdict=true gt_gap=0.267m  at gt=(30.23, 0.30) s=210.2m
+[INFO] [1795587260.604066, 454.601000]: [event] proximity_detection id=164 verdict=true gt_gap=0.248m  at gt=(30.69, 0.28) s=210.7m
+[INFO] [1795587262.620867, 455.603000]: [event] proximity_detection id=165 verdict=true gt_gap=0.282m  at gt=(31.21, 0.26) s=211.2m
+[INFO] [1795587264.648221, 456.609500]: [event] proximity_detection id=409 verdict=true gt_gap=12.861m  at gt=(31.70, 0.24) s=211.7m
+[INFO] [1795587266.864945, 457.711500]: [event] proximity_detection id=410 verdict=true gt_gap=13.079m  at gt=(32.25, 0.22) s=212.2m
+[INFO] [1795587268.880377, 458.713500]: [event] proximity_detection id=411 verdict=true gt_gap=13.289m  at gt=(32.72, 0.21) s=212.7m
+[INFO] [1795587270.914698, 459.720500]: [event] proximity_detection id=412 verdict=true gt_gap=13.532m  at gt=(33.20, 0.21) s=213.2m
+[INFO] [1795587272.912187, 460.712500]: [event] proximity_detection id=413 verdict=true gt_gap=13.791m  at gt=(33.69, 0.22) s=213.7m
+[INFO] [1795587274.965003, 461.726500]: [event] proximity_detection id=414 verdict=true gt_gap=14.042m  at gt=(34.18, 0.22) s=214.2m
+[INFO] [1795587277.231700, 462.851000]: [event] proximity_detection id=415 verdict=true gt_gap=14.317m  at gt=(34.74, 0.22) s=214.7m
+[INFO] [1795587279.202355, 463.830000]: [event] proximity_detection id=416 verdict=true gt_gap=14.467m  at gt=(35.23, 0.22) s=215.2m
+[INFO] [1795587281.271803, 464.854000]: [event] proximity_detection id=417 verdict=true gt_gap=14.595m  at gt=(35.74, 0.22) s=215.7m
+[INFO] [1795587283.242660, 465.828500]: [event] proximity_detection id=418 verdict=true gt_gap=14.658m  at gt=(36.23, 0.22) s=216.2m
+[INFO] [1795587285.310001, 466.850000]: [event] proximity_detection id=419 verdict=true gt_gap=14.708m  at gt=(36.72, 0.22) s=216.7m
+[INFO] [1795587287.325577, 467.846500]: [event] proximity_detection id=420 verdict=true gt_gap=14.727m  at gt=(37.22, 0.22) s=217.2m
+[INFO] [1795587289.354238, 468.849000]: [event] proximity_detection id=421 verdict=true gt_gap=14.714m  at gt=(37.71, 0.23) s=217.7m
+[INFO] [1795587291.386051, 469.857000]: [event] proximity_detection id=422 verdict=true gt_gap=14.750m  at gt=(38.20, 0.22) s=218.2m
+[INFO] [1795587293.403354, 470.858000]: [event] proximity_detection id=423 verdict=true gt_gap=14.741m  at gt=(38.70, 0.21) s=218.7m
+[INFO] [1795587295.616154, 471.950000]: [event] proximity_detection id=424 verdict=true gt_gap=14.770m  at gt=(39.24, 0.21) s=219.2m
+[INFO] [1795587297.856632, 473.056000]: [event] proximity_detection id=425 verdict=true gt_gap=14.838m  at gt=(39.76, 0.21) s=219.7m
+[INFO] [1795587299.870997, 474.048000]: [event] proximity_detection id=426 verdict=true gt_gap=14.865m  at gt=(40.24, 0.22) s=220.2m
+[INFO] [1795587301.924396, 475.058500]: [event] proximity_detection id=427 verdict=true gt_gap=14.913m  at gt=(40.76, 0.22) s=220.7m
+[INFO] [1795587303.956930, 476.061000]: [event] proximity_detection id=428 verdict=true gt_gap=14.934m  at gt=(41.26, 0.22) s=221.2m
+[INFO] [1795587305.941370, 477.045000]: [event] proximity_detection id=429 verdict=true gt_gap=14.969m  at gt=(41.73, 0.22) s=221.7m
+[INFO] [1795587308.213856, 478.166000]: [event] proximity_detection id=430 verdict=true gt_gap=14.996m  at gt=(42.28, 0.21) s=222.3m
+[INFO] [1795587310.213645, 479.151000]: [event] proximity_detection id=431 verdict=true gt_gap=15.020m  at gt=(42.79, 0.22) s=222.8m
+[INFO] [1795587312.207909, 480.135500]: [event] proximity_detection id=432 verdict=true gt_gap=15.031m  at gt=(43.26, 0.22) s=223.2m
+[INFO] [1795587314.283928, 481.158000]: [event] proximity_detection id=433 verdict=true gt_gap=14.985m  at gt=(43.74, 0.19) s=223.7m
+[INFO] [1795587316.444503, 482.227500]: [event] proximity_detection id=434 verdict=true gt_gap=15.002m  at gt=(44.25, 0.15) s=224.2m
+[INFO] [1795587318.462808, 483.226500]: [event] proximity_detection id=435 verdict=true gt_gap=14.974m  at gt=(44.71, 0.08) s=224.7m
+[INFO] [1795587320.498494, 484.232000]: [event] proximity_detection id=436 verdict=true gt_gap=14.940m  at gt=(45.16, 0.00) s=225.2m
+[INFO] [1795587322.543126, 485.244000]: [event] proximity_detection id=437 verdict=true gt_gap=14.945m  at gt=(45.63, -0.09) s=225.6m
+[INFO] [1795587324.542507, 486.232500]: [event] proximity_detection id=438 verdict=true gt_gap=14.865m  at gt=(46.07, -0.20) s=226.1m
+[INFO] [1795587326.598103, 487.247000]: [event] proximity_detection id=439 verdict=true gt_gap=14.817m  at gt=(46.51, -0.33) s=226.5m
+[INFO] [1795587328.661805, 488.259000]: [event] proximity_detection id=440 verdict=true gt_gap=14.725m  at gt=(46.96, -0.49) s=227.0m
+[INFO] [1795587330.671184, 489.250500]: [event] proximity_detection id=441 verdict=true gt_gap=14.706m  at gt=(47.40, -0.65) s=227.5m
+[INFO] [1795587332.705682, 490.252500]: [event] proximity_detection id=442 verdict=true gt_gap=14.679m  at gt=(47.85, -0.83) s=228.0m
+[INFO] [1795587334.754795, 491.268000]: [event] proximity_detection id=443 verdict=true gt_gap=14.649m  at gt=(48.29, -1.05) s=228.5m
+[INFO] [1795587336.765886, 492.260500]: [event] proximity_detection id=444 verdict=true gt_gap=14.611m  at gt=(48.72, -1.26) s=228.9m
+[INFO] [1795587338.804675, 493.264500]: [event] proximity_detection id=445 verdict=true gt_gap=14.491m  at gt=(49.13, -1.48) s=229.4m
+[INFO] [1795587340.846506, 494.271500]: [event] proximity_detection id=446 verdict=true gt_gap=14.441m  at gt=(49.55, -1.72) s=229.9m
+[INFO] [1795587342.891118, 495.281500]: [event] proximity_detection id=447 verdict=true gt_gap=14.374m  at gt=(49.95, -1.97) s=230.4m
+[INFO] [1795587344.915780, 496.277000]: [event] proximity_detection id=448 verdict=true gt_gap=14.311m  at gt=(50.33, -2.23) s=230.8m
+[INFO] [1795587346.929802, 497.269000]: [event] proximity_detection id=449 verdict=true gt_gap=14.243m  at gt=(50.70, -2.50) s=231.3m
+[INFO] [1795587348.985701, 498.281500]: [event] proximity_detection id=450 verdict=true gt_gap=14.196m  at gt=(51.09, -2.80) s=231.8m
+[INFO] [1795587351.054862, 499.299000]: [event] proximity_detection id=451 verdict=true gt_gap=14.132m  at gt=(51.44, -3.11) s=232.2m
+[INFO] [1795587353.052694, 500.282000]: [event] proximity_detection id=209 verdict=true gt_gap=0.041m  at gt=(51.77, -3.41) s=232.7m
+[INFO] [1795587355.118555, 501.296500]: [event] proximity_detection id=210 verdict=true gt_gap=0.048m  at gt=(52.10, -3.75) s=233.2m
+[INFO] [1795587357.310932, 502.376500]: [event] proximity_detection id=211 verdict=true gt_gap=0.083m  at gt=(52.45, -4.13) s=233.7m
+[INFO] [1795587359.326585, 503.368500]: [event] proximity_detection id=212 verdict=true gt_gap=0.086m  at gt=(52.77, -4.51) s=234.2m
+[INFO] [1795587361.402900, 504.380000]: [event] proximity_detection id=213 verdict=true gt_gap=0.082m  at gt=(53.06, -4.87) s=234.6m
+[INFO] [1795587363.429313, 505.371500]: [event] proximity_detection id=214 verdict=true gt_gap=0.080m  at gt=(53.32, -5.23) s=235.1m
+[INFO] [1795587365.644094, 506.465000]: [event] proximity_detection id=215 verdict=true gt_gap=0.125m  at gt=(53.59, -5.65) s=235.6m
+[INFO] [1795587367.680403, 507.467000]: [event] proximity_detection id=216 verdict=true gt_gap=0.084m  at gt=(53.84, -6.06) s=236.1m
+[INFO] [1795587369.718353, 508.469500]: [event] proximity_detection id=217 verdict=true gt_gap=0.084m  at gt=(54.07, -6.48) s=236.5m
+[INFO] [1795587371.745093, 509.466000]: [event] proximity_detection id=218 verdict=true gt_gap=0.087m  at gt=(54.29, -6.91) s=237.0m
+[INFO] [1795587373.755772, 510.453500]: [event] proximity_detection id=219 verdict=true gt_gap=0.029m  at gt=(54.48, -7.33) s=237.5m
+[INFO] [1795587375.773773, 511.450000]: [event] proximity_detection id=220 verdict=true gt_gap=0.026m  at gt=(54.65, -7.76) s=238.0m
+[INFO] [1795587377.773025, 512.437000]: [event] proximity_detection id=221 verdict=true gt_gap=0.027m  at gt=(54.80, -8.20) s=238.4m
+[INFO] [1795587379.810164, 513.446500]: [event] proximity_detection id=222 verdict=true gt_gap=0.027m  at gt=(54.95, -8.65) s=238.9m
+[INFO] [1795587382.016371, 514.540500]: [event] proximity_detection id=223 verdict=true gt_gap=0.028m  at gt=(55.09, -9.15) s=239.4m
+[INFO] [1795587384.009027, 515.526500]: [event] proximity_detection id=224 verdict=true gt_gap=0.021m  at gt=(55.19, -9.60) s=239.9m
+[INFO] [1795587386.018362, 516.522000]: [event] proximity_detection id=225 verdict=true gt_gap=0.023m  at gt=(55.28, -10.06) s=240.3m
+[INFO] [1795587388.051506, 517.525500]: [event] proximity_detection id=226 verdict=true gt_gap=0.019m  at gt=(55.35, -10.53) s=240.8m
+[INFO] [1795587390.073619, 518.525500]: [event] proximity_detection id=227 verdict=true gt_gap=0.025m  at gt=(55.39, -10.97) s=241.3m
+[INFO] [1795587392.088575, 519.523500]: [event] proximity_detection id=228 verdict=true gt_gap=0.024m  at gt=(55.42, -11.41) s=241.7m
+[INFO] [1795587394.101673, 520.524000]: [event] proximity_detection id=229 verdict=true gt_gap=0.075m  at gt=(55.44, -11.88) s=242.2m
+[INFO] [1795587396.120541, 521.526000]: [event] proximity_detection id=230 verdict=true gt_gap=0.071m  at gt=(55.44, -12.36) s=242.6m
+[INFO] [1795587398.121446, 522.518000]: [event] proximity_detection id=474 verdict=true gt_gap=13.367m  at gt=(55.42, -12.83) s=243.1m
+[INFO] [1795587400.348345, 523.621500]: [event] proximity_detection id=475 verdict=true gt_gap=13.429m  at gt=(55.38, -13.37) s=243.7m
+[INFO] [1795587402.380199, 524.630000]: [event] proximity_detection id=476 verdict=true gt_gap=13.459m  at gt=(55.35, -13.86) s=244.2m
+[INFO] [1795587404.593977, 525.725000]: [event] proximity_detection id=477 verdict=true gt_gap=13.542m  at gt=(55.31, -14.41) s=244.7m
+[INFO] [1795587406.626070, 526.732000]: [event] proximity_detection id=478 verdict=true gt_gap=13.600m  at gt=(55.28, -14.89) s=245.2m
+[INFO] [1795587408.670818, 527.745500]: [event] proximity_detection id=479 verdict=true gt_gap=13.672m  at gt=(55.25, -15.40) s=245.7m
+[INFO] [1795587410.737545, 528.768500]: [event] proximity_detection id=480 verdict=true gt_gap=13.733m  at gt=(55.21, -15.90) s=246.2m
+[INFO] [1795587412.783728, 529.778000]: [event] proximity_detection id=481 verdict=true gt_gap=13.803m  at gt=(55.18, -16.39) s=246.7m
+[INFO] [1795587414.855869, 530.801500]: [event] proximity_detection id=482 verdict=true gt_gap=13.903m  at gt=(55.14, -16.90) s=247.2m
+[INFO] [1795587416.889406, 531.807500]: [event] proximity_detection id=483 verdict=true gt_gap=13.980m  at gt=(55.11, -17.40) s=247.7m
+[INFO] [1795587419.128555, 532.918000]: [event] proximity_detection id=484 verdict=true gt_gap=14.072m  at gt=(55.07, -17.95) s=248.3m
+[INFO] [1795587421.120204, 533.904500]: [event] proximity_detection id=1 verdict=unknown gt_gap=nanm  at gt=(55.04, -18.44) s=248.7m
+[INFO] [1795587423.119497, 534.894500]: [event] proximity_detection id=1 verdict=unknown gt_gap=nanm  at gt=(55.01, -18.93) s=249.2m
+[INFO] [1795587425.176277, 535.913000]: [event] proximity_detection id=1 verdict=unknown gt_gap=nanm  at gt=(54.97, -19.43) s=249.7m
+[INFO] [1795587427.198230, 536.908500]: [event] proximity_detection id=1 verdict=unknown gt_gap=nanm  at gt=(54.94, -19.90) s=250.2m
+[INFO] [1795587429.243148, 537.918000]: [event] proximity_detection id=1 verdict=unknown gt_gap=nanm  at gt=(54.90, -20.39) s=250.7m
+[INFO] [1795587431.256238, 538.908500]: [event] proximity_detection id=1 verdict=unknown gt_gap=nanm  at gt=(54.87, -20.89) s=251.2m
+[INFO] [1795587433.303755, 539.918000]: [event] proximity_detection id=1 verdict=unknown gt_gap=nanm  at gt=(54.84, -21.39) s=251.7m
+[INFO] [1795587435.304677, 540.907000]: [event] proximity_detection id=492 verdict=true gt_gap=14.538m  at gt=(54.82, -21.87) s=252.2m
+[INFO] [1795587437.346403, 541.905000]: [event] proximity_detection id=493 verdict=true gt_gap=14.578m  at gt=(54.81, -22.34) s=252.7m
+[INFO] [1795587439.392105, 542.909500]: [event] proximity_detection id=494 verdict=true gt_gap=14.618m  at gt=(54.82, -22.82) s=253.1m
+[INFO] [1795587441.450656, 543.912500]: [event] proximity_detection id=495 verdict=true gt_gap=14.652m  at gt=(54.84, -23.30) s=253.6m
+[INFO] [1795587443.468872, 544.902000]: [event] proximity_detection id=496 verdict=true gt_gap=14.641m  at gt=(54.85, -23.79) s=254.1m
+[INFO] [1795587445.497025, 545.903500]: [event] proximity_detection id=497 verdict=true gt_gap=14.701m  at gt=(54.86, -24.29) s=254.6m
+[INFO] [1795587447.716687, 547.001500]: [event] proximity_detection id=498 verdict=true gt_gap=14.782m  at gt=(54.87, -24.84) s=255.1m
+[INFO] [1795587449.731200, 547.994500]: [event] proximity_detection id=499 verdict=true gt_gap=14.787m  at gt=(54.88, -25.31) s=255.6m
+[INFO] [1795587451.771340, 549.004000]: [event] proximity_detection id=500 verdict=true gt_gap=14.827m  at gt=(54.88, -25.79) s=256.1m
+[INFO] [1795587453.785379, 549.998000]: [event] proximity_detection id=501 verdict=true gt_gap=14.873m  at gt=(54.90, -26.28) s=256.6m
+[INFO] [1795587455.695317, 550.943500]: [event] proximity_detection id=502 verdict=true gt_gap=14.905m  at gt=(54.93, -26.78) s=257.1m
+[INFO] [1795587457.814126, 551.995500]: [event] proximity_detection id=503 verdict=true gt_gap=14.946m  at gt=(54.94, -27.30) s=257.6m
+[INFO] [1795587459.832519, 552.995000]: [event] proximity_detection id=504 verdict=true gt_gap=14.964m  at gt=(54.93, -27.78) s=258.1m
+[INFO] [1795587461.855307, 554.000000]: [event] proximity_detection id=505 verdict=true gt_gap=14.909m  at gt=(54.91, -28.27) s=258.6m
+[INFO] [1795587463.853160, 554.993000]: [event] proximity_detection id=506 verdict=true gt_gap=14.884m  at gt=(54.88, -28.74) s=259.1m
+[INFO] [1795587465.876693, 555.998000]: [event] proximity_detection id=507 verdict=true gt_gap=14.802m  at gt=(54.83, -29.20) s=259.5m
+[INFO] [1795587467.882660, 556.991000]: [event] proximity_detection id=508 verdict=true gt_gap=14.704m  at gt=(54.77, -29.59) s=259.9m
+[INFO] [1795587469.882290, 557.978500]: [event] proximity_detection id=509 verdict=true gt_gap=14.599m  at gt=(54.69, -29.99) s=260.3m
+[INFO] [1795587471.976225, 559.005500]: [event] proximity_detection id=510 verdict=true gt_gap=14.530m  at gt=(54.59, -30.42) s=260.8m
+[INFO] [1795586371.794446, 13.871000]: trajectory_follower: start at s=53.00 m, point 212 (52.128, -35.308)
+[INFO] [1795586371.795272, 13.871500]: trajectory_follower: 532 points, 132.50 m, from /home/alessandro/journal_comparison/src/robot_metrics/config/reference_path_mine.yaml
+[INFO] [1795586371.796219, 13.872000]: trajectory_follower: model=rocker_bogie cmd=/rocker_bogie/cmd_vel v<=0.50 w<=1.00 lookahead=1.00
+[INFO] [1795586371.803846, 13.875000]: trajectory_follower: reference path published on ~reference_path in frame "map" (532 poses)
+[INFO] [1795586932.023175, 292.176500]: trajectory_follower: lap 1 of 2 complete, loop closed at 0.139 m
+[INFO] [1795587495.465129, 570.576500]: trajectory_follower: path complete (2 lap(s)); loop closed 0.142 m from the start point
+[INFO] [1795587495.466726, 570.577500]: trajectory_follower: reached point 530 of 532, lap 2 of 2; cross-track error mean 0.003 m, max 0.115 m; 0 stall(s)
+[INFO] [1795587495.467515, 570.577500]: trajectory_follower: loop closed at 0.142 m (close_tolerance 0.15 m)
+[INFO] [1795586371.772474, 13.860000]: run_guard: model=rocker_bogie cmd=/rocker_bogie/cmd_vel
+[INFO] [1795586371.773268, 13.860500]: run_guard: wedged if commanded (>0.10 m/s or >0.20 rad/s) for >=70% of 25s while getting neither >1.50 m from the window start nor >0.50 rad of heading
+[INFO] [1795586371.773896, 13.860500]: run_guard: rolled if |roll|>50 or |pitch|>60 deg held 1.5s
+[INFO] [1795587496.858909, 570.967500]: run_guard: no trip; the run ended on its own terms
+[INFO] [1795587474.162895, 560.085500]: [event] proximity_detection id=511 verdict=true gt_gap=14.632m  at gt=(54.43, -31.01) s=261.4m
+[INFO] [1795587476.213402, 561.099500]: [event] proximity_detection id=512 verdict=true gt_gap=14.604m  at gt=(54.28, -31.48) s=261.9m
+[INFO] [1795587478.253523, 562.106500]: [event] proximity_detection id=1 verdict=unknown gt_gap=nanm  at gt=(54.14, -31.87) s=262.3m
+[INFO] [1795587480.299138, 563.120000]: [event] proximity_detection id=514 verdict=true gt_gap=14.373m  at gt=(53.98, -32.28) s=262.7m
+[INFO] [1795587482.314167, 564.117000]: [event] proximity_detection id=1 verdict=unknown gt_gap=nanm  at gt=(53.81, -32.68) s=263.1m
+[INFO] [1795587484.380717, 565.136000]: [event] proximity_detection id=516 verdict=true gt_gap=14.237m  at gt=(53.60, -33.10) s=263.6m
+[INFO] [1795587486.420249, 566.139000]: [event] proximity_detection id=517 verdict=true gt_gap=14.183m  at gt=(53.37, -33.52) s=264.1m
+[INFO] [1795587488.512678, 567.166500]: [event] proximity_detection id=518 verdict=true gt_gap=14.154m  at gt=(53.12, -33.94) s=264.6m
+[INFO] [1795587490.572399, 568.168000]: [event] proximity_detection id=519 verdict=true gt_gap=14.094m  at gt=(52.86, -34.34) s=265.1m
+[INFO] [1795587492.842149, 569.285500]: [event] proximity_detection id=520 verdict=true gt_gap=14.046m  at gt=(52.58, -34.75) s=265.6m
+[INFO] [1795587494.918224, 570.304500]: [event] proximity_detection id=521 verdict=true gt_gap=13.949m  at gt=(52.30, -35.11) s=266.0m
+[INFO] [1795587496.996532, 571.309500]: [event] proximity_detection id=522 verdict=true gt_gap=13.607m  at gt=(52.21, -35.22) s=266.2m
+[INFO] [1795587498.164802, 571.892500]: Run rocker_bogie/03 saved to /home/alessandro/metrics_VF_rays/fixed_trajectory/normal_lidar/rocker_bogie/run03
+[INFO] [1795587498.169773, 571.895000]:   27854 samples, 27854 GT poses, 433 events
+[INFO] [1795587498.170706, 571.895500]:   557450 high-rate GT samples from 1114900 messages (1000.0 Hz over 558.0 s)
+[INFO] [1795587498.171671, 571.896000]:   distance travelled (GT): 266.17 m
+[INFO] [1795587498.172781, 571.896500]:   tracking losses: 0, relocalizations: 0
+[INFO] [1795587498.173478, 571.897000]:   loop closures: 0 (visual), 433 (proximity)
+[31mWARNING: disk usage in log directory [/home/alessandro/.ros/log] is over 1GB.
+It's recommended that you use the 'rosclean' command.[0m
+[31m================================================================================REQUIRED process [trajectory_follower-1] has died!
+process has finished cleanly
+log file: /home/alessandro/.ros/log/4ca64bdc-e895-11f1-b684-d518aa931baa/trajectory_follower-1*.log
+Initiating shutdown!
+================================================================================[0m
+... logging to /home/alessandro/.ros/log/4ca64bdc-e895-11f1-b684-d518aa931baa/roslaunch-LAPTOP-EU6F9FQD-74943.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+]2;/home/alessandro/journal_comparison/src/robot_metrics/launch/trajectory_follow.launch
+[1mstarted roslaunch server http://LAPTOP-EU6F9FQD:45869/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /metrics_logger/cmd_vel_topic: /rocker_bogie/cmd...
+ * /metrics_logger/effort_joints: rev_9,rev_10,rev_...
+ * /metrics_logger/gt_rate_hz: 800
+ * /metrics_logger/model_name: rocker_bogie
+ * /metrics_logger/odom_topic: /rtabmap/odom
+ * /metrics_logger/output_dir: /home/alessandro/...
+ * /metrics_logger/physics_rate_hz: 2000
+ * /metrics_logger/rate: 50
+ * /metrics_logger/robot_name: rocker_bogie
+ * /metrics_logger/run_id: 3
+ * /metrics_logger/suspension_joints: rocker_pivot_left...
+ * /metrics_logger/suspension_topic: /rocker_bogie/joi...
+ * /metrics_logger/tracking_loss_timeout: 1.0
+ * /metrics_logger/velocity_joints: rev_9,rev_10,rev_...
+ * /metrics_logger/wheel_links: Rueda_6_1,Rueda_4...
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+ * /run_guard/cmd_vel_topic: /rocker_bogie/cmd...
+ * /run_guard/grace: 30.0
+ * /run_guard/model_name: rocker_bogie
+ * /run_guard/pitch_limit: 60.0
+ * /run_guard/progress_min: 1.5
+ * /run_guard/roll_limit: 50.0
+ * /run_guard/stuck_time: 25.0
+ * /run_guard/trip_file: /home/alessandro/...
+ * /run_guard/yaw_progress_min: 0.5
+ * /trajectory_follower/align_threshold: 0.8
+ * /trajectory_follower/backoff_speed: -0.25
+ * /trajectory_follower/backoff_time: 2.0
+ * /trajectory_follower/base_yaw_offset: 0.0
+ * /trajectory_follower/close_timeout: 15.0
+ * /trajectory_follower/close_tolerance: 0.15
+ * /trajectory_follower/cmd_vel_topic: /rocker_bogie/cmd...
+ * /trajectory_follower/commanded_min: 0.15
+ * /trajectory_follower/cooldown: 5.0
+ * /trajectory_follower/curve_slowdown: 0.6
+ * /trajectory_follower/k_xte: 2.5
+ * /trajectory_follower/laps: 2
+ * /trajectory_follower/lookahead: 1.0
+ * /trajectory_follower/lookahead_k: 0.8
+ * /trajectory_follower/lookahead_max: 1.0
+ * /trajectory_follower/lookahead_min: 0.3
+ * /trajectory_follower/max_stalls: 8
+ * /trajectory_follower/max_vel_theta: 1.0
+ * /trajectory_follower/max_vel_x: 0.5
+ * /trajectory_follower/min_aim_dist: 0.25
+ * /trajectory_follower/model_name: rocker_bogie
+ * /trajectory_follower/path_file: /home/alessandro/...
+ * /trajectory_follower/spawn_x: 52.128
+ * /trajectory_follower/spawn_y: -35.308
+ * /trajectory_follower/spawn_yaw: -2.2683
+ * /trajectory_follower/speed_max: 0.05
+ * /trajectory_follower/stall_time: 1.0
+ * /trajectory_follower/start_s: 53.0
+ * /trajectory_follower/trip_file: /home/alessandro/...
+ * /trajectory_follower/viz_frame: map
+ * /trajectory_follower/w_v_floor: 0.1
+ * /trajectory_follower/xte_curv_max: 0.5
+
+NODES
+  /
+    metrics_logger (robot_metrics/metrics_logger.py)
+    run_guard (robot_metrics/run_guard.py)
+    trajectory_follower (robot_metrics/trajectory_follower.py)
+
+[1mROS_MASTER_URI=http://localhost:11311[0m
+]2;/home/alessandro/journal_comparison/src/robot_metrics/launch/trajectory_follow.launch http://localhost:11311
+[1mprocess[trajectory_follower-1]: started with pid [74972][0m
+[1mprocess[run_guard-2]: started with pid [74973][0m
+[1mprocess[metrics_logger-3]: started with pid [74974][0m
+[metrics_logger-3] killing on exit
+[run_guard-2] killing on exit
+[trajectory_follower-1] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m
