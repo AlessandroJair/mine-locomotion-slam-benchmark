@@ -52,7 +52,7 @@ def slerp(q0, q1, u):
 
 
 def phase(x, y, cut, direction):
-    """(2): the sweep fraction at which each point was measured, in [0, 1)."""
+    """The sweep fraction at which each point was measured, in [0, 1)."""
     return np.mod(direction * (np.arctan2(y, x) - cut),
                   2.0 * math.pi) / (2.0 * math.pi)
 
@@ -78,7 +78,7 @@ def surface(p, ring, span=1):
 
 
 def deform(xyz, u, sectors, pose_de_u, normal=None):
-    """(1) by sectors: apply the sweep distortion to an instantaneous cloud.
+    """Apply the sweep distortion to an instantaneous cloud.
     With normals, each point then slides on its local plane back onto its own ray."""
     T0 = pose_de_u(0.0)
     if T0 is None:
@@ -105,25 +105,6 @@ def deform(xyz, u, sectors, pose_de_u, normal=None):
     ok = np.isfinite(d) & (np.abs(c) > GRAZING)
     out[ok] = ray[ok] * d[ok, None]
     return out
-
-
-def deskew(xyz, u, sectors, pose_de_u):
-    """Inverse of deform(): the LIO-SAM correction, p_ref = T0^-1 Ti p."""
-    T0 = pose_de_u(0.0)
-    if T0 is None:
-        return xyz.copy()
-    R0, x0 = T0
-    k = np.minimum((u * sectors).astype(np.int64), sectors - 1)
-    out = xyz.copy()
-    for s in np.unique(k):
-        sel = k == s
-        Ti = pose_de_u((s + 0.5) / sectors)
-        if Ti is None:
-            continue
-        Ri, xi = Ti
-        out[sel] = (Ri.dot(xyz[sel].T).T + (xi - x0)).dot(R0)
-    return out
-
 
 class Deformer(object):
     def __init__(self):
