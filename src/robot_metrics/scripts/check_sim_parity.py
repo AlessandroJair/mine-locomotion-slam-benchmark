@@ -442,7 +442,7 @@ def check_terrain_shared(src, rep):
 
 DESCRIPTION_PATHS = {
     'rocker_bogie': 'rocker_bogie/urdf/rocker_bogie.xacro',
-    'differential': 'differential/model/model.sdf',
+    'differential': 'differential/model/differential/model.sdf',
     'tracked': ('tracked/gazebo_continuous_track_example/model/'
                 'two_track_robot/model.sdf'),
 }

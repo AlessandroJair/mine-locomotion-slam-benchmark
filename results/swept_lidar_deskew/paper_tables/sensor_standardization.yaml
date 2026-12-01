@@ -130,7 +130,7 @@ current_base_link_coordinates:
 where_the_mounts_are_defined:
 - 'Rocker-Bogie (unchanged, it sets the reference): origins of velodyne_base_mount_joint,
   camera_joint and imu_joint in rocker_bogie/urdf/rocker_bogie.xacro.'
-- 'Husky: <pose> of velodyne_base_link, camera_link and imu_link in differential/model/model.sdf.'
+- 'Husky: <pose> of velodyne_base_link, camera_link and imu_link in differential/model/differential/model.sdf.'
 - 'Tracked: origins of velodyne_base_mount_joint, camera_joint and imu_joint in tracked/gazebo_continuous_track_example/urdf_xacro/two_track_robot.urdf.xacro.'
 - Each edited element carries a SENSOR STANDARDIZATION comment giving its native value
   and the arithmetic used.

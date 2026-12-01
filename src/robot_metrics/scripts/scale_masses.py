@@ -11,7 +11,7 @@ RB = 'rocker_bogie/urdf/rocker_bogie.xacro'
 TRACKED = 'tracked/gazebo_continuous_track_example/urdf_xacro/two_track_robot.urdf.xacro'
 TRACKED_GAZEBO = ('tracked/gazebo_continuous_track_example/urdf_xacro/'
                   'two_track_robot_gazebo.urdf.xacro')
-HUSKY = 'differential/model/model.sdf'
+HUSKY = 'differential/model/differential/model.sdf'
 
 MARKER = 'MASS MATCHING'
 INERTIA_ATTRS = ('ixx', 'iyy', 'izz', 'ixy', 'iyz', 'ixz')

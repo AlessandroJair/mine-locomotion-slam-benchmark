@@ -349,7 +349,7 @@ def write_standardization(results, keys, path):
             'velodyne_base_mount_joint, camera_joint and imu_joint in '
             'rocker_bogie/urdf/rocker_bogie.xacro.',
             'Husky: <pose> of velodyne_base_link, camera_link and imu_link in '
-            'differential/model/model.sdf.',
+            'differential/model/differential/model.sdf.',
             'Tracked: origins of velodyne_base_mount_joint, camera_joint and '
             'imu_joint in tracked/gazebo_continuous_track_example/urdf_xacro/'
             'two_track_robot.urdf.xacro.',
