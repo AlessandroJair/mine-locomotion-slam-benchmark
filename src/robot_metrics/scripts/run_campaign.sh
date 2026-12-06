@@ -228,7 +228,7 @@ fi
 echo
 
 mkdir -p "${OUTPUT_DIR}"
-[[ $ANALYZE_ONLY -eq 1 ]] || {
+[[ $ANALYZE_ONLY -eq 1 || $DRY_RUN -eq 1 ]] || {
   echo "campaign_started: $(date -Is)"
   echo "control_mode: $([[ $FIXED_TRAJ -eq 1 ]] \
         && echo 'fixed_trajectory (ground-truth pursuit, SLAM observes only)' \
@@ -248,8 +248,10 @@ mkdir -p "${OUTPUT_DIR}"
   echo "parity_check_passed: $([[ $PARITY_OK -eq 1 ]] && echo true || echo false)"
   echo "paper_usable: $([[ $PARITY_OK -eq 1 && ${#FOLLOW_OVERRIDES[@]} -eq 0 && -z "${TARGET_RTF}" ]] && echo true || echo false)"
 } > "${OUTPUT_DIR}/campaign_meta.yaml"
-cp "${PKG_DIR}/config/sim_config.yaml" "${OUTPUT_DIR}/" 2>/dev/null || true
-cp "${PKG_DIR}/config/route_mine.yaml" "${OUTPUT_DIR}/" 2>/dev/null || true
+if [[ $DRY_RUN -eq 0 ]]; then
+  cp "${PKG_DIR}/config/sim_config.yaml" "${OUTPUT_DIR}/" 2>/dev/null || true
+  cp "${PKG_DIR}/config/route_mine.yaml" "${OUTPUT_DIR}/" 2>/dev/null || true
+fi
 
 cleanup() {
   pkill -INT -f rtabmap >/dev/null 2>&1
@@ -277,15 +279,6 @@ run_one() {
   local npkg
   npkg="$(nav_pkg "$robot")"
   local run_dir="${OUTPUT_DIR}/${robot}/run$(printf '%02d' "$run_id")"
-
-  if [[ ${run_id} -eq 1 && ${ATTEMPT} -eq 1 ]]; then
-    local old_dirs
-    old_dirs=$(ls -d "${OUTPUT_DIR}/${robot}"/* 2>/dev/null | wc -l)
-    if [[ ${old_dirs} -gt 0 ]]; then
-      warn "  clearing ${OUTPUT_DIR}/${robot} (${old_dirs} directory(ies) from a previous campaign)"
-      rm -rf "${OUTPUT_DIR:?}/${robot:?}"
-    fi
-  fi
 
   log "=== ${robot} run ${run_id}/${RUNS} -> ${run_dir}"
 
@@ -316,6 +309,15 @@ run_one() {
       echo "    roslaunch ${npkg} waypoint_navigation.launch run_id:=${run_id}"
     fi
     return 0
+  fi
+
+  if [[ ${run_id} -eq 1 && ${ATTEMPT} -eq 1 ]]; then
+    local old_dirs
+    old_dirs=$(ls -d "${OUTPUT_DIR}/${robot}"/* 2>/dev/null | wc -l)
+    if [[ ${old_dirs} -gt 0 ]]; then
+      warn "  clearing ${OUTPUT_DIR}/${robot} (${old_dirs} directory(ies) from a previous campaign)"
+      rm -rf "${OUTPUT_DIR:?}/${robot:?}"
+    fi
   fi
 
   cleanup
